@@ -1,6 +1,6 @@
 import { AgeGroup, AgeProgress, AllProgress, StageDescriptor, StageNumber } from './types';
 
-export const TOTAL_STAGES = 98;
+export const TOTAL_STAGES = 128;
 
 export const STAGE_DESCRIPTORS: StageDescriptor[] = [
   { stage: 1, pillar: 'system', medalShape: 'prism', accentHex: '#22EBFF' },
@@ -107,6 +107,39 @@ export const STAGE_DESCRIPTORS: StageDescriptor[] = [
   { stage: 96, pillar: 'memory', medalShape: 'eternal_constellation', accentHex: '#D08BFF' },
   { stage: 97, pillar: 'spatial3d', medalShape: 'zenith_tesseract', accentHex: '#FF66D6' },
   { stage: 98, pillar: 'sandbox', medalShape: 'transcendent_star', accentHex: '#FFD23F' },
+  // Tier G: Nebula Paragon (Stages 99-108)
+  { stage: 99, pillar: 'system', medalShape: 'prism_citadel', accentHex: '#22EBFF' },
+  { stage: 100, pillar: 'inhibitory', medalShape: 'chrono_aegis', accentHex: '#FFD23F' },
+  { stage: 101, pillar: 'memory', medalShape: 'astral_knot', accentHex: '#B378FF' },
+  { stage: 102, pillar: 'spatial3d', medalShape: 'octa_spire', accentHex: '#FF4EC6' },
+  { stage: 103, pillar: 'sandbox', medalShape: 'plasma_arc', accentHex: '#2DF59A' },
+  { stage: 104, pillar: 'system', medalShape: 'beam_cathedral', accentHex: '#48F0FF' },
+  { stage: 105, pillar: 'inhibitory', medalShape: 'warden_crest', accentHex: '#FF9E44' },
+  { stage: 106, pillar: 'memory', medalShape: 'void_thread', accentHex: '#D08BFF' },
+  { stage: 107, pillar: 'spatial3d', medalShape: 'crystal_monolith', accentHex: '#FF66D6' },
+  { stage: 108, pillar: 'sandbox', medalShape: 'grav_singularity', accentHex: '#38F2B0' },
+  // Tier H: Galactic Sovereign (Stages 109-118)
+  { stage: 109, pillar: 'system', medalShape: 'flux_labyrinth', accentHex: '#22EBFF' },
+  { stage: 110, pillar: 'inhibitory', medalShape: 'frost_bastion', accentHex: '#FFD23F' },
+  { stage: 111, pillar: 'memory', medalShape: 'nebula_lattice', accentHex: '#B378FF' },
+  { stage: 112, pillar: 'spatial3d', medalShape: 'hyper_diadem', accentHex: '#FF4EC6' },
+  { stage: 113, pillar: 'sandbox', medalShape: 'orbit_vortex', accentHex: '#2DF59A' },
+  { stage: 114, pillar: 'system', medalShape: 'quantum_citadel', accentHex: '#48F0FF' },
+  { stage: 115, pillar: 'inhibitory', medalShape: 'phase_bastion', accentHex: '#FF9E44' },
+  { stage: 116, pillar: 'memory', medalShape: 'star_spiral', accentHex: '#D08BFF' },
+  { stage: 117, pillar: 'spatial3d', medalShape: 'poly_tesseract', accentHex: '#FF66D6' },
+  { stage: 118, pillar: 'sandbox', medalShape: 'nova_cannon', accentHex: '#38F2B0' },
+  // Tier I: Eternal Apex (Stages 119-128)
+  { stage: 119, pillar: 'system', medalShape: 'omni_nexus', accentHex: '#22EBFF' },
+  { stage: 120, pillar: 'inhibitory', medalShape: 'eclipse_bastion', accentHex: '#FFD23F' },
+  { stage: 121, pillar: 'memory', medalShape: 'cosmic_braid', accentHex: '#B378FF' },
+  { stage: 122, pillar: 'spatial3d', medalShape: 'celestial_spire', accentHex: '#FF4EC6' },
+  { stage: 123, pillar: 'sandbox', medalShape: 'hyper_vortex', accentHex: '#2DF59A' },
+  { stage: 124, pillar: 'system', medalShape: 'eternal_core', accentHex: '#48F0FF' },
+  { stage: 125, pillar: 'inhibitory', medalShape: 'omega_sentinel', accentHex: '#FF9E44' },
+  { stage: 126, pillar: 'memory', medalShape: 'infinity_loom', accentHex: '#D08BFF' },
+  { stage: 127, pillar: 'spatial3d', medalShape: 'sovereign_tesseract', accentHex: '#FF66D6' },
+  { stage: 128, pillar: 'sandbox', medalShape: 'eternal_star', accentHex: '#FFD23F' },
 ];
 
 export const STORAGE_KEY = 'astral_mind_lab_progress_v1';
@@ -123,6 +156,7 @@ export function createInitialProgress(): AllProgress {
     7: createInitialAgeProgress(),
     9: createInitialAgeProgress(),
     muted: false,
+    selectedAge: 7,
   };
 }
 
@@ -157,21 +191,53 @@ export function hasEarnedMedal(progress: AllProgress, age: AgeGroup, stage: Stag
   return progress[age].earnedMedals.includes(stage);
 }
 
+function readCookieBackup(): string | null {
+  try {
+    if (typeof document === 'undefined' || !document.cookie) return null;
+    const prefix = `${STORAGE_KEY}=`;
+    const parts = document.cookie.split(';');
+    for (const part of parts) {
+      const trimmed = part.trim();
+      if (trimmed.startsWith(prefix)) {
+        return decodeURIComponent(trimmed.slice(prefix.length));
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCookieBackup(serialized: string): void {
+  try {
+    if (typeof document === 'undefined') return;
+    // Keep cookie well under 4KB limit
+    if (serialized.length > 3500) return;
+    document.cookie = `${STORAGE_KEY}=${encodeURIComponent(serialized)}; path=/; max-age=31536000; SameSite=Lax`;
+  } catch {
+    // Ignore cookie errors silently
+  }
+}
+
 export function loadProgress(storage?: Pick<Storage, 'getItem'>): AllProgress {
   try {
+    let raw: string | null = null;
     const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
-    if (!target) return createInitialProgress();
-    const raw = target.getItem(STORAGE_KEY);
+    if (target) {
+      try {
+        raw = target.getItem(STORAGE_KEY);
+      } catch {
+        raw = null;
+      }
+    }
+    if (!raw && !storage) {
+      raw = readCookieBackup();
+    }
     if (!raw) return createInitialProgress();
     const parsed = JSON.parse(raw) as Partial<AllProgress> | null;
     if (!parsed || typeof parsed !== 'object') return createInitialProgress();
+
     const sanitizeAge = (rawAge?: Partial<AgeProgress>): AgeProgress => {
-      const highest =
-        typeof rawAge?.highestUnlocked === 'number' &&
-        rawAge.highestUnlocked >= 1 &&
-        rawAge.highestUnlocked <= TOTAL_STAGES
-          ? (Math.floor(rawAge.highestUnlocked) as StageNumber)
-          : 1;
       const medals = Array.isArray(rawAge?.earnedMedals)
         ? (Array.from(
             new Set(
@@ -182,13 +248,24 @@ export function loadProgress(storage?: Pick<Storage, 'getItem'>): AllProgress {
             )
           ).sort((a, b) => a - b) as StageNumber[])
         : [];
+      const parsedHighest =
+        typeof rawAge?.highestUnlocked === 'number' && rawAge.highestUnlocked >= 1
+          ? Math.min(TOTAL_STAGES, Math.floor(rawAge.highestUnlocked))
+          : 1;
+      // Auto-unlock next stage when new stages are added after a player already beat the previous final stage
+      const maxEarned = medals.length > 0 ? medals[medals.length - 1] : 0;
+      const unlockedFromMedals = maxEarned >= TOTAL_STAGES ? TOTAL_STAGES : Math.max(1, maxEarned + 1);
+      const highest = Math.min(TOTAL_STAGES, Math.max(parsedHighest, unlockedFromMedals)) as StageNumber;
       return { highestUnlocked: highest, earnedMedals: medals };
     };
+
+    const selectedAge: AgeGroup = parsed.selectedAge === 9 ? 9 : 7;
 
     return {
       7: sanitizeAge(parsed[7]),
       9: sanitizeAge(parsed[9]),
       muted: Boolean(parsed.muted),
+      selectedAge,
     };
   } catch {
     return createInitialProgress();
@@ -199,11 +276,16 @@ export function saveProgress(
   progress: AllProgress,
   storage?: Pick<Storage, 'setItem'>
 ): void {
+  const serialized = JSON.stringify(progress);
   try {
     const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
-    if (!target) return;
-    target.setItem(STORAGE_KEY, JSON.stringify(progress));
+    if (target) {
+      target.setItem(STORAGE_KEY, serialized);
+    }
   } catch {
     // Ignore storage quota or iframe SecurityError silently
+  }
+  if (!storage) {
+    writeCookieBackup(serialized);
   }
 }

@@ -19,8 +19,8 @@ import { AgeGroup, AllProgress, StageNumber } from '../game/types';
 import { CosmicMedalEmblem, PillarIcon } from './CosmicMedals';
 
 const ARROW_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
-const STAGES_PER_SECTOR = 14;
-const TOTAL_SECTORS = Math.ceil(TOTAL_STAGES / STAGES_PER_SECTOR); // 7 exact sectors: 1-14 through 85-98
+const STAGES_PER_SECTOR = 16;
+const TOTAL_SECTORS = Math.ceil(TOTAL_STAGES / STAGES_PER_SECTOR); // 8 exact sectors: 1-16 through 113-128
 
 interface GalaxyMapProps {
   selectedAge: AgeGroup;
@@ -32,25 +32,27 @@ interface GalaxyMapProps {
   onToggleMute: () => void;
 }
 
-// Spacious 14-node 3-row serpentine constellation (5 + 5 + 4) per Cosmic Sector
+// Spacious 16-node 3-row serpentine constellation (6 + 5 + 5) per Cosmic Sector
 const SECTOR_NODE_POSITIONS: Array<{ x: number; y: number }> = [
-  // Row 1: 5 nodes (Left -> Right)
-  { x: 11, y: 17 },
-  { x: 30, y: 11 },
-  { x: 50, y: 18 },
-  { x: 70, y: 11 },
-  { x: 89, y: 17 },
+  // Row 1: 6 nodes (Left -> Right)
+  { x: 9, y: 17 },
+  { x: 25.4, y: 11 },
+  { x: 41.8, y: 18 },
+  { x: 58.2, y: 11 },
+  { x: 74.6, y: 18 },
+  { x: 91, y: 14 },
   // Row 2: 5 nodes (Right -> Left)
   { x: 89, y: 50 },
-  { x: 70, y: 56 },
+  { x: 69.5, y: 56 },
   { x: 50, y: 48 },
-  { x: 30, y: 56 },
+  { x: 30.5, y: 56 },
   { x: 11, y: 50 },
-  // Row 3: 4 nodes (Left -> Right)
-  { x: 18, y: 84 },
-  { x: 40, y: 89 },
-  { x: 62, y: 82 },
-  { x: 84, y: 87 },
+  // Row 3: 5 nodes (Left -> Right)
+  { x: 11, y: 84 },
+  { x: 30.5, y: 89 },
+  { x: 50, y: 82 },
+  { x: 69.5, y: 89 },
+  { x: 89, y: 84 },
 ];
 
 function sectorForStage(stage: number): number {
@@ -97,7 +99,7 @@ export function GalaxyMap({
   );
 
   return (
-    <div className="relative z-10 h-full w-full flex flex-col justify-between p-4 md:p-6">
+    <div className="relative z-10 h-full w-full flex flex-col justify-between p-3 sm:p-4 md:p-6">
       {/* Crisp Header Instruments */}
       <div className="flex items-center justify-between gap-4">
         <button
@@ -248,10 +250,10 @@ export function GalaxyMap({
         </button>
       </div>
 
-      {/* Sharp Crystalline Refraction Constellation Map (17 Spacious Nodes per Sector) */}
+      {/* Sharp Crystalline Refraction Constellation Map (16 Spacious Nodes per Sector) */}
       <div className="relative flex-1 flex items-center justify-center my-1 min-h-0">
         {isDesktop ? (
-          <div className="relative w-full max-w-5xl h-full max-h-[500px]">
+          <div className="relative w-full max-w-5xl h-full max-h-[min(500px,calc(100dvh-185px))]">
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -285,8 +287,8 @@ export function GalaxyMap({
                 const unlocked = isStageUnlocked(progress, selectedAge, nextStageNum);
                 const highlighted =
                   hoveredStage !== null && nextStageNum <= hoveredStage && unlocked;
-                const isTurn = idx === 4 || idx === 9;
-                const mx = isTurn ? (idx === 9 ? 3.5 : 96.5) : (pos.x + next.x) / 2;
+                const isTurn = idx === 5 || idx === 10;
+                const mx = isTurn ? (idx === 10 ? 3.5 : 96.5) : (pos.x + next.x) / 2;
                 const my = isTurn
                   ? (pos.y + next.y) / 2
                   : (pos.y + next.y) / 2 + (idx % 2 === 0 ? -2.8 : 2.8);

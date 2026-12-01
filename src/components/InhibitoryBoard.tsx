@@ -117,18 +117,29 @@ export function InhibitoryBoard({
       {/* Move Budget Meter */}
       <div className="flex items-center gap-3.5 px-4 py-2 rounded-xl cosmo-panel border border-[#FFD23F]/45">
         <div
-          className={`flex flex-wrap items-center justify-center max-w-[240px] sm:max-w-[360px] ${
-            spec.maxMoves > 18 ? 'gap-1' : 'gap-1.5'
+          className={`flex items-center justify-center ${
+            spec.maxMoves > 24
+              ? 'flex-nowrap gap-[3px]'
+              : spec.maxMoves > 18
+              ? 'flex-wrap max-w-[300px] sm:max-w-[420px] gap-1'
+              : 'flex-wrap max-w-[240px] sm:max-w-[360px] gap-1.5'
           }`}
           aria-hidden="true"
         >
           {Array.from({ length: spec.maxMoves }, (_, i) => {
             const left = i < remainingMoves;
+            const compact = spec.maxMoves > 24;
             return (
               <span
                 key={i}
-                className={`h-2 rotate-45 transition-all ${
-                  left ? 'w-2 bg-[#FFD23F] shadow-[0_0_8px_oklch(0.89_0.17_84_/_0.75)]' : 'w-1.5 bg-[#242C60]'
+                className={`rotate-45 transition-all shrink-0 ${
+                  compact
+                    ? left
+                      ? 'h-1.5 w-1.5 bg-[#FFD23F] shadow-[0_0_6px_oklch(0.89_0.17_84_/_0.75)]'
+                      : 'h-1.5 w-1 bg-[#242C60]'
+                    : left
+                    ? 'h-2 w-2 bg-[#FFD23F] shadow-[0_0_8px_oklch(0.89_0.17_84_/_0.75)]'
+                    : 'h-2 w-1.5 bg-[#242C60]'
                 }`}
               />
             );
@@ -155,16 +166,16 @@ export function InhibitoryBoard({
       {/* Turn-Based Strategy Board */}
       <div className="flex-1 flex items-center justify-center w-full min-h-0">
         <div
-          className="relative p-3 rounded-2xl cosmo-panel border border-[#FFD23F]/45"
+          className="relative p-2.5 sm:p-3 rounded-2xl cosmo-panel border border-[#FFD23F]/45"
           style={{
             width:
               spec.cols >= 8
-                ? 'min(86vw, 520px)'
+                ? 'min(92vw, 520px, calc(100dvh - 220px))'
                 : spec.cols === 7
-                ? 'min(84vw, 504px)'
+                ? 'min(92vw, 504px, calc(100dvh - 220px))'
                 : spec.cols === 5
-                ? 'min(78vw, 440px)'
-                : 'min(82vw, 476px)',
+                ? 'min(90vw, 440px, calc(100dvh - 220px))'
+                : 'min(92vw, 476px, calc(100dvh - 220px))',
             aspectRatio: `${spec.cols} / ${spec.rows}`,
           }}
           data-testid="inhibitory-grid"

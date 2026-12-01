@@ -154,18 +154,18 @@ export function MemoryMazeBoard({
       {/* Starlight Crystal Lattice Grid */}
       <div className="flex-1 flex items-center justify-center w-full min-h-0">
         <div
-          className="relative p-3 rounded-2xl cosmo-panel border border-[#B378FF]/45"
+          className="relative p-2.5 sm:p-3 rounded-2xl cosmo-panel border border-[#B378FF]/45"
           style={{
             width:
               spec.cols === 4
-                ? 'min(76vw, 420px)'
+                ? 'min(90vw, 420px, calc(100dvh - 220px))'
                 : spec.cols === 5
-                ? 'min(80vw, 456px)'
+                ? 'min(90vw, 456px, calc(100dvh - 220px))'
                 : spec.cols === 6
-                ? 'min(84vw, 480px)'
+                ? 'min(92vw, 480px, calc(100dvh - 220px))'
                 : spec.cols === 7
-                ? 'min(85vw, 504px)'
-                : 'min(86vw, 520px)',
+                ? 'min(92vw, 504px, calc(100dvh - 220px))'
+                : 'min(92vw, 520px, calc(100dvh - 220px))',
             aspectRatio: `${spec.cols} / ${spec.rows}`,
           }}
           data-testid="memory-grid"

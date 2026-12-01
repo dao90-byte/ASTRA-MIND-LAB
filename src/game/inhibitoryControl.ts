@@ -7,6 +7,10 @@ import {
   AscensionInhibitoryStageNumber,
   getAscensionInhibitoryStage,
 } from './stages/inhibitoryStagesAscension';
+import {
+  CelestialInhibitoryStageNumber,
+  getCelestialInhibitoryStage,
+} from './stages/inhibitoryStagesCelestial';
 
 export type InhibitoryTileKind =
   | 'floor'
@@ -57,7 +61,8 @@ export type InhibitoryStageNumber =
   | 30
   | 35
   | ExtraInhibitoryStageNumber
-  | AscensionInhibitoryStageNumber;
+  | AscensionInhibitoryStageNumber
+  | CelestialInhibitoryStageNumber;
 
 export interface InhibitoryStageSpec {
   id: string;
@@ -304,6 +309,9 @@ export function getInhibitoryStage(
   age: AgeGroup,
   stageNumber: InhibitoryStageNumber
 ): InhibitoryStageSpec {
+  if (stageNumber >= 100) {
+    return getCelestialInhibitoryStage(age, stageNumber as CelestialInhibitoryStageNumber);
+  }
   if (stageNumber >= 70) {
     return getAscensionInhibitoryStage(age, stageNumber as AscensionInhibitoryStageNumber);
   }

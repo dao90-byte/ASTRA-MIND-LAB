@@ -102,6 +102,14 @@ function populateCrystalGroup(
   }
 
   const centered = computeCenteredPositions(voxels);
+  let maxRadius = 1;
+  for (const v of centered) {
+    const r = Math.hypot(v.px, v.py, v.pz);
+    if (r > maxRadius) maxRadius = r;
+  }
+  const fitScale = maxRadius > 1.75 ? 1.75 / maxRadius : 1;
+  parent.scale.setScalar(fitScale);
+
   const outerGeo = new THREE.BoxGeometry(0.86, 0.86, 0.86);
   const coreGeo = new THREE.OctahedronGeometry(0.32, 0);
   const edgesGeo = new THREE.EdgesGeometry(outerGeo, 1);
@@ -411,10 +419,10 @@ export function Spatial3DBoard({
   };
 
   return (
-    <div className="h-full w-full flex flex-col items-center justify-between gap-3 py-2">
+    <div className="h-full w-full flex flex-col items-center justify-between gap-2 py-1">
       {/* Three.js 3D Dual-Crystal Stage inside Radix AspectRatio */}
       <div className="flex-1 w-full flex items-center justify-center min-h-0">
-        <div className="w-[min(100%,820px,calc((100dvh-195px)*1.6))]">
+        <div className="w-[min(100%,820px,calc((100dvh-205px)*1.6))]">
           <AspectRatio.Root ratio={16 / 10}>
             <div
               ref={containerRef}

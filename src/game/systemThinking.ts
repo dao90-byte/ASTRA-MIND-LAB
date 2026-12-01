@@ -1,6 +1,7 @@
 import { AgeGroup } from './types';
 import { ExtraSystemStageNumber, getExtraSystemStage } from './stages/systemStagesExtra';
 import { AscensionSystemStageNumber, getAscensionSystemStage } from './stages/systemStagesAscension';
+import { CelestialSystemStageNumber, getCelestialSystemStage } from './stages/systemStagesCelestial';
 
 export type Direction = 0 | 1 | 2 | 3; // 0=N, 1=E, 2=S, 3=W
 export type BeamColor = 'cyan' | 'amber';
@@ -47,7 +48,8 @@ export type SystemStageNumber =
   | 29
   | 34
   | ExtraSystemStageNumber
-  | AscensionSystemStageNumber;
+  | AscensionSystemStageNumber
+  | CelestialSystemStageNumber;
 
 export interface SystemStageSpec {
   id: string;
@@ -412,6 +414,9 @@ function emptyGrid(rows: number, cols: number): CellData[][] {
 }
 
 export function getSystemStage(age: AgeGroup, stageNumber: SystemStageNumber): SystemStageSpec {
+  if (stageNumber >= 99) {
+    return getCelestialSystemStage(age, stageNumber as CelestialSystemStageNumber);
+  }
   if (stageNumber >= 69) {
     return getAscensionSystemStage(age, stageNumber as AscensionSystemStageNumber);
   }

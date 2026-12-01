@@ -11,6 +11,12 @@ import {
   getAscensionMemoryMazeStage,
   getAscensionSpatial3DStage,
 } from './stages/memorySpatialStagesAscension';
+import {
+  CelestialMemoryStageNumber,
+  CelestialSpatial3DStageNumber,
+  getCelestialMemoryMazeStage,
+  getCelestialSpatial3DStage,
+} from './stages/memorySpatialStagesCelestial';
 
 export interface MazeCoord {
   r: number;
@@ -26,7 +32,8 @@ export type MemoryStageNumber =
   | 31
   | 36
   | ExtraMemoryStageNumber
-  | AscensionMemoryStageNumber;
+  | AscensionMemoryStageNumber
+  | CelestialMemoryStageNumber;
 
 export interface MemoryMazeSpec {
   id: string;
@@ -59,7 +66,8 @@ export type Spatial3DStageNumber =
   | 32
   | 37
   | ExtraSpatial3DStageNumber
-  | AscensionSpatial3DStageNumber;
+  | AscensionSpatial3DStageNumber
+  | CelestialSpatial3DStageNumber;
 
 export interface Spatial3DSpec {
   id: string;
@@ -73,6 +81,9 @@ export function getMemoryMazeStage(
   age: AgeGroup,
   stageNumber: MemoryStageNumber = 3
 ): MemoryMazeSpec {
+  if (stageNumber >= 101) {
+    return getCelestialMemoryMazeStage(age, stageNumber as CelestialMemoryStageNumber);
+  }
   if (stageNumber >= 71) {
     return getAscensionMemoryMazeStage(age, stageNumber as AscensionMemoryStageNumber);
   }
@@ -756,6 +767,9 @@ export function getSpatial3DStage(
   age: AgeGroup,
   stageNumber: Spatial3DStageNumber = 7
 ): Spatial3DSpec {
+  if (stageNumber >= 102) {
+    return getCelestialSpatial3DStage(age, stageNumber as CelestialSpatial3DStageNumber);
+  }
   if (stageNumber >= 72) {
     return getAscensionSpatial3DStage(age, stageNumber as AscensionSpatial3DStageNumber);
   }

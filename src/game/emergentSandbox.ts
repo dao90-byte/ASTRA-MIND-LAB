@@ -1,6 +1,7 @@
 import { AgeGroup } from './types';
 import { ExtraSandboxStageNumber, getExtraSandboxStage } from './stages/sandboxStagesExtra';
 import { AscensionSandboxStageNumber, getAscensionSandboxStage } from './stages/sandboxStagesAscension';
+import { CelestialSandboxStageNumber, getCelestialSandboxStage } from './stages/sandboxStagesCelestial';
 
 export const SANDBOX_W = 800;
 export const SANDBOX_H = 500;
@@ -48,7 +49,8 @@ export type SandboxStageNumber =
   | 33
   | 38
   | ExtraSandboxStageNumber
-  | AscensionSandboxStageNumber;
+  | AscensionSandboxStageNumber
+  | CelestialSandboxStageNumber;
 
 export interface SandboxStageSpec {
   id: string;
@@ -268,6 +270,9 @@ export function getSandboxStage(
   age: AgeGroup,
   stageNumber: SandboxStageNumber
 ): SandboxStageSpec {
+  if (stageNumber >= 103) {
+    return getCelestialSandboxStage(age, stageNumber as CelestialSandboxStageNumber);
+  }
   if (stageNumber >= 73) {
     return getAscensionSandboxStage(age, stageNumber as AscensionSandboxStageNumber);
   }

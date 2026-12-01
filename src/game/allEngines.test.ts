@@ -6,6 +6,8 @@ import {
   completeStageInProgress,
   isStageUnlocked,
   hasEarnedMedal,
+  saveProgress,
+  loadProgress,
 } from './progression';
 import { CellData, SystemInventory, getSystemStage, simulateSystemGrid } from './systemThinking';
 import {
@@ -57,9 +59,9 @@ function assertToolboxRespected(tools: PlacedTool[], toolbox: SandboxToolbox) {
   }
 }
 
-test('Progression unlocks strictly sequentially 1..98 and awards independent medals per age track', () => {
+test('Progression unlocks strictly sequentially 1..128 and awards independent medals per age track', () => {
   let p = createInitialProgress();
-  assert.equal(TOTAL_STAGES, 98);
+  assert.equal(TOTAL_STAGES, 128);
   assert.equal(isStageUnlocked(p, 7, 1), true);
   assert.equal(isStageUnlocked(p, 7, 2), false);
   assert.equal(isStageUnlocked(p, 9, 2), false);
@@ -70,9 +72,57 @@ test('Progression unlocks strictly sequentially 1..98 and awards independent med
     assert.equal(isStageUnlocked(p, 7, (s + 1) as StageNumber), true);
     assert.equal(isStageUnlocked(p, 9, 2), false);
   }
-  p = completeStageInProgress(p, 7, 98);
-  assert.equal(p[7].earnedMedals.length, 98);
+  p = completeStageInProgress(p, 7, 128);
+  assert.equal(p[7].earnedMedals.length, 128);
   assert.equal(p[9].earnedMedals.length, 0);
+});
+
+test('Progress persistence saves/restores medals, selectedAge, and auto-unlocks new stages after expansions', () => {
+  const store = new Map<string, string>();
+  const prevWindow = (globalThis as any).window;
+  (globalThis as any).window = {
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        store.set(k, v);
+      },
+      removeItem: (k: string) => {
+        store.delete(k);
+      },
+    },
+  };
+  try {
+    // 1. Round-trip save & load with selectedAge = 9
+    let p = createInitialProgress();
+    p = completeStageInProgress(p, 9, 1);
+    p = completeStageInProgress(p, 9, 2);
+    p.selectedAge = 9;
+    p.muted = true;
+    saveProgress(p);
+
+    const loaded = loadProgress();
+    assert.equal(loaded.selectedAge, 9);
+    assert.equal(loaded.muted, true);
+    assert.equal(loaded[9].highestUnlocked, 3);
+    assert.deepEqual(loaded[9].earnedMedals, [1, 2]);
+
+    // 2. Simulate legacy save where player finished Stage 98 before Stages 99..128 existed
+    const legacy = {
+      7: { highestUnlocked: 98, earnedMedals: Array.from({ length: 98 }, (_, i) => i + 1) },
+      9: { highestUnlocked: 1, earnedMedals: [] },
+      muted: false,
+    };
+    store.set('astral_mind_lab_progress_v1', JSON.stringify(legacy));
+    const upgraded = loadProgress();
+    assert.equal(upgraded[7].highestUnlocked, 99, 'Finishing previous cap 98 must auto-unlock Stage 99');
+    assert.equal(upgraded[7].earnedMedals.length, 98);
+  } finally {
+    if (prevWindow === undefined) {
+      delete (globalThis as any).window;
+    } else {
+      (globalThis as any).window = prevWindow;
+    }
+  }
 });
 
 test('System Thinking Age 7 Stage 1 solves within inventory and fails incomplete', () => {
@@ -745,6 +795,163 @@ test('System Thinking Ascension Stages 69, 74, 79, 84, 89, 94 solve cleanly with
   }
 });
 
+test('System Thinking Celestial Stages 99, 104, 109, 114, 119, 124 solve within inventory for Age 7 and Age 9', () => {
+  type Placement = [number, number, CellData['kind'], CellData['rot']];
+  const celestialSolutions: Array<{
+    age: 7 | 9;
+    stage: 99 | 104 | 109 | 114 | 119 | 124;
+    placements: Placement[];
+  }> = [
+    {
+      age: 7,
+      stage: 99,
+      placements: [
+        [1, 2, 'straight', 0], [2, 2, 'straight', 0], [3, 2, 'mirror', 1],
+        [0, 5, 'splitter', 2], [1, 5, 'converter', 0], [2, 5, 'elbow', 0],
+        [5, 4, 'elbow', 2], [5, 3, 'straight', 1], [5, 2, 'elbow', 0], [4, 2, 'straight', 0],
+        [6, 1, 'splitter', 0], [5, 1, 'converter', 0], [4, 1, 'elbow', 2],
+      ],
+    },
+    {
+      age: 7,
+      stage: 104,
+      placements: [
+        [1, 3, 'straight', 0], [2, 3, 'straight', 0], [3, 3, 'bridge', 0], [4, 3, 'straight', 0], [5, 3, 'straight', 0],
+        [3, 1, 'straight', 1], [3, 2, 'straight', 1], [3, 4, 'straight', 1], [3, 5, 'straight', 1],
+        [1, 4, 'splitter', 1], [1, 5, 'straight', 1], [2, 4, 'elbow', 0], [2, 5, 'converter', 1],
+        [4, 1, 'splitter', 2], [5, 1, 'converter', 0], [6, 1, 'elbow', 3],
+      ],
+    },
+    {
+      age: 7,
+      stage: 109,
+      placements: [
+        [1, 2, 'straight', 0], [2, 2, 'straight', 0], [3, 2, 'elbow', 0],
+        [0, 6, 'splitter', 2], [1, 6, 'converter', 0], [2, 6, 'elbow', 0],
+        [6, 5, 'straight', 0], [5, 5, 'splitter', 1], [5, 6, 'straight', 1], [4, 5, 'elbow', 2],
+        [7, 1, 'splitter', 0], [6, 1, 'converter', 0], [5, 1, 'elbow', 2],
+      ],
+    },
+    {
+      age: 7,
+      stage: 114,
+      placements: [
+        [1, 2, 'straight', 0], [2, 2, 'straight', 0], [3, 2, 'mirror', 1],
+        [0, 6, 'splitter', 2], [1, 6, 'converter', 0], [2, 6, 'splitter', 1], [3, 6, 'converter', 0], [4, 6, 'elbow', 0],
+        [6, 4, 'straight', 0], [5, 4, 'elbow', 2], [5, 3, 'straight', 1], [5, 2, 'elbow', 0], [4, 2, 'straight', 0],
+        [6, 1, 'splitter', 0], [5, 1, 'converter', 0], [4, 1, 'elbow', 2],
+      ],
+    },
+    {
+      age: 7,
+      stage: 119,
+      placements: [
+        [1, 3, 'straight', 0], [2, 3, 'straight', 0], [3, 3, 'bridge', 0], [4, 3, 'straight', 0], [5, 3, 'straight', 0], [6, 3, 'straight', 0],
+        [3, 1, 'straight', 1], [3, 2, 'splitter', 2], [3, 4, 'straight', 1], [3, 5, 'straight', 1], [3, 6, 'straight', 1],
+        [1, 5, 'splitter', 1], [1, 6, 'straight', 1], [2, 5, 'elbow', 0], [2, 6, 'converter', 1],
+        [4, 2, 'straight', 0], [5, 2, 'splitter', 3], [5, 1, 'converter', 1], [6, 2, 'straight', 0], [7, 2, 'elbow', 3], [7, 1, 'straight', 1],
+        [6, 5, 'converter', 1], [6, 6, 'elbow', 3], [5, 6, 'elbow', 1],
+      ],
+    },
+    {
+      age: 7,
+      stage: 124,
+      placements: [
+        [1, 2, 'straight', 0], [2, 2, 'straight', 0], [3, 2, 'mirror', 1],
+        [0, 6, 'splitter', 2], [1, 6, 'converter', 0], [2, 6, 'splitter', 1], [3, 6, 'converter', 0], [4, 6, 'splitter', 1], [5, 6, 'converter', 0], [6, 6, 'elbow', 0],
+        [6, 4, 'elbow', 2], [6, 3, 'straight', 1], [6, 2, 'elbow', 0], [5, 2, 'straight', 0], [4, 2, 'straight', 0],
+        [7, 1, 'splitter', 0], [6, 1, 'converter', 0], [5, 1, 'elbow', 2],
+      ],
+    },
+    {
+      age: 9,
+      stage: 99,
+      placements: [
+        [1, 1, 'straight', 0], [2, 1, 'straight', 0], [3, 1, 'mirror', 1],
+        [0, 5, 'splitter', 2], [0, 6, 'elbow', 2], [1, 5, 'straight', 0], [2, 5, 'elbow', 0], [2, 6, 'splitter', 3],
+        [6, 1, 'straight', 0], [5, 1, 'splitter', 3], [4, 1, 'straight', 0],
+        [7, 3, 'elbow', 0], [6, 3, 'elbow', 1], [6, 4, 'straight', 1], [6, 5, 'splitter', 3],
+        [5, 5, 'elbow', 1], [5, 6, 'elbow', 2], [7, 5, 'elbow', 0], [7, 6, 'elbow', 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 104,
+      placements: [
+        [1, 2, 'straight', 0], [2, 2, 'splitter', 1], [2, 3, 'elbow', 3],
+        [3, 2, 'bridge', 0], [4, 2, 'straight', 0], [5, 2, 'elbow', 0], [5, 3, 'elbow', 2],
+        [3, 1, 'straight', 1], [3, 3, 'straight', 1], [3, 4, 'straight', 1], [3, 5, 'splitter', 3],
+        [2, 5, 'splitter', 1], [2, 6, 'elbow', 3], [1, 5, 'straight', 0], [0, 5, 'elbow', 1], [0, 6, 'elbow', 2],
+        [4, 5, 'straight', 0], [5, 5, 'splitter', 1], [5, 6, 'elbow', 2], [6, 5, 'straight', 0], [7, 5, 'elbow', 0], [7, 6, 'elbow', 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 109,
+      placements: [
+        [1, 1, 'straight', 0], [2, 1, 'straight', 0], [3, 1, 'mirror', 1],
+        [0, 5, 'splitter', 2], [0, 6, 'elbow', 2], [1, 5, 'straight', 0], [2, 5, 'elbow', 0], [2, 6, 'elbow', 3],
+        [6, 1, 'converter', 0], [5, 1, 'splitter', 3], [4, 1, 'straight', 0],
+        [7, 3, 'elbow', 0], [6, 3, 'splitter', 1], [5, 3, 'straight', 0],
+        [6, 4, 'converter', 1], [6, 5, 'splitter', 3],
+        [5, 5, 'splitter', 1], [5, 6, 'elbow', 2], [4, 5, 'elbow', 1], [4, 6, 'elbow', 3],
+        [7, 5, 'elbow', 0], [7, 6, 'elbow', 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 114,
+      placements: [
+        [1, 1, 'converter', 0], [2, 1, 'straight', 0], [3, 1, 'mirror', 1],
+        [0, 5, 'splitter', 2], [0, 6, 'elbow', 2], [1, 5, 'straight', 0], [2, 5, 'elbow', 0], [2, 6, 'elbow', 3],
+        [6, 1, 'straight', 0], [5, 1, 'splitter', 3], [4, 1, 'straight', 0],
+        [7, 3, 'elbow', 0], [6, 3, 'splitter', 1], [5, 3, 'straight', 0],
+        [6, 4, 'converter', 1], [6, 5, 'splitter', 3],
+        [5, 5, 'splitter', 1], [5, 6, 'elbow', 2], [4, 5, 'elbow', 1], [4, 6, 'elbow', 3],
+        [7, 5, 'elbow', 0], [7, 6, 'elbow', 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 119,
+      placements: [
+        [1, 1, 'straight', 0], [2, 1, 'straight', 0], [3, 1, 'mirror', 1],
+        [0, 5, 'splitter', 2], [0, 6, 'elbow', 2], [1, 5, 'straight', 0], [2, 5, 'splitter', 1], [2, 6, 'splitter', 3],
+        [3, 5, 'straight', 0], [4, 5, 'elbow', 0], [4, 6, 'elbow', 3],
+        [6, 1, 'converter', 0], [5, 1, 'splitter', 3], [4, 1, 'straight', 0],
+        [7, 3, 'elbow', 0], [6, 3, 'splitter', 1], [5, 3, 'converter', 0],
+        [6, 4, 'converter', 1], [6, 5, 'splitter', 3],
+        [5, 5, 'elbow', 1], [5, 6, 'elbow', 2], [7, 5, 'elbow', 0], [7, 6, 'elbow', 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 124,
+      placements: [
+        [1, 1, 'converter', 0], [2, 1, 'straight', 0], [3, 1, 'mirror', 1],
+        [0, 5, 'splitter', 2], [0, 6, 'elbow', 2], [1, 5, 'straight', 0], [2, 5, 'splitter', 1], [2, 6, 'splitter', 3],
+        [3, 5, 'splitter', 3], [3, 4, 'straight', 1], [3, 3, 'elbow', 1],
+        [4, 5, 'elbow', 0], [4, 6, 'elbow', 3],
+        [6, 1, 'splitter', 1], [6, 2, 'elbow', 3], [5, 1, 'straight', 0], [4, 1, 'straight', 0],
+        [7, 3, 'elbow', 0], [6, 3, 'elbow', 1], [6, 4, 'straight', 1], [6, 5, 'splitter', 3],
+        [5, 5, 'elbow', 1], [5, 6, 'elbow', 2], [7, 5, 'elbow', 0], [7, 6, 'elbow', 3],
+      ],
+    },
+  ];
+
+  for (const { age, stage, placements } of celestialSolutions) {
+    const spec = getSystemStage(age, stage);
+    assert.equal(simulateSystemGrid(spec.grid).won, false, `System ${age}-${stage} must start unsolved`);
+    const g = spec.grid.map((r) => r.map((c) => ({ ...c })));
+    for (const [r, c, kind, rot] of placements) {
+      assert.equal(g[r][c].locked ?? false, false, `System ${age}-${stage} cell (${r},${c}) must not be locked`);
+      g[r][c] = { kind, rot };
+    }
+    assertInventoryRespected(g, spec.inventory);
+    assert.equal(simulateSystemGrid(g).won, true, `System ${age}-${stage} must solve cleanly`);
+  }
+});
+
 test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanly across Age 7 and Age 9', () => {
   // Age 7 Stage 2
   const spec72 = getInhibitoryStage(7, 2);
@@ -767,7 +974,7 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
     age: 7 | 9,
     stageNum:
       | 2 | 6 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 | 65
-      | 70 | 75 | 80 | 85 | 90 | 95
+      | 70 | 75 | 80 | 85 | 90 | 95 | 100 | 105 | 110 | 115 | 120 | 125
   ): InhibitoryState | null => {
     const spec = getInhibitoryStage(age, stageNum);
     const start = createInitialInhibitoryState(spec);
@@ -797,7 +1004,7 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
   };
 
   for (const age of [7, 9] as const) {
-    for (const st of [2, 6, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95] as const) {
+    for (const st of [2, 6, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125] as const) {
       const winState = solveInhibitoryBFS(age, st);
       assert.ok(winState !== null, `Inhibitory Age ${age} Stage ${st} must be solvable`);
       assert.equal(winState.status, 'won');
@@ -807,9 +1014,9 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
   }
 });
 
-test('Working Memory Maze (all 19 stages) and Spatial 3D (all 19 stages) solve cleanly for Age 7 and Age 9', () => {
+test('Working Memory Maze (all 25 stages) and Spatial 3D (all 25 stages) solve cleanly for Age 7 and Age 9', () => {
   for (const age of [7, 9] as const) {
-    for (const st of [3, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 86, 91, 96] as const) {
+    for (const st of [3, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 86, 91, 96, 101, 106, 111, 116, 121, 126] as const) {
       const maze = getMemoryMazeStage(age, st);
       assert.deepEqual(maze.safePath[0], maze.start);
       assert.deepEqual(maze.safePath[maze.safePath.length - 1], maze.goal);
@@ -836,8 +1043,8 @@ test('Working Memory Maze (all 19 stages) and Spatial 3D (all 19 stages) solve c
       assert.equal(won, true);
     }
 
-    // Spatial 3D all 19 stages: verify initial != target and reachable via 3D rotations
-    for (const st of [7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 77, 82, 87, 92, 97] as const) {
+    // Spatial 3D all 25 stages: verify initial != target and reachable via 3D rotations
+    for (const st of [7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127] as const) {
       const sp = getSpatial3DStage(age, st);
       assert.equal(voxelsMatch(sp.initial, sp.target), false, `Spatial3D Age ${age} Stage ${st} initial should not already match target`);
 
@@ -1015,10 +1222,10 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
   assertToolboxRespected(sol938, sb938.toolbox);
   assert.equal(simulateFullSandboxRun(sb938, sol938).won, true);
 
-  // Escalating & Ascension Sandbox Stages 43..98 (Age 7 & Age 9)
+  // Escalating, Ascension & Celestial Sandbox Stages 43..128 (Age 7 & Age 9)
   const extraSandboxSolutions: Array<{
     age: 7 | 9;
-    stage: 43 | 48 | 53 | 58 | 63 | 68 | 73 | 78 | 83 | 88 | 93 | 98;
+    stage: 43 | 48 | 53 | 58 | 63 | 68 | 73 | 78 | 83 | 88 | 93 | 98 | 103 | 108 | 113 | 118 | 123 | 128;
     tools: PlacedTool[];
   }> = [
     {
@@ -1213,6 +1420,106 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
       tools: [
         { id: 'w1', kind: 'wind', x: 110, y: 210, angleDeg: 65 },
         { id: 'a1', kind: 'attractor', x: 720, y: 115, angleDeg: 0 },
+      ],
+    },
+    // Celestial Sandbox Stages 103, 108, 113, 118, 123, 128 (Age 7 & Age 9)
+    {
+      age: 7,
+      stage: 103,
+      tools: [
+        { id: 't0', kind: 'wind', x: 389, y: 181, angleDeg: -30 },
+        { id: 't1', kind: 'repulsor', x: 277, y: 279, angleDeg: -150 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 108,
+      tools: [
+        { id: 't0', kind: 'bumper', x: 473, y: 227, angleDeg: -135 },
+        { id: 't1', kind: 'attractor', x: 265, y: 128, angleDeg: -150 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 113,
+      tools: [
+        { id: 't0', kind: 'bumper', x: 679, y: 259, angleDeg: -75 },
+        { id: 't1', kind: 'attractor', x: 683, y: 159, angleDeg: 150 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 118,
+      tools: [
+        { id: 't0', kind: 'repulsor', x: 258, y: 265, angleDeg: -180 },
+        { id: 't1', kind: 'attractor', x: 541, y: 294, angleDeg: -105 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 123,
+      tools: [
+        { id: 't0', kind: 'attractor', x: 169, y: 218, angleDeg: 60 },
+        { id: 't1', kind: 'bumper', x: 505, y: 325, angleDeg: 30 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 128,
+      tools: [
+        { id: 't0', kind: 'repulsor', x: 384, y: 60, angleDeg: -90 },
+        { id: 't1', kind: 'wind', x: 106, y: 121, angleDeg: 60 },
+        { id: 't2', kind: 'bumper', x: 107, y: 80, angleDeg: -60 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 103,
+      tools: [
+        { id: 't0', kind: 'attractor', x: 335, y: 101, angleDeg: 105 },
+        { id: 't1', kind: 'attractor', x: 231, y: 338, angleDeg: 165 },
+        { id: 't2', kind: 'wind', x: 191, y: 155, angleDeg: -75 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 108,
+      tools: [
+        { id: 't0', kind: 'plank', x: 210, y: 60, angleDeg: 120 },
+        { id: 't1', kind: 'attractor', x: 365, y: 148, angleDeg: -135 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 113,
+      tools: [
+        { id: 't0', kind: 'attractor', x: 232, y: 450, angleDeg: -15 },
+        { id: 't1', kind: 'plank', x: 598, y: 60, angleDeg: 75 },
+        { id: 't2', kind: 'attractor', x: 338, y: 244, angleDeg: 105 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 118,
+      tools: [
+        { id: 't0', kind: 'wind', x: 149, y: 170, angleDeg: -90 },
+        { id: 't1', kind: 'attractor', x: 626, y: 70, angleDeg: 75 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 123,
+      tools: [
+        { id: 't0', kind: 'bumper', x: 274, y: 151, angleDeg: 105 },
+        { id: 't1', kind: 'attractor', x: 234, y: 241, angleDeg: 75 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 128,
+      tools: [
+        { id: 't0', kind: 'attractor', x: 624, y: 413, angleDeg: 30 },
+        { id: 't1', kind: 'wind', x: 146, y: 128, angleDeg: 105 },
       ],
     },
   ];

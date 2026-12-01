@@ -811,10 +811,10 @@ export function SandboxBoard({
   };
 
   return (
-    <div className="h-full w-full flex flex-col items-center justify-between gap-3 py-2">
+    <div className="h-full w-full flex flex-col items-center justify-between gap-2 py-1">
       {/* Main Physics Viewport */}
       <div className="flex-1 w-full flex items-center justify-center min-h-0">
-        <div className="w-[min(100%,820px,calc((100dvh-195px)*1.6))]">
+        <div className="w-[min(100%,820px,calc((100dvh-205px)*1.6))]">
           <AspectRatio.Root ratio={SANDBOX_W / SANDBOX_H}>
             <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#2DF59A]/50 cosmo-panel">
               <canvas

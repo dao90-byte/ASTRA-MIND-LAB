@@ -438,20 +438,20 @@ export function SystemBoard({
   }, [grid]);
 
   return (
-    <div className="h-full w-full flex flex-col items-center justify-between gap-3 py-2">
+    <div className="h-full w-full flex flex-col items-center justify-between gap-2 py-1">
       {/* Main Interactive Circuit Grid */}
       <div className="flex-1 flex items-center justify-center w-full min-h-0">
         <div
-          className="relative p-3 rounded-2xl cosmo-panel border border-[#22EBFF]/45"
+          className="relative p-2.5 sm:p-3 rounded-2xl cosmo-panel border border-[#22EBFF]/45"
           style={{
             width:
               spec.cols === 5
-                ? 'min(78vw, 440px)'
+                ? 'min(92vw, 440px, calc(100dvh - 175px))'
                 : spec.cols === 6
-                ? 'min(82vw, 476px)'
+                ? 'min(92vw, 476px, calc(100dvh - 175px))'
                 : spec.cols === 7
-                ? 'min(84vw, 504px)'
-                : 'min(86vw, 520px)',
+                ? 'min(92vw, 504px, calc(100dvh - 175px))'
+                : 'min(92vw, 520px, calc(100dvh - 175px))',
             aspectRatio: `${spec.cols} / ${spec.rows}`,
           }}
           data-testid="system-grid"

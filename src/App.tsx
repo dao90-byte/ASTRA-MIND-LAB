@@ -36,7 +36,7 @@ export default function App() {
     cosmicSound.setMuted(loaded.muted);
     return loaded;
   });
-  const [selectedAge, setSelectedAge] = useState<AgeGroup>(7);
+  const [selectedAge, setSelectedAge] = useState<AgeGroup>(() => progress.selectedAge ?? 7);
   const [activeStage, setActiveStage] = useState<StageNumber>(1);
   const [screen, setScreen] = useState<GameScreenState>(() =>
     shouldAutostart() ? 'playing' : 'title'
@@ -62,6 +62,19 @@ export default function App() {
       cosmicSound.setMuted(next.muted);
       saveProgress(next);
       return next;
+    });
+  }, []);
+
+  const handleSelectAge = useCallback((age: AgeGroup) => {
+    setSelectedAge((current) => {
+      if (current === age) return current;
+      cosmicSound.playClick();
+      setProgress((prev) => {
+        const next = { ...prev, selectedAge: age };
+        saveProgress(next);
+        return next;
+      });
+      return age;
     });
   }, []);
 
@@ -148,19 +161,14 @@ export default function App() {
     STAGE_DESCRIPTORS.find((d) => d.stage === activeStage) ?? STAGE_DESCRIPTORS[0];
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden cosmo-main-depth text-slate-100">
+    <main className="fixed inset-0 h-[100dvh] w-[100dvw] overflow-hidden cosmo-main-depth text-slate-100 safe-viewport-pad">
       <ThreeBackdrop showHero={screen === 'title'} selectedAge={selectedAge} />
 
       {screen === 'title' && (
         <TitleScreen
           selectedAge={selectedAge}
           progress={progress}
-          onSelectAge={(age) => {
-            if (age !== selectedAge) {
-              cosmicSound.playClick();
-              setSelectedAge(age);
-            }
-          }}
+          onSelectAge={handleSelectAge}
           onStart={handleStartFromTitle}
           onToggleMute={toggleMute}
           onOpenVault={() => {
@@ -174,12 +182,7 @@ export default function App() {
         <GalaxyMap
           selectedAge={selectedAge}
           progress={progress}
-          onSelectAge={(age) => {
-            if (age !== selectedAge) {
-              cosmicSound.playClick();
-              setSelectedAge(age);
-            }
-          }}
+          onSelectAge={handleSelectAge}
           onSelectStage={handleSelectStage}
           onBackTitle={() => {
             cosmicSound.playClick();
@@ -194,7 +197,7 @@ export default function App() {
       )}
 
       {(screen === 'playing' || screen === 'paused' || screen === 'victory') && (
-        <div className="relative z-10 h-full w-full flex flex-col p-3 md:p-5">
+        <div className="relative z-10 h-full w-full flex flex-col p-2.5 sm:p-3.5 md:p-5">
           {/* Crisp Crystalline HUD */}
           <div className="flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-3">
