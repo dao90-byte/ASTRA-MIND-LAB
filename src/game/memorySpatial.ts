@@ -1,11 +1,32 @@
 import { AgeGroup } from './types';
+import {
+  ExtraMemoryStageNumber,
+  ExtraSpatial3DStageNumber,
+  getExtraMemoryMazeStage,
+  getExtraSpatial3DStage,
+} from './stages/memorySpatialStagesExtra';
+import {
+  AscensionMemoryStageNumber,
+  AscensionSpatial3DStageNumber,
+  getAscensionMemoryMazeStage,
+  getAscensionSpatial3DStage,
+} from './stages/memorySpatialStagesAscension';
 
 export interface MazeCoord {
   r: number;
   c: number;
 }
 
-export type MemoryStageNumber = 3 | 11 | 16 | 21 | 26;
+export type MemoryStageNumber =
+  | 3
+  | 11
+  | 16
+  | 21
+  | 26
+  | 31
+  | 36
+  | ExtraMemoryStageNumber
+  | AscensionMemoryStageNumber;
 
 export interface MemoryMazeSpec {
   id: string;
@@ -29,7 +50,16 @@ export interface Voxel {
 }
 
 export type Axis3D = 'x' | 'y' | 'z';
-export type Spatial3DStageNumber = 7 | 12 | 17 | 22 | 27;
+export type Spatial3DStageNumber =
+  | 7
+  | 12
+  | 17
+  | 22
+  | 27
+  | 32
+  | 37
+  | ExtraSpatial3DStageNumber
+  | AscensionSpatial3DStageNumber;
 
 export interface Spatial3DSpec {
   id: string;
@@ -43,6 +73,12 @@ export function getMemoryMazeStage(
   age: AgeGroup,
   stageNumber: MemoryStageNumber = 3
 ): MemoryMazeSpec {
+  if (stageNumber >= 71) {
+    return getAscensionMemoryMazeStage(age, stageNumber as AscensionMemoryStageNumber);
+  }
+  if (stageNumber >= 41) {
+    return getExtraMemoryMazeStage(age, stageNumber as ExtraMemoryStageNumber);
+  }
   if (age === 7 && stageNumber === 3) {
     return {
       id: 'mem-7-3',
@@ -378,52 +414,242 @@ export function getMemoryMazeStage(
     };
   }
 
-  // Age 9, Stage 26: 6x6 Grand Triple-Column Aurora Wave
+  if (age === 9 && stageNumber === 26) {
+    // Age 9, Stage 26: 6x6 Grand Triple-Column Aurora Wave
+    return {
+      id: 'mem-9-26',
+      age: 9,
+      stageNumber: 26,
+      rows: 6,
+      cols: 6,
+      observeMs: 4800,
+      start: { r: 5, c: 0 },
+      goal: { r: 0, c: 5 },
+      safePath: [
+        { r: 5, c: 0 },
+        { r: 4, c: 0 },
+        { r: 3, c: 0 },
+        { r: 2, c: 0 },
+        { r: 1, c: 0 },
+        { r: 0, c: 0 },
+        { r: 0, c: 1 },
+        { r: 0, c: 2 },
+        { r: 1, c: 2 },
+        { r: 2, c: 2 },
+        { r: 3, c: 2 },
+        { r: 4, c: 2 },
+        { r: 5, c: 2 },
+        { r: 5, c: 3 },
+        { r: 5, c: 4 },
+        { r: 4, c: 4 },
+        { r: 3, c: 4 },
+        { r: 2, c: 4 },
+        { r: 1, c: 4 },
+        { r: 0, c: 4 },
+        { r: 0, c: 5 },
+      ],
+      decoyCells: [
+        { r: 2, c: 1 },
+        { r: 5, c: 1 },
+        { r: 0, c: 3 },
+        { r: 3, c: 3 },
+        { r: 2, c: 5 },
+        { r: 5, c: 5 },
+      ],
+      waypoints: [
+        { r: 0, c: 0 },
+        { r: 5, c: 2 },
+        { r: 5, c: 4 },
+        { r: 0, c: 4 },
+      ],
+    };
+  }
+
+  if (age === 7 && stageNumber === 31) {
+    // Age 7, Stage 31: 5x5 Clockwise Starlight Core Spiral
+    return {
+      id: 'mem-7-31',
+      age: 7,
+      stageNumber: 31,
+      rows: 5,
+      cols: 5,
+      observeMs: 4200,
+      start: { r: 0, c: 0 },
+      goal: { r: 2, c: 2 },
+      safePath: [
+        { r: 0, c: 0 },
+        { r: 0, c: 1 },
+        { r: 0, c: 2 },
+        { r: 0, c: 3 },
+        { r: 0, c: 4 },
+        { r: 1, c: 4 },
+        { r: 2, c: 4 },
+        { r: 3, c: 4 },
+        { r: 4, c: 4 },
+        { r: 4, c: 3 },
+        { r: 4, c: 2 },
+        { r: 4, c: 1 },
+        { r: 4, c: 0 },
+        { r: 3, c: 0 },
+        { r: 2, c: 0 },
+        { r: 2, c: 1 },
+        { r: 2, c: 2 },
+      ],
+      decoyCells: [
+        { r: 1, c: 1 },
+        { r: 1, c: 3 },
+        { r: 3, c: 1 },
+        { r: 3, c: 3 },
+      ],
+      waypoints: [
+        { r: 0, c: 4 },
+        { r: 4, c: 4 },
+        { r: 4, c: 0 },
+      ],
+    };
+  }
+
+  if (age === 7 && stageNumber === 36) {
+    // Age 7, Stage 36: 5x5 Horizontal Cosmic Loom Ribbon
+    return {
+      id: 'mem-7-36',
+      age: 7,
+      stageNumber: 36,
+      rows: 5,
+      cols: 5,
+      observeMs: 3800,
+      start: { r: 0, c: 0 },
+      goal: { r: 4, c: 4 },
+      safePath: [
+        { r: 0, c: 0 },
+        { r: 0, c: 1 },
+        { r: 0, c: 2 },
+        { r: 0, c: 3 },
+        { r: 0, c: 4 },
+        { r: 1, c: 4 },
+        { r: 2, c: 4 },
+        { r: 2, c: 3 },
+        { r: 2, c: 2 },
+        { r: 2, c: 1 },
+        { r: 2, c: 0 },
+        { r: 3, c: 0 },
+        { r: 4, c: 0 },
+        { r: 4, c: 1 },
+        { r: 4, c: 2 },
+        { r: 4, c: 3 },
+        { r: 4, c: 4 },
+      ],
+      decoyCells: [
+        { r: 1, c: 0 },
+        { r: 1, c: 2 },
+        { r: 3, c: 2 },
+        { r: 3, c: 4 },
+      ],
+      waypoints: [
+        { r: 0, c: 4 },
+        { r: 2, c: 0 },
+        { r: 4, c: 2 },
+      ],
+    };
+  }
+
+  if (age === 9 && stageNumber === 31) {
+    // Age 9, Stage 31: 6x6 Counter-Clockwise Double Spiral
+    return {
+      id: 'mem-9-31',
+      age: 9,
+      stageNumber: 31,
+      rows: 6,
+      cols: 6,
+      observeMs: 5000,
+      start: { r: 0, c: 5 },
+      goal: { r: 3, c: 2 },
+      safePath: [
+        { r: 0, c: 5 },
+        { r: 0, c: 4 },
+        { r: 0, c: 3 },
+        { r: 0, c: 2 },
+        { r: 0, c: 1 },
+        { r: 0, c: 0 },
+        { r: 1, c: 0 },
+        { r: 2, c: 0 },
+        { r: 3, c: 0 },
+        { r: 4, c: 0 },
+        { r: 5, c: 0 },
+        { r: 5, c: 1 },
+        { r: 5, c: 2 },
+        { r: 5, c: 3 },
+        { r: 5, c: 4 },
+        { r: 5, c: 5 },
+        { r: 4, c: 5 },
+        { r: 3, c: 5 },
+        { r: 2, c: 5 },
+        { r: 2, c: 4 },
+        { r: 2, c: 3 },
+        { r: 2, c: 2 },
+        { r: 3, c: 2 },
+      ],
+      decoyCells: [
+        { r: 1, c: 2 },
+        { r: 1, c: 4 },
+        { r: 3, c: 4 },
+        { r: 4, c: 2 },
+        { r: 4, c: 3 },
+      ],
+      waypoints: [
+        { r: 0, c: 0 },
+        { r: 5, c: 0 },
+        { r: 5, c: 5 },
+        { r: 2, c: 2 },
+      ],
+    };
+  }
+
+  // Age 9, Stage 36: 6x6 Cosmic Loom Interwoven Wave
   return {
-    id: 'mem-9-26',
+    id: 'mem-9-36',
     age: 9,
-    stageNumber: 26,
+    stageNumber: 36,
     rows: 6,
     cols: 6,
-    observeMs: 4800,
-    start: { r: 5, c: 0 },
-    goal: { r: 0, c: 5 },
+    observeMs: 4700,
+    start: { r: 0, c: 0 },
+    goal: { r: 5, c: 5 },
     safePath: [
-      { r: 5, c: 0 },
-      { r: 4, c: 0 },
-      { r: 3, c: 0 },
-      { r: 2, c: 0 },
-      { r: 1, c: 0 },
       { r: 0, c: 0 },
       { r: 0, c: 1 },
       { r: 0, c: 2 },
-      { r: 1, c: 2 },
-      { r: 2, c: 2 },
-      { r: 3, c: 2 },
-      { r: 4, c: 2 },
-      { r: 5, c: 2 },
-      { r: 5, c: 3 },
-      { r: 5, c: 4 },
-      { r: 4, c: 4 },
-      { r: 3, c: 4 },
-      { r: 2, c: 4 },
-      { r: 1, c: 4 },
+      { r: 0, c: 3 },
       { r: 0, c: 4 },
       { r: 0, c: 5 },
-    ],
-    decoyCells: [
-      { r: 2, c: 1 },
-      { r: 5, c: 1 },
-      { r: 0, c: 3 },
-      { r: 3, c: 3 },
+      { r: 1, c: 5 },
       { r: 2, c: 5 },
+      { r: 2, c: 4 },
+      { r: 2, c: 3 },
+      { r: 2, c: 2 },
+      { r: 2, c: 1 },
+      { r: 2, c: 0 },
+      { r: 3, c: 0 },
+      { r: 4, c: 0 },
+      { r: 4, c: 1 },
+      { r: 4, c: 2 },
+      { r: 4, c: 3 },
+      { r: 4, c: 4 },
+      { r: 4, c: 5 },
       { r: 5, c: 5 },
     ],
+    decoyCells: [
+      { r: 1, c: 1 },
+      { r: 1, c: 3 },
+      { r: 3, c: 2 },
+      { r: 3, c: 4 },
+      { r: 5, c: 1 },
+      { r: 5, c: 3 },
+    ],
     waypoints: [
-      { r: 0, c: 0 },
-      { r: 5, c: 2 },
-      { r: 5, c: 4 },
-      { r: 0, c: 4 },
+      { r: 0, c: 5 },
+      { r: 2, c: 0 },
+      { r: 4, c: 4 },
     ],
   };
 }
@@ -530,6 +756,12 @@ export function getSpatial3DStage(
   age: AgeGroup,
   stageNumber: Spatial3DStageNumber = 7
 ): Spatial3DSpec {
+  if (stageNumber >= 72) {
+    return getAscensionSpatial3DStage(age, stageNumber as AscensionSpatial3DStageNumber);
+  }
+  if (stageNumber >= 42) {
+    return getExtraSpatial3DStage(age, stageNumber as ExtraSpatial3DStageNumber);
+  }
   if (age === 7 && stageNumber === 7) {
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'cyan' },
@@ -726,26 +958,126 @@ export function getSpatial3DStage(
     };
   }
 
-  // Age 9, Stage 27: 10-Voxel Grand Sovereign Crystal Matrix
+  if (age === 9 && stageNumber === 27) {
+    // Age 9, Stage 27: 10-Voxel Grand Sovereign Crystal Matrix
+    const target: Voxel[] = normalizeVoxels([
+      { x: 0, y: 0, z: 0, accent: 'amber' },
+      { x: 1, y: 0, z: 0, accent: 'cyan' },
+      { x: 2, y: 0, z: 0, accent: 'mint' },
+      { x: 1, y: 1, z: 0, accent: 'cyan' },
+      { x: 1, y: 2, z: 0, accent: 'violet' },
+      { x: 2, y: 2, z: 0, accent: 'amber' },
+      { x: 0, y: 0, z: 1, accent: 'violet' },
+      { x: 0, y: 1, z: 1, accent: 'cyan' },
+      { x: 1, y: 1, z: 1, accent: 'mint' },
+      { x: 1, y: 1, z: 2, accent: 'amber' },
+    ]);
+    let initial = rotateVoxels(target, 'y', 1);
+    initial = rotateVoxels(initial, 'z', 1);
+    initial = rotateVoxels(initial, 'x', -1);
+    return {
+      id: 'sp3d-9-27',
+      age: 9,
+      stageNumber: 27,
+      target,
+      initial,
+    };
+  }
+
+  if (age === 7 && stageNumber === 32) {
+    // Age 7, Stage 32: 8-Voxel Octahedral Winged Cradle
+    const target: Voxel[] = normalizeVoxels([
+      { x: 1, y: 0, z: 0, accent: 'cyan' },
+      { x: 0, y: 1, z: 0, accent: 'amber' },
+      { x: 1, y: 1, z: 0, accent: 'mint' },
+      { x: 2, y: 1, z: 0, accent: 'violet' },
+      { x: 1, y: 2, z: 0, accent: 'cyan' },
+      { x: 1, y: 1, z: 1, accent: 'amber' },
+      { x: 2, y: 1, z: 1, accent: 'cyan' },
+      { x: 0, y: 0, z: 1, accent: 'mint' },
+    ]);
+    let initial = rotateVoxels(target, 'x', 1);
+    initial = rotateVoxels(initial, 'z', 1);
+    initial = rotateVoxels(initial, 'y', -1);
+    return {
+      id: 'sp3d-7-32',
+      age: 7,
+      stageNumber: 32,
+      target,
+      initial,
+    };
+  }
+
+  if (age === 7 && stageNumber === 37) {
+    // Age 7, Stage 37: 8-Voxel Twin-Cantilever Prism Tower
+    const target: Voxel[] = normalizeVoxels([
+      { x: 0, y: 0, z: 0, accent: 'mint' },
+      { x: 1, y: 0, z: 0, accent: 'cyan' },
+      { x: 1, y: 1, z: 0, accent: 'cyan' },
+      { x: 1, y: 2, z: 0, accent: 'amber' },
+      { x: 2, y: 2, z: 0, accent: 'violet' },
+      { x: 1, y: 0, z: 1, accent: 'violet' },
+      { x: 1, y: 1, z: 1, accent: 'mint' },
+      { x: 0, y: 2, z: 1, accent: 'amber' },
+    ]);
+    let initial = rotateVoxels(target, 'y', -1);
+    initial = rotateVoxels(initial, 'x', 1);
+    initial = rotateVoxels(initial, 'z', 1);
+    return {
+      id: 'sp3d-7-37',
+      age: 7,
+      stageNumber: 37,
+      target,
+      initial,
+    };
+  }
+
+  if (age === 9 && stageNumber === 32) {
+    // Age 9, Stage 32: 9-Voxel Asymmetric Crystal Satellite
+    const target: Voxel[] = normalizeVoxels([
+      { x: 0, y: 1, z: 0, accent: 'violet' },
+      { x: 1, y: 1, z: 0, accent: 'cyan' },
+      { x: 2, y: 1, z: 0, accent: 'amber' },
+      { x: 1, y: 0, z: 0, accent: 'mint' },
+      { x: 1, y: 2, z: 0, accent: 'cyan' },
+      { x: 1, y: 2, z: 1, accent: 'amber' },
+      { x: 0, y: 1, z: 1, accent: 'cyan' },
+      { x: 2, y: 0, z: 1, accent: 'violet' },
+      { x: 1, y: 1, z: 2, accent: 'mint' },
+    ]);
+    let initial = rotateVoxels(target, 'z', -1);
+    initial = rotateVoxels(initial, 'y', 1);
+    initial = rotateVoxels(initial, 'x', 1);
+    return {
+      id: 'sp3d-9-32',
+      age: 9,
+      stageNumber: 32,
+      target,
+      initial,
+    };
+  }
+
+  // Age 9, Stage 37: 11-Voxel Grand Galactic Monolith Spire
   const target: Voxel[] = normalizeVoxels([
-    { x: 0, y: 0, z: 0, accent: 'amber' },
-    { x: 1, y: 0, z: 0, accent: 'cyan' },
-    { x: 2, y: 0, z: 0, accent: 'mint' },
+    { x: 0, y: 0, z: 0, accent: 'cyan' },
+    { x: 1, y: 0, z: 0, accent: 'mint' },
+    { x: 2, y: 0, z: 0, accent: 'amber' },
+    { x: 0, y: 1, z: 0, accent: 'violet' },
     { x: 1, y: 1, z: 0, accent: 'cyan' },
-    { x: 1, y: 2, z: 0, accent: 'violet' },
-    { x: 2, y: 2, z: 0, accent: 'amber' },
-    { x: 0, y: 0, z: 1, accent: 'violet' },
-    { x: 0, y: 1, z: 1, accent: 'cyan' },
-    { x: 1, y: 1, z: 1, accent: 'mint' },
-    { x: 1, y: 1, z: 2, accent: 'amber' },
+    { x: 1, y: 2, z: 0, accent: 'amber' },
+    { x: 2, y: 2, z: 0, accent: 'mint' },
+    { x: 1, y: 0, z: 1, accent: 'violet' },
+    { x: 1, y: 1, z: 1, accent: 'cyan' },
+    { x: 2, y: 1, z: 1, accent: 'amber' },
+    { x: 0, y: 2, z: 2, accent: 'violet' },
   ]);
-  let initial = rotateVoxels(target, 'y', 1);
+  let initial = rotateVoxels(target, 'x', -1);
   initial = rotateVoxels(initial, 'z', 1);
-  initial = rotateVoxels(initial, 'x', -1);
+  initial = rotateVoxels(initial, 'y', 1);
   return {
-    id: 'sp3d-9-27',
+    id: 'sp3d-9-37',
     age: 9,
-    stageNumber: 27,
+    stageNumber: 37,
     target,
     initial,
   };

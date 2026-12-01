@@ -1,4 +1,6 @@
 import { AgeGroup } from './types';
+import { ExtraSandboxStageNumber, getExtraSandboxStage } from './stages/sandboxStagesExtra';
+import { AscensionSandboxStageNumber, getAscensionSandboxStage } from './stages/sandboxStagesAscension';
 
 export const SANDBOX_W = 800;
 export const SANDBOX_H = 500;
@@ -36,7 +38,17 @@ export interface SandboxToolbox {
   wind?: number;
 }
 
-export type SandboxStageNumber = 4 | 8 | 13 | 18 | 23 | 28;
+export type SandboxStageNumber =
+  | 4
+  | 8
+  | 13
+  | 18
+  | 23
+  | 28
+  | 33
+  | 38
+  | ExtraSandboxStageNumber
+  | AscensionSandboxStageNumber;
 
 export interface SandboxStageSpec {
   id: string;
@@ -256,6 +268,12 @@ export function getSandboxStage(
   age: AgeGroup,
   stageNumber: SandboxStageNumber
 ): SandboxStageSpec {
+  if (stageNumber >= 73) {
+    return getAscensionSandboxStage(age, stageNumber as AscensionSandboxStageNumber);
+  }
+  if (stageNumber >= 43) {
+    return getExtraSandboxStage(age, stageNumber as ExtraSandboxStageNumber);
+  }
   if (age === 7 && stageNumber === 4) {
     return {
       id: 'sb-7-4',
@@ -509,30 +527,140 @@ export function getSandboxStage(
     };
   }
 
-  // Age 9, Stage 28: Grand Supernova Zero-G Twin-Wormhole Finale
+  if (age === 9 && stageNumber === 28) {
+    // Age 9, Stage 28: Grand Supernova Zero-G Twin-Wormhole Finale
+    return {
+      id: 'sb-9-28',
+      age: 9,
+      stageNumber: 28,
+      gravityY: 0,
+      launcher: { x: 80, y: 250, vx: 245, vy: 0 },
+      portal: { x: 715, y: 250, r: 34 },
+      asteroids: [
+        { x: 315, y: 250, r: 46 },
+        { x: 470, y: 155, r: 42 },
+        { x: 470, y: 345, r: 42 },
+        { x: 585, y: 250, r: 44 },
+      ],
+      wormholes: [
+        { inX: 315, inY: 95, outX: 470, outY: 430, r: 28 },
+        { inX: 635, inY: 405, outX: 650, outY: 165, r: 28 },
+      ],
+      toolbox: {
+        plank: 2,
+        bumper: 2,
+        attractor: 2,
+        repulsor: 2,
+        wind: 2,
+      },
+    };
+  }
+
+  if (age === 7 && stageNumber === 33) {
+    // Age 7, Stage 33: Orbit-Ring Asteroid Slalom + Wormhole Leap
+    return {
+      id: 'sb-7-33',
+      age: 7,
+      stageNumber: 33,
+      gravityY: 120,
+      launcher: { x: 80, y: 140, vx: 230, vy: -10 },
+      portal: { x: 705, y: 160, r: 36 },
+      asteroids: [
+        { x: 350, y: 170, r: 44 },
+        { x: 445, y: 295, r: 44 },
+        { x: 545, y: 170, r: 40 },
+      ],
+      wormholes: [{ inX: 340, inY: 385, outX: 610, outY: 265, r: 30 }],
+      toolbox: {
+        plank: 2,
+        bumper: 2,
+        wind: 2,
+        attractor: 1,
+      },
+    };
+  }
+
+  if (age === 7 && stageNumber === 38) {
+    // Age 7, Stage 38: Anti-Gravity Twin-Wormhole Rainbow Vault
+    return {
+      id: 'sb-7-38',
+      age: 7,
+      stageNumber: 38,
+      gravityY: -155,
+      launcher: { x: 85, y: 390, vx: 225, vy: 15 },
+      portal: { x: 705, y: 360, r: 36 },
+      asteroids: [
+        { x: 330, y: 220, r: 46 },
+        { x: 495, y: 250, r: 46 },
+        { x: 610, y: 230, r: 36 },
+      ],
+      wormholes: [
+        { inX: 285, inY: 115, outX: 455, outY: 405, r: 28 },
+        { inX: 595, inY: 125, outX: 590, outY: 365, r: 28 },
+      ],
+      toolbox: {
+        plank: 2,
+        bumper: 2,
+        wind: 2,
+        attractor: 1,
+        repulsor: 1,
+      },
+    };
+  }
+
+  if (age === 9 && stageNumber === 33) {
+    // Age 9, Stage 33: Zero-G Triple-Asteroid Ricochet + Twin Wormholes
+    return {
+      id: 'sb-9-33',
+      age: 9,
+      stageNumber: 33,
+      gravityY: 0,
+      launcher: { x: 80, y: 380, vx: 245, vy: -20 },
+      portal: { x: 710, y: 120, r: 34 },
+      asteroids: [
+        { x: 310, y: 340, r: 46 },
+        { x: 435, y: 240, r: 46 },
+        { x: 565, y: 160, r: 44 },
+        { x: 565, y: 355, r: 40 },
+      ],
+      wormholes: [
+        { inX: 310, inY: 115, outX: 440, outY: 415, r: 28 },
+        { inX: 655, inY: 395, outX: 645, outY: 225, r: 28 },
+      ],
+      toolbox: {
+        plank: 2,
+        bumper: 2,
+        wind: 2,
+        attractor: 2,
+        repulsor: 2,
+      },
+    };
+  }
+
+  // Age 9, Stage 38: Galactic Crown Finale — Heavy Gravity + Twin-Wormhole Canyon
   return {
-    id: 'sb-9-28',
+    id: 'sb-9-38',
     age: 9,
-    stageNumber: 28,
-    gravityY: 0,
-    launcher: { x: 80, y: 250, vx: 245, vy: 0 },
-    portal: { x: 715, y: 250, r: 34 },
+    stageNumber: 38,
+    gravityY: 195,
+    launcher: { x: 80, y: 120, vx: 245, vy: -30 },
+    portal: { x: 715, y: 125, r: 34 },
     asteroids: [
-      { x: 315, y: 250, r: 46 },
-      { x: 470, y: 155, r: 42 },
-      { x: 470, y: 345, r: 42 },
-      { x: 585, y: 250, r: 44 },
+      { x: 320, y: 200, r: 48 },
+      { x: 455, y: 130, r: 42 },
+      { x: 485, y: 295, r: 40 },
+      { x: 610, y: 245, r: 42 },
     ],
     wormholes: [
-      { inX: 315, inY: 95, outX: 470, outY: 430, r: 28 },
-      { inX: 635, inY: 405, outX: 650, outY: 165, r: 28 },
+      { inX: 295, inY: 395, outX: 445, outY: 385, r: 28 },
+      { inX: 620, inY: 395, outX: 625, outY: 130, r: 28 },
     ],
     toolbox: {
       plank: 2,
       bumper: 2,
+      wind: 2,
       attractor: 2,
       repulsor: 2,
-      wind: 2,
     },
   };
 }

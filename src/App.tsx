@@ -19,6 +19,10 @@ import {
   saveProgress,
 } from './game/progression';
 import { cosmicSound } from './game/sound';
+import type { SystemStageNumber } from './game/systemThinking';
+import type { InhibitoryStageNumber } from './game/inhibitoryControl';
+import type { MemoryStageNumber, Spatial3DStageNumber } from './game/memorySpatial';
+import type { SandboxStageNumber } from './game/emergentSandbox';
 import { AgeGroup, AllProgress, GameScreenState, StageNumber } from './game/types';
 
 function shouldAutostart(): boolean {
@@ -269,65 +273,42 @@ export default function App() {
             key={`${selectedAge}-${activeStage}-${resetSignal}`}
             className="flex-1 min-h-0 w-full flex items-center justify-center animate-stage-enter"
           >
-            {(activeStage === 1 ||
-              activeStage === 5 ||
-              activeStage === 9 ||
-              activeStage === 14 ||
-              activeStage === 19 ||
-              activeStage === 24) && (
+            {stageDesc.pillar === 'system' && (
               <SystemBoard
                 age={selectedAge}
-                stageNumber={activeStage}
+                stageNumber={activeStage as SystemStageNumber}
                 resetSignal={resetSignal}
                 onWin={handleStageWin}
               />
             )}
-            {(activeStage === 2 ||
-              activeStage === 6 ||
-              activeStage === 10 ||
-              activeStage === 15 ||
-              activeStage === 20 ||
-              activeStage === 25) && (
+            {stageDesc.pillar === 'inhibitory' && (
               <InhibitoryBoard
                 age={selectedAge}
-                stageNumber={activeStage}
+                stageNumber={activeStage as InhibitoryStageNumber}
                 resetSignal={resetSignal}
                 onWin={handleStageWin}
               />
             )}
-            {(activeStage === 3 ||
-              activeStage === 11 ||
-              activeStage === 16 ||
-              activeStage === 21 ||
-              activeStage === 26) && (
+            {stageDesc.pillar === 'memory' && (
               <MemoryMazeBoard
                 age={selectedAge}
-                stageNumber={activeStage}
+                stageNumber={activeStage as MemoryStageNumber}
                 resetSignal={resetSignal}
                 onWin={handleStageWin}
               />
             )}
-            {(activeStage === 7 ||
-              activeStage === 12 ||
-              activeStage === 17 ||
-              activeStage === 22 ||
-              activeStage === 27) && (
+            {stageDesc.pillar === 'spatial3d' && (
               <Spatial3DBoard
                 age={selectedAge}
-                stageNumber={activeStage}
+                stageNumber={activeStage as Spatial3DStageNumber}
                 resetSignal={resetSignal}
                 onWin={handleStageWin}
               />
             )}
-            {(activeStage === 4 ||
-              activeStage === 8 ||
-              activeStage === 13 ||
-              activeStage === 18 ||
-              activeStage === 23 ||
-              activeStage === 28) && (
+            {stageDesc.pillar === 'sandbox' && (
               <SandboxBoard
                 age={selectedAge}
-                stageNumber={activeStage}
+                stageNumber={activeStage as SandboxStageNumber}
                 resetSignal={resetSignal}
                 onWin={handleStageWin}
               />

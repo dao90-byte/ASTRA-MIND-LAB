@@ -161,7 +161,11 @@ export function MemoryMazeBoard({
                 ? 'min(76vw, 420px)'
                 : spec.cols === 5
                 ? 'min(80vw, 456px)'
-                : 'min(84vw, 480px)',
+                : spec.cols === 6
+                ? 'min(84vw, 480px)'
+                : spec.cols === 7
+                ? 'min(85vw, 504px)'
+                : 'min(86vw, 520px)',
             aspectRatio: `${spec.cols} / ${spec.rows}`,
           }}
           data-testid="memory-grid"
@@ -227,7 +231,7 @@ export function MemoryMazeBoard({
           </svg>
 
           <div
-            className="relative z-20 grid gap-2 w-full h-full"
+            className={`relative z-20 grid w-full h-full ${spec.cols >= 8 ? 'gap-1.5' : 'gap-2'}`}
             style={{
               gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))`,
               gridTemplateRows: `repeat(${spec.rows}, minmax(0, 1fr))`,

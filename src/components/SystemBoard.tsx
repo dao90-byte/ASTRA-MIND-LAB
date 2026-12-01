@@ -444,7 +444,14 @@ export function SystemBoard({
         <div
           className="relative p-3 rounded-2xl cosmo-panel border border-[#22EBFF]/45"
           style={{
-            width: spec.cols === 5 ? 'min(78vw, 440px)' : 'min(82vw, 476px)',
+            width:
+              spec.cols === 5
+                ? 'min(78vw, 440px)'
+                : spec.cols === 6
+                ? 'min(82vw, 476px)'
+                : spec.cols === 7
+                ? 'min(84vw, 504px)'
+                : 'min(86vw, 520px)',
             aspectRatio: `${spec.cols} / ${spec.rows}`,
           }}
           data-testid="system-grid"
@@ -499,7 +506,7 @@ export function SystemBoard({
           )}
 
           <div
-            className="relative z-20 grid gap-1.5 w-full h-full"
+            className={`relative z-20 grid w-full h-full ${spec.cols >= 8 ? 'gap-1' : 'gap-1.5'}`}
             style={{
               gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))`,
               gridTemplateRows: `repeat(${spec.rows}, minmax(0, 1fr))`,

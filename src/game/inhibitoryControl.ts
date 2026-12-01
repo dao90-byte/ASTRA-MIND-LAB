@@ -1,4 +1,12 @@
 import { AgeGroup } from './types';
+import {
+  ExtraInhibitoryStageNumber,
+  getExtraInhibitoryStage,
+} from './stages/inhibitoryStagesExtra';
+import {
+  AscensionInhibitoryStageNumber,
+  getAscensionInhibitoryStage,
+} from './stages/inhibitoryStagesAscension';
 
 export type InhibitoryTileKind =
   | 'floor'
@@ -39,7 +47,17 @@ export interface SentinelDef {
   orbit: Coord[]; // looping or ping-pong path array
 }
 
-export type InhibitoryStageNumber = 2 | 6 | 10 | 15 | 20 | 25;
+export type InhibitoryStageNumber =
+  | 2
+  | 6
+  | 10
+  | 15
+  | 20
+  | 25
+  | 30
+  | 35
+  | ExtraInhibitoryStageNumber
+  | AscensionInhibitoryStageNumber;
 
 export interface InhibitoryStageSpec {
   id: string;
@@ -286,6 +304,12 @@ export function getInhibitoryStage(
   age: AgeGroup,
   stageNumber: InhibitoryStageNumber
 ): InhibitoryStageSpec {
+  if (stageNumber >= 70) {
+    return getAscensionInhibitoryStage(age, stageNumber as AscensionInhibitoryStageNumber);
+  }
+  if (stageNumber >= 40) {
+    return getExtraInhibitoryStage(age, stageNumber as ExtraInhibitoryStageNumber);
+  }
   if (age === 7 && stageNumber === 2) {
     const tiles = makeFloor(5, 5);
     tiles[0][3] = 'void';
@@ -764,44 +788,277 @@ export function getInhibitoryStage(
     };
   }
 
-  // Age 9, Stage 25: Triple-Switch Mirror Lock + Fragile Shortcut + Twin Sentinels
+  if (age === 9 && stageNumber === 25) {
+    // Age 9, Stage 25: Triple-Switch Mirror Lock + Fragile Shortcut + Twin Sentinels
+    const tiles = makeFloor(6, 6);
+    tiles[0][3] = 'void';
+    tiles[1][3] = 'void';
+    tiles[3][3] = 'void';
+    tiles[4][3] = 'void';
+    tiles[5][3] = 'void';
+    tiles[3][5] = 'void';
+    tiles[4][4] = 'void';
+    tiles[0][4] = 'void';
+    tiles[5][2] = 'switch'; // toggles GateA (2,3) & GateC (1,5)
+    tiles[2][1] = 'switch'; // toggles GateA (2,3) & GateB (1,4)
+    tiles[2][3] = 'gate';   // GateA (initially true)
+    tiles[1][4] = 'gate';   // GateB (initially false)
+    tiles[1][5] = 'gate';   // GateC (initially true)
+    tiles[2][4] = 'fragile';
+    tiles[0][5] = 'goal';
+    return {
+      id: 'inh-9-25',
+      age: 9,
+      stageNumber: 25,
+      rows: 6,
+      cols: 6,
+      start: { r: 5, c: 0 },
+      goal: { r: 0, c: 5 },
+      maxMoves: 16,
+      allowWait: true,
+      tiles,
+      initialGatesOpen: {
+        '2,3': true,
+        '1,4': false,
+        '1,5': true,
+      },
+      switches: [
+        { r: 5, c: 2, targets: [{ r: 2, c: 3 }, { r: 1, c: 5 }] },
+        { r: 2, c: 1, targets: [{ r: 2, c: 3 }, { r: 1, c: 4 }] },
+      ],
+      phaseGates: [],
+      sentinels: [
+        {
+          id: 's1',
+          orbit: [
+            { r: 4, c: 1 },
+            { r: 4, c: 2 },
+            { r: 3, c: 2 },
+            { r: 3, c: 1 },
+          ],
+        },
+        {
+          id: 's2',
+          orbit: [
+            { r: 2, c: 5 },
+            { r: 2, c: 4 },
+            { r: 2, c: 5 },
+            { r: 3, c: 4 },
+          ],
+        },
+      ],
+    };
+  }
+
+  if (age === 7 && stageNumber === 30) {
+    // Age 7, Stage 30: Warp-to-Ice Sentinel Timing + Remote Lock
+    const tiles = makeFloor(5, 5);
+    for (let c = 0; c < 5; c++) tiles[2][c] = 'void';
+    tiles[3][3] = 'void';
+    tiles[4][3] = 'void';
+    tiles[3][4] = 'void';
+    tiles[4][4] = 'void';
+    tiles[0][0] = 'void';
+    tiles[0][1] = 'void';
+    tiles[0][2] = 'void';
+    tiles[4][2] = 'switch';
+    tiles[3][0] = 'warp';
+    tiles[1][1] = 'ice';
+    tiles[1][2] = 'ice';
+    tiles[0][3] = 'gate';
+    tiles[0][4] = 'goal';
+    return {
+      id: 'inh-7-30',
+      age: 7,
+      stageNumber: 30,
+      rows: 5,
+      cols: 5,
+      start: { r: 4, c: 0 },
+      goal: { r: 0, c: 4 },
+      maxMoves: 12,
+      allowWait: true,
+      tiles,
+      initialGatesOpen: { '0,3': false },
+      switches: [{ r: 4, c: 2, targets: [{ r: 0, c: 3 }] }],
+      warpLinks: [{ from: { r: 3, c: 0 }, to: { r: 1, c: 0 } }],
+      phaseGates: [],
+      sentinels: [
+        {
+          id: 's1',
+          orbit: [
+            { r: 1, c: 4 },
+            { r: 1, c: 3 },
+            { r: 1, c: 2 },
+            { r: 1, c: 3 },
+          ],
+        },
+      ],
+    };
+  }
+
+  if (age === 7 && stageNumber === 35) {
+    // Age 7, Stage 35: Fragile Zigzag Gauntlet + Twin Phase Gates + Sentinel
+    const tiles = makeFloor(5, 5);
+    tiles[4][2] = 'void';
+    tiles[4][3] = 'void';
+    tiles[4][4] = 'void';
+    tiles[3][0] = 'void';
+    tiles[3][3] = 'void';
+    tiles[3][4] = 'void';
+    tiles[2][0] = 'void';
+    tiles[1][0] = 'void';
+    tiles[1][1] = 'void';
+    tiles[1][2] = 'void';
+    tiles[1][4] = 'void';
+    tiles[0][0] = 'void';
+    tiles[0][1] = 'void';
+    tiles[0][2] = 'void';
+    tiles[3][1] = 'fragile';
+    tiles[2][2] = 'phase_gate';
+    tiles[1][3] = 'fragile';
+    tiles[0][3] = 'phase_gate';
+    tiles[0][4] = 'goal';
+    return {
+      id: 'inh-7-35',
+      age: 7,
+      stageNumber: 35,
+      rows: 5,
+      cols: 5,
+      start: { r: 4, c: 0 },
+      goal: { r: 0, c: 4 },
+      maxMoves: 13,
+      allowWait: true,
+      tiles,
+      initialGatesOpen: {},
+      switches: [],
+      phaseGates: [
+        { r: 2, c: 2, period: 2, openMod: 0 },
+        { r: 0, c: 3, period: 2, openMod: 1 },
+      ],
+      sentinels: [
+        {
+          id: 's1',
+          orbit: [
+            { r: 2, c: 1 },
+            { r: 2, c: 2 },
+            { r: 2, c: 3 },
+            { r: 2, c: 2 },
+          ],
+        },
+      ],
+    };
+  }
+
+  if (age === 9 && stageNumber === 30) {
+    // Age 9, Stage 30: Twin-Warp Cascade + Dual Switch + Ice Runway + Twin Sentinels
+    const tiles = makeFloor(6, 6);
+    for (let c = 0; c < 6; c++) tiles[1][c] = 'void';
+    tiles[2][4] = 'void';
+    tiles[2][5] = 'void';
+    tiles[3][3] = 'void';
+    tiles[3][4] = 'void';
+    tiles[3][5] = 'void';
+    tiles[4][3] = 'void';
+    tiles[4][4] = 'void';
+    tiles[4][5] = 'void';
+    tiles[5][3] = 'void';
+    tiles[5][4] = 'void';
+    tiles[5][5] = 'void';
+    tiles[5][2] = 'switch'; // opens GateA (2,2)
+    tiles[4][0] = 'warp';   // -> (2,0)
+    tiles[3][1] = 'switch'; // opens GateB (0,4)
+    tiles[2][2] = 'gate';   // GateA
+    tiles[2][3] = 'warp';   // -> (0,0)
+    tiles[0][1] = 'ice';
+    tiles[0][2] = 'ice';
+    tiles[0][4] = 'gate';   // GateB
+    tiles[0][5] = 'goal';
+    return {
+      id: 'inh-9-30',
+      age: 9,
+      stageNumber: 30,
+      rows: 6,
+      cols: 6,
+      start: { r: 5, c: 0 },
+      goal: { r: 0, c: 5 },
+      maxMoves: 17,
+      allowWait: true,
+      tiles,
+      initialGatesOpen: {
+        '2,2': false,
+        '0,4': false,
+      },
+      switches: [
+        { r: 5, c: 2, targets: [{ r: 2, c: 2 }] },
+        { r: 3, c: 1, targets: [{ r: 0, c: 4 }] },
+      ],
+      warpLinks: [
+        { from: { r: 4, c: 0 }, to: { r: 2, c: 0 } },
+        { from: { r: 2, c: 3 }, to: { r: 0, c: 0 } },
+      ],
+      phaseGates: [],
+      sentinels: [
+        {
+          id: 's1',
+          orbit: [
+            { r: 3, c: 2 },
+            { r: 3, c: 1 },
+            { r: 3, c: 2 },
+            { r: 2, c: 2 },
+          ],
+        },
+        {
+          id: 's2',
+          orbit: [
+            { r: 0, c: 2 },
+            { r: 0, c: 3 },
+            { r: 0, c: 4 },
+            { r: 0, c: 3 },
+          ],
+        },
+      ],
+    };
+  }
+
+  // Age 9, Stage 35: Eclipse Seal — Coupled Switches + Fragile Bridge + Phase Gate + Twin Sentinels
   const tiles = makeFloor(6, 6);
   tiles[0][3] = 'void';
   tiles[1][3] = 'void';
-  tiles[3][3] = 'void';
+  tiles[2][3] = 'void';
   tiles[4][3] = 'void';
   tiles[5][3] = 'void';
-  tiles[3][5] = 'void';
+  tiles[1][5] = 'void';
   tiles[4][4] = 'void';
-  tiles[0][4] = 'void';
-  tiles[5][2] = 'switch'; // toggles GateA (2,3) & GateC (1,5)
-  tiles[2][1] = 'switch'; // toggles GateA (2,3) & GateB (1,4)
-  tiles[2][3] = 'gate';   // GateA (initially true)
-  tiles[1][4] = 'gate';   // GateB (initially false)
-  tiles[1][5] = 'gate';   // GateC (initially true)
-  tiles[2][4] = 'fragile';
+  tiles[4][5] = 'void';
+  tiles[5][4] = 'void';
+  tiles[5][5] = 'void';
+  tiles[5][2] = 'switch'; // toggles GateA (3,3) AND GateC (0,4)
+  tiles[4][0] = 'switch'; // toggles GateA (3,3)
+  tiles[3][3] = 'gate';   // GateA (initially open)
+  tiles[3][4] = 'fragile';
+  tiles[1][4] = 'phase_gate';
+  tiles[0][4] = 'gate';   // GateC (initially closed)
   tiles[0][5] = 'goal';
   return {
-    id: 'inh-9-25',
+    id: 'inh-9-35',
     age: 9,
-    stageNumber: 25,
+    stageNumber: 35,
     rows: 6,
     cols: 6,
     start: { r: 5, c: 0 },
     goal: { r: 0, c: 5 },
-    maxMoves: 16,
+    maxMoves: 18,
     allowWait: true,
     tiles,
     initialGatesOpen: {
-      '2,3': true,
-      '1,4': false,
-      '1,5': true,
+      '3,3': true,
+      '0,4': false,
     },
     switches: [
-      { r: 5, c: 2, targets: [{ r: 2, c: 3 }, { r: 1, c: 5 }] },
-      { r: 2, c: 1, targets: [{ r: 2, c: 3 }, { r: 1, c: 4 }] },
+      { r: 5, c: 2, targets: [{ r: 3, c: 3 }, { r: 0, c: 4 }] },
+      { r: 4, c: 0, targets: [{ r: 3, c: 3 }] },
     ],
-    phaseGates: [],
+    phaseGates: [{ r: 1, c: 4, period: 2, openMod: 0 }],
     sentinels: [
       {
         id: 's1',
@@ -818,7 +1075,7 @@ export function getInhibitoryStage(
           { r: 2, c: 5 },
           { r: 2, c: 4 },
           { r: 2, c: 5 },
-          { r: 3, c: 4 },
+          { r: 3, c: 5 },
         ],
       },
     ],

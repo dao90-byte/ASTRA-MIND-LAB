@@ -57,9 +57,9 @@ function assertToolboxRespected(tools: PlacedTool[], toolbox: SandboxToolbox) {
   }
 }
 
-test('Progression unlocks strictly sequentially 1..28 and awards independent medals per age track', () => {
+test('Progression unlocks strictly sequentially 1..98 and awards independent medals per age track', () => {
   let p = createInitialProgress();
-  assert.equal(TOTAL_STAGES, 28);
+  assert.equal(TOTAL_STAGES, 98);
   assert.equal(isStageUnlocked(p, 7, 1), true);
   assert.equal(isStageUnlocked(p, 7, 2), false);
   assert.equal(isStageUnlocked(p, 9, 2), false);
@@ -70,8 +70,8 @@ test('Progression unlocks strictly sequentially 1..28 and awards independent med
     assert.equal(isStageUnlocked(p, 7, (s + 1) as StageNumber), true);
     assert.equal(isStageUnlocked(p, 9, 2), false);
   }
-  p = completeStageInProgress(p, 7, 28);
-  assert.equal(p[7].earnedMedals.length, 28);
+  p = completeStageInProgress(p, 7, 98);
+  assert.equal(p[7].earnedMedals.length, 98);
   assert.equal(p[9].earnedMedals.length, 0);
 });
 
@@ -276,6 +276,473 @@ test('System Thinking Age 9 Stage 1 & Stage 5 & Stage 9 (Dual Mirror + Twin Port
   g924[4][3] = { kind: 'converter', rot: 1 }; // E-W amber -> cyan into target(4,2)
   assertInventoryRespected(g924, spec924.inventory);
   assert.equal(simulateSystemGrid(g924).won, true);
+
+  // Age 7 Stage 29: Twin-Mirror & Converter Diamond Cross (3 Targets)
+  const spec729 = getSystemStage(7, 29);
+  assert.equal(simulateSystemGrid(spec729.grid).won, false);
+  const g729 = spec729.grid.map((row) => row.map((c) => ({ ...c })));
+  g729[1][1] = { kind: 'straight', rot: 0 };
+  g729[2][1] = { kind: 'mirror', rot: 1 }; // '\' reflects N->E (cyan) and S->W (amber)
+  g729[2][2] = { kind: 'straight', rot: 1 };
+  g729[2][3] = { kind: 'bridge', rot: 0 };
+  g729[3][3] = { kind: 'splitter', rot: 3 }; // open N, S, W
+  g729[1][3] = { kind: 'converter', rot: 0 }; // N-S amber -> cyan
+  g729[3][2] = { kind: 'straight', rot: 1 };
+  g729[3][1] = { kind: 'elbow', rot: 0 }; // N-E
+  assertInventoryRespected(g729, spec729.inventory);
+  assert.equal(simulateSystemGrid(g729).won, true);
+
+  // Age 7 Stage 34: Twin-Portal Chromatic Matrix across Obsidian Barrier
+  const spec734 = getSystemStage(7, 34);
+  assert.equal(simulateSystemGrid(spec734.grid).won, false);
+  const g734 = spec734.grid.map((row) => row.map((c) => ({ ...c })));
+  g734[0][1] = { kind: 'splitter', rot: 2 }; // open E, S, W
+  g734[0][2] = { kind: 'converter', rot: 1 }; // E-W cyan -> amber
+  g734[0][3] = { kind: 'splitter', rot: 2 }; // open E, S, W
+  g734[4][2] = { kind: 'elbow', rot: 3 }; // W-N (Portal A exits (3,2) S -> W)
+  g734[4][1] = { kind: 'straight', rot: 1 };
+  g734[4][3] = { kind: 'elbow', rot: 0 }; // N-E (Portal B exits (3,3) S -> E)
+  assertInventoryRespected(g734, spec734.inventory);
+  assert.equal(simulateSystemGrid(g734).won, true);
+
+  // Age 9 Stage 29: Dual-AND Chromatic Bridge Inversion
+  const spec929 = getSystemStage(9, 29);
+  assert.equal(simulateSystemGrid(spec929.grid).won, false);
+  const g929 = spec929.grid.map((row) => row.map((c) => ({ ...c })));
+  // Cyan rising up col 2 -> bridge (3,2) -> splitter (2,2) -> AND gate (1,4)
+  g929[4][2] = { kind: 'straight', rot: 0 };
+  g929[3][2] = { kind: 'bridge', rot: 0 };
+  g929[2][2] = { kind: 'splitter', rot: 1 }; // open N, E, S
+  g929[2][3] = { kind: 'straight', rot: 1 };
+  g929[2][4] = { kind: 'elbow', rot: 3 }; // W-N
+  g929[1][2] = { kind: 'straight', rot: 0 };
+  g929[0][2] = { kind: 'elbow', rot: 1 }; // E-S
+  g929[0][3] = { kind: 'straight', rot: 1 };
+  g929[0][4] = { kind: 'elbow', rot: 2 }; // S-W
+  // Amber dropping col 1 -> bridge (3,2) -> splitter (3,3) -> AND gate (4,4)
+  g929[1][1] = { kind: 'straight', rot: 0 };
+  g929[2][1] = { kind: 'straight', rot: 0 };
+  g929[3][1] = { kind: 'elbow', rot: 0 }; // N-E
+  g929[3][3] = { kind: 'splitter', rot: 2 }; // open E, S, W
+  g929[3][4] = { kind: 'elbow', rot: 2 }; // S-W
+  g929[4][3] = { kind: 'straight', rot: 0 };
+  g929[5][3] = { kind: 'elbow', rot: 0 }; // N-E
+  g929[5][4] = { kind: 'elbow', rot: 3 }; // W-N
+  assertInventoryRespected(g929, spec929.inventory);
+  assert.equal(simulateSystemGrid(g929).won, true);
+
+  // Age 9 Stage 34: Quantum Core Tri-Logic Finale
+  const spec934 = getSystemStage(9, 34);
+  assert.equal(simulateSystemGrid(spec934.grid).won, false);
+  const g934 = spec934.grid.map((row) => row.map((c) => ({ ...c })));
+  g934[1][1] = { kind: 'straight', rot: 0 };
+  g934[2][1] = { kind: 'mirror', rot: 1 }; // '\' N->E(Portal A) & S->W(Portal B)
+  g934[3][1] = { kind: 'straight', rot: 0 };
+  g934[4][1] = { kind: 'converter', rot: 0 }; // N-S cyan -> amber
+  g934[0][4] = { kind: 'elbow', rot: 2 }; // S-W into XOR gate (1,4)
+  g934[3][4] = { kind: 'splitter', rot: 2 }; // open E, S, W -> S(AND N) & W
+  g934[3][3] = { kind: 'elbow', rot: 1 }; // E-S
+  g934[4][3] = { kind: 'straight', rot: 0 };
+  g934[5][3] = { kind: 'elbow', rot: 0 }; // N-E
+  g934[5][4] = { kind: 'elbow', rot: 3 }; // W-N into AND gate (4,4)
+  assertInventoryRespected(g934, spec934.inventory);
+  assert.equal(simulateSystemGrid(g934).won, true);
+});
+
+test('System Thinking Stages 39, 44, 49, 54, 59, 64 solve cleanly within inventory across Age 7 and Age 9', () => {
+  // Age 7 Stage 39
+  const s739 = getSystemStage(7, 39);
+  assert.equal(simulateSystemGrid(s739.grid).won, false);
+  const g739 = s739.grid.map((r) => r.map((c) => ({ ...c })));
+  g739[1][1] = { kind: 'straight', rot: 0 };
+  g739[2][1] = { kind: 'mirror', rot: 1 };
+  g739[2][2] = { kind: 'straight', rot: 1 };
+  g739[2][3] = { kind: 'straight', rot: 1 };
+  g739[2][4] = { kind: 'bridge', rot: 0 };
+  g739[4][4] = { kind: 'straight', rot: 0 };
+  g739[3][4] = { kind: 'splitter', rot: 3 };
+  g739[1][4] = { kind: 'converter', rot: 0 };
+  g739[3][3] = { kind: 'straight', rot: 1 };
+  g739[3][2] = { kind: 'straight', rot: 1 };
+  g739[3][1] = { kind: 'elbow', rot: 0 };
+  assertInventoryRespected(g739, s739.inventory);
+  assert.equal(simulateSystemGrid(g739).won, true);
+
+  // Age 7 Stage 44
+  const s744 = getSystemStage(7, 44);
+  assert.equal(simulateSystemGrid(s744.grid).won, false);
+  const g744 = s744.grid.map((r) => r.map((c) => ({ ...c })));
+  g744[1][2] = { kind: 'straight', rot: 0 };
+  g744[2][2] = { kind: 'mirror', rot: 1 };
+  g744[2][3] = { kind: 'straight', rot: 1 };
+  g744[3][1] = { kind: 'straight', rot: 1 };
+  g744[3][2] = { kind: 'bridge', rot: 0 };
+  g744[3][3] = { kind: 'splitter', rot: 2 };
+  g744[3][4] = { kind: 'straight', rot: 1 };
+  g744[4][3] = { kind: 'converter', rot: 0 };
+  g744[4][2] = { kind: 'straight', rot: 0 };
+  g744[2][1] = { kind: 'straight', rot: 1 };
+  assertInventoryRespected(g744, s744.inventory);
+  assert.equal(simulateSystemGrid(g744).won, true);
+
+  // Age 7 Stage 49
+  const s749 = getSystemStage(7, 49);
+  assert.equal(simulateSystemGrid(s749.grid).won, false);
+  const g749 = s749.grid.map((r) => r.map((c) => ({ ...c })));
+  g749[0][1] = { kind: 'splitter', rot: 2 };
+  g749[0][2] = { kind: 'converter', rot: 1 };
+  g749[0][3] = { kind: 'straight', rot: 1 };
+  g749[0][4] = { kind: 'splitter', rot: 2 };
+  g749[4][1] = { kind: 'converter', rot: 0 };
+  g749[5][1] = { kind: 'elbow', rot: 3 };
+  g749[4][4] = { kind: 'converter', rot: 0 };
+  g749[5][4] = { kind: 'elbow', rot: 0 };
+  assertInventoryRespected(g749, s749.inventory);
+  assert.equal(simulateSystemGrid(g749).won, true);
+
+  // Age 7 Stage 54
+  const s754 = getSystemStage(7, 54);
+  assert.equal(simulateSystemGrid(s754.grid).won, false);
+  const g754 = s754.grid.map((r) => r.map((c) => ({ ...c })));
+  g754[1][2] = { kind: 'straight', rot: 0 };
+  g754[2][2] = { kind: 'mirror', rot: 0 };
+  g754[2][1] = { kind: 'splitter', rot: 0 };
+  g754[1][1] = { kind: 'converter', rot: 0 };
+  g754[0][1] = { kind: 'elbow', rot: 2 };
+  g754[4][3] = { kind: 'straight', rot: 0 };
+  g754[3][3] = { kind: 'straight', rot: 0 };
+  g754[2][3] = { kind: 'mirror', rot: 0 };
+  g754[2][4] = { kind: 'splitter', rot: 2 };
+  g754[3][4] = { kind: 'converter', rot: 0 };
+  g754[4][4] = { kind: 'straight', rot: 0 };
+  g754[5][4] = { kind: 'elbow', rot: 0 };
+  assertInventoryRespected(g754, s754.inventory);
+  assert.equal(simulateSystemGrid(g754).won, true);
+
+  // Age 7 Stage 59
+  const s759 = getSystemStage(7, 59);
+  assert.equal(simulateSystemGrid(s759.grid).won, false);
+  const g759 = s759.grid.map((r) => r.map((c) => ({ ...c })));
+  g759[1][1] = { kind: 'straight', rot: 0 };
+  g759[2][1] = { kind: 'mirror', rot: 1 };
+  g759[0][4] = { kind: 'splitter', rot: 2 };
+  g759[1][4] = { kind: 'converter', rot: 0 };
+  g759[2][4] = { kind: 'elbow', rot: 0 };
+  g759[4][1] = { kind: 'straight', rot: 0 };
+  g759[3][1] = { kind: 'straight', rot: 0 };
+  g759[4][4] = { kind: 'splitter', rot: 0 };
+  g759[3][4] = { kind: 'elbow', rot: 1 };
+  g759[4][3] = { kind: 'converter', rot: 1 };
+  g759[4][2] = { kind: 'elbow', rot: 1 };
+  assertInventoryRespected(g759, s759.inventory);
+  assert.equal(simulateSystemGrid(g759).won, true);
+
+  // Age 7 Stage 64
+  const s764 = getSystemStage(7, 64);
+  assert.equal(simulateSystemGrid(s764.grid).won, false);
+  const g764 = s764.grid.map((r) => r.map((c) => ({ ...c })));
+  g764[1][2] = { kind: 'straight', rot: 0 };
+  g764[2][2] = { kind: 'bridge', rot: 0 };
+  g764[3][2] = { kind: 'straight', rot: 0 };
+  g764[4][2] = { kind: 'straight', rot: 0 };
+  g764[5][2] = { kind: 'splitter', rot: 0 };
+  g764[5][1] = { kind: 'straight', rot: 1 };
+  g764[0][4] = { kind: 'converter', rot: 1 };
+  g764[2][1] = { kind: 'straight', rot: 1 };
+  g764[2][3] = { kind: 'elbow', rot: 2 };
+  g764[3][3] = { kind: 'elbow', rot: 0 };
+  g764[3][4] = { kind: 'splitter', rot: 2 };
+  g764[4][4] = { kind: 'converter', rot: 0 };
+  g764[5][4] = { kind: 'elbow', rot: 0 };
+  assertInventoryRespected(g764, s764.inventory);
+  assert.equal(simulateSystemGrid(g764).won, true);
+
+  // Age 9 Stage 39
+  const s939 = getSystemStage(9, 39);
+  assert.equal(simulateSystemGrid(s939.grid).won, false);
+  const g939 = s939.grid.map((r) => r.map((c) => ({ ...c })));
+  g939[1][2] = { kind: 'straight', rot: 0 };
+  g939[2][2] = { kind: 'bridge', rot: 0 };
+  g939[3][2] = { kind: 'splitter', rot: 1 };
+  g939[3][3] = { kind: 'straight', rot: 1 };
+  g939[3][4] = { kind: 'elbow', rot: 2 };
+  g939[4][2] = { kind: 'straight', rot: 0 };
+  g939[5][2] = { kind: 'splitter', rot: 0 };
+  g939[5][1] = { kind: 'straight', rot: 1 };
+  g939[5][3] = { kind: 'straight', rot: 1 };
+  g939[5][4] = { kind: 'elbow', rot: 3 };
+  g939[2][1] = { kind: 'straight', rot: 1 };
+  g939[2][3] = { kind: 'straight', rot: 1 };
+  g939[2][4] = { kind: 'elbow', rot: 3 };
+  assertInventoryRespected(g939, s939.inventory);
+  assert.equal(simulateSystemGrid(g939).won, true);
+
+  // Age 9 Stage 44 (7x7)
+  const s944 = getSystemStage(9, 44);
+  assert.equal(simulateSystemGrid(s944.grid).won, false);
+  const g944 = s944.grid.map((r) => r.map((c) => ({ ...c })));
+  g944[1][2] = { kind: 'splitter', rot: 1 };
+  g944[1][3] = { kind: 'elbow', rot: 3 };
+  g944[0][3] = { kind: 'elbow', rot: 1 };
+  g944[0][4] = { kind: 'straight', rot: 1 };
+  g944[0][5] = { kind: 'elbow', rot: 2 };
+  g944[2][2] = { kind: 'straight', rot: 0 };
+  g944[3][2] = { kind: 'bridge', rot: 0 };
+  g944[4][2] = { kind: 'straight', rot: 0 };
+  g944[5][2] = { kind: 'straight', rot: 0 };
+  g944[6][2] = { kind: 'elbow', rot: 0 };
+  g944[6][3] = { kind: 'straight', rot: 1 };
+  g944[6][4] = { kind: 'straight', rot: 1 };
+  g944[6][5] = { kind: 'elbow', rot: 3 };
+  g944[3][1] = { kind: 'straight', rot: 1 };
+  g944[3][3] = { kind: 'splitter', rot: 3 };
+  g944[2][3] = { kind: 'elbow', rot: 1 };
+  g944[2][4] = { kind: 'straight', rot: 1 };
+  g944[2][5] = { kind: 'elbow', rot: 2 };
+  g944[4][3] = { kind: 'elbow', rot: 0 };
+  g944[4][4] = { kind: 'straight', rot: 1 };
+  g944[4][5] = { kind: 'elbow', rot: 3 };
+  assertInventoryRespected(g944, s944.inventory);
+  assert.equal(simulateSystemGrid(g944).won, true);
+
+  // Age 9 Stage 49 (7x7)
+  const s949 = getSystemStage(9, 49);
+  assert.equal(simulateSystemGrid(s949.grid).won, false);
+  const g949 = s949.grid.map((r) => r.map((c) => ({ ...c })));
+  g949[1][1] = { kind: 'straight', rot: 0 };
+  g949[2][1] = { kind: 'elbow', rot: 0 };
+  g949[0][4] = { kind: 'splitter', rot: 2 };
+  g949[0][5] = { kind: 'elbow', rot: 2 };
+  g949[1][4] = { kind: 'straight', rot: 0 };
+  g949[2][4] = { kind: 'elbow', rot: 0 };
+  g949[2][5] = { kind: 'elbow', rot: 3 };
+  g949[5][1] = { kind: 'converter', rot: 0 };
+  g949[4][1] = { kind: 'elbow', rot: 1 };
+  g949[6][4] = { kind: 'splitter', rot: 0 };
+  g949[6][5] = { kind: 'elbow', rot: 3 };
+  g949[5][4] = { kind: 'straight', rot: 0 };
+  g949[4][4] = { kind: 'elbow', rot: 1 };
+  g949[4][5] = { kind: 'elbow', rot: 2 };
+  assertInventoryRespected(g949, s949.inventory);
+  assert.equal(simulateSystemGrid(g949).won, true);
+
+  // Age 9 Stage 54 (7x7)
+  const s954 = getSystemStage(9, 54);
+  assert.equal(simulateSystemGrid(s954.grid).won, false);
+  const g954 = s954.grid.map((r) => r.map((c) => ({ ...c })));
+  g954[1][1] = { kind: 'straight', rot: 0 };
+  g954[2][1] = { kind: 'straight', rot: 0 };
+  g954[3][1] = { kind: 'mirror', rot: 1 };
+  g954[3][2] = { kind: 'straight', rot: 1 };
+  g954[3][3] = { kind: 'splitter', rot: 0 };
+  g954[2][3] = { kind: 'straight', rot: 0 };
+  g954[1][3] = { kind: 'straight', rot: 0 };
+  g954[3][4] = { kind: 'converter', rot: 1 };
+  g954[3][5] = { kind: 'elbow', rot: 3 };
+  g954[2][5] = { kind: 'splitter', rot: 3 };
+  g954[2][4] = { kind: 'elbow', rot: 0 };
+  g954[1][4] = { kind: 'straight', rot: 0 };
+  g954[0][4] = { kind: 'elbow', rot: 1 };
+  g954[0][5] = { kind: 'elbow', rot: 2 };
+  g954[5][1] = { kind: 'straight', rot: 0 };
+  g954[4][1] = { kind: 'straight', rot: 0 };
+  g954[6][5] = { kind: 'elbow', rot: 0 };
+  assertInventoryRespected(g954, s954.inventory);
+  assert.equal(simulateSystemGrid(g954).won, true);
+
+  // Age 9 Stage 59 (7x7)
+  const s959 = getSystemStage(9, 59);
+  assert.equal(simulateSystemGrid(s959.grid).won, false);
+  const g959 = s959.grid.map((r) => r.map((c) => ({ ...c })));
+  g959[1][1] = { kind: 'straight', rot: 0 };
+  g959[2][1] = { kind: 'mirror', rot: 1 };
+  g959[0][4] = { kind: 'splitter', rot: 2 };
+  g959[0][5] = { kind: 'elbow', rot: 2 };
+  g959[1][4] = { kind: 'straight', rot: 0 };
+  g959[2][4] = { kind: 'splitter', rot: 1 };
+  g959[2][5] = { kind: 'elbow', rot: 3 };
+  g959[3][4] = { kind: 'elbow', rot: 3 };
+  g959[3][3] = { kind: 'straight', rot: 1 };
+  g959[3][2] = { kind: 'elbow', rot: 1 };
+  g959[4][2] = { kind: 'straight', rot: 0 };
+  g959[5][1] = { kind: 'straight', rot: 0 };
+  g959[4][1] = { kind: 'straight', rot: 0 };
+  g959[3][1] = { kind: 'straight', rot: 0 };
+  g959[4][5] = { kind: 'splitter', rot: 2 };
+  g959[4][4] = { kind: 'elbow', rot: 1 };
+  g959[5][4] = { kind: 'straight', rot: 0 };
+  g959[6][4] = { kind: 'elbow', rot: 0 };
+  g959[6][5] = { kind: 'elbow', rot: 3 };
+  assertInventoryRespected(g959, s959.inventory);
+  assert.equal(simulateSystemGrid(g959).won, true);
+
+  // Age 9 Stage 64 (7x7 Apex Architecture)
+  const s964 = getSystemStage(9, 64);
+  assert.equal(simulateSystemGrid(s964.grid).won, false);
+  const g964 = s964.grid.map((r) => r.map((c) => ({ ...c })));
+  g964[1][1] = { kind: 'straight', rot: 0 };
+  g964[2][1] = { kind: 'mirror', rot: 1 };
+  g964[0][4] = { kind: 'splitter', rot: 2 };
+  g964[0][5] = { kind: 'elbow', rot: 2 };
+  g964[1][4] = { kind: 'straight', rot: 0 };
+  g964[2][4] = { kind: 'splitter', rot: 1 };
+  g964[2][5] = { kind: 'elbow', rot: 3 };
+  g964[3][4] = { kind: 'elbow', rot: 3 };
+  g964[3][3] = { kind: 'straight', rot: 1 };
+  g964[3][2] = { kind: 'elbow', rot: 1 };
+  g964[4][2] = { kind: 'straight', rot: 0 };
+  g964[5][1] = { kind: 'straight', rot: 0 };
+  g964[4][1] = { kind: 'splitter', rot: 3 };
+  g964[3][1] = { kind: 'converter', rot: 0 };
+  g964[4][5] = { kind: 'splitter', rot: 2 };
+  g964[4][4] = { kind: 'elbow', rot: 1 };
+  g964[5][4] = { kind: 'straight', rot: 0 };
+  g964[6][4] = { kind: 'elbow', rot: 0 };
+  g964[6][5] = { kind: 'elbow', rot: 3 };
+  assertInventoryRespected(g964, s964.inventory);
+  assert.equal(simulateSystemGrid(g964).won, true);
+});
+
+test('System Thinking Ascension Stages 69, 74, 79, 84, 89, 94 solve cleanly within inventory across Age 7 and Age 9', () => {
+  type Placement = [number, number, 'straight' | 'elbow' | 'splitter' | 'mirror' | 'bridge' | 'converter', 0 | 1 | 2 | 3];
+  const S = 'straight' as const;
+  const E = 'elbow' as const;
+  const Sp = 'splitter' as const;
+  const M = 'mirror' as const;
+  const B = 'bridge' as const;
+  const C = 'converter' as const;
+
+  const solutions: Array<{ age: 7 | 9; stage: 69 | 74 | 79 | 84 | 89 | 94; placements: Placement[] }> = [
+    {
+      age: 7,
+      stage: 69,
+      placements: [
+        [1, 1, S, 0], [2, 1, M, 1], [0, 4, Sp, 2], [1, 4, C, 0], [2, 4, E, 0],
+        [4, 4, S, 0], [3, 4, E, 2], [5, 1, Sp, 0], [4, 1, C, 0], [3, 1, E, 2],
+      ],
+    },
+    {
+      age: 7,
+      stage: 74,
+      placements: [
+        [1, 2, S, 0], [2, 2, S, 0], [3, 2, Sp, 0], [3, 1, Sp, 0], [2, 1, C, 0],
+        [1, 1, S, 0], [0, 1, E, 2], [3, 3, S, 1], [5, 4, E, 2], [5, 3, S, 1],
+        [5, 2, S, 1], [5, 1, E, 1], [6, 1, E, 3],
+      ],
+    },
+    {
+      age: 7,
+      stage: 79,
+      placements: [
+        [1, 3, S, 0], [2, 3, S, 0], [3, 3, B, 0], [4, 3, S, 0], [5, 3, S, 0],
+        [1, 4, S, 0], [2, 4, E, 0], [2, 5, Sp, 0], [1, 5, C, 0], [0, 5, E, 1],
+        [3, 1, S, 1], [3, 2, S, 1], [3, 4, S, 1], [3, 5, S, 1], [5, 1, Sp, 2],
+        [6, 1, E, 3], [5, 2, E, 3], [4, 2, E, 2], [4, 1, C, 1],
+      ],
+    },
+    {
+      age: 7,
+      stage: 84,
+      placements: [
+        [1, 2, S, 0], [2, 2, M, 1], [5, 2, S, 0], [4, 2, S, 0], [3, 2, S, 0],
+        [2, 1, Sp, 0], [1, 1, C, 0], [0, 1, E, 2], [2, 3, S, 1], [2, 4, S, 1],
+        [2, 5, Sp, 2], [3, 5, C, 0], [4, 5, S, 0], [5, 5, S, 0], [6, 5, E, 0],
+      ],
+    },
+    {
+      age: 7,
+      stage: 89,
+      placements: [
+        [1, 1, S, 0], [2, 1, M, 1], [5, 1, S, 0], [4, 1, S, 0], [3, 1, S, 0],
+        [0, 4, S, 1], [0, 5, Sp, 2], [1, 5, C, 0], [2, 5, E, 0], [4, 5, S, 1],
+        [4, 4, Sp, 2], [5, 4, C, 0], [6, 4, E, 3],
+      ],
+    },
+    {
+      age: 7,
+      stage: 94,
+      placements: [
+        [1, 2, S, 0], [2, 2, Sp, 3], [2, 1, S, 1], [2, 0, E, 1], [3, 0, S, 0],
+        [4, 0, S, 0], [5, 0, S, 0], [3, 2, M, 1], [5, 2, S, 0], [4, 2, S, 0],
+        [0, 5, Sp, 2], [1, 5, C, 0], [2, 5, E, 0], [6, 5, Sp, 0], [5, 5, S, 0],
+        [4, 5, E, 1], [6, 4, C, 1],
+      ],
+    },
+    {
+      age: 9,
+      stage: 69,
+      placements: [
+        [1, 1, Sp, 1], [1, 2, E, 3], [0, 2, E, 1], [0, 3, S, 1], [0, 4, S, 1],
+        [0, 5, E, 2], [2, 1, E, 0], [2, 2, S, 1], [2, 3, S, 1], [2, 4, S, 1],
+        [2, 5, E, 3], [6, 2, Sp, 0], [6, 3, S, 1], [6, 4, Sp, 0], [6, 5, E, 3],
+        [5, 4, S, 0], [4, 4, E, 1], [4, 5, E, 2],
+      ],
+    },
+    {
+      age: 9,
+      stage: 74,
+      placements: [
+        [1, 2, S, 0], [2, 2, Sp, 1], [2, 3, E, 3], [3, 2, B, 0], [4, 2, E, 0],
+        [4, 3, S, 1], [4, 4, S, 1], [4, 5, E, 2], [5, 5, Sp, 1], [5, 6, E, 2],
+        [6, 5, S, 0], [7, 5, E, 0], [7, 6, E, 3], [3, 1, Sp, 2], [4, 1, S, 0],
+        [5, 1, E, 0], [5, 2, S, 1], [5, 3, E, 2], [3, 3, S, 1], [3, 4, S, 1],
+        [3, 5, E, 3], [2, 5, Sp, 1], [2, 6, E, 3], [1, 5, S, 0], [0, 5, E, 1],
+        [0, 6, E, 2],
+      ],
+    },
+    {
+      age: 9,
+      stage: 79,
+      placements: [
+        [1, 1, S, 0], [2, 1, S, 0], [3, 1, E, 0], [6, 1, C, 0], [5, 1, S, 0],
+        [4, 1, E, 1], [0, 5, Sp, 2], [0, 6, E, 2], [1, 5, S, 0], [2, 5, Sp, 1],
+        [2, 6, E, 3], [7, 5, Sp, 0], [7, 6, E, 3], [6, 5, S, 0], [5, 5, E, 1],
+        [5, 6, E, 2],
+      ],
+    },
+    {
+      age: 9,
+      stage: 84,
+      placements: [
+        [1, 1, S, 0], [2, 1, S, 0], [3, 1, M, 1], [6, 1, Sp, 3], [5, 1, S, 0],
+        [4, 1, S, 0], [0, 5, Sp, 2], [0, 6, E, 2], [1, 5, S, 0], [2, 5, Sp, 1],
+        [2, 6, E, 3], [3, 5, E, 3], [3, 4, E, 1], [5, 6, Sp, 2], [5, 5, E, 1],
+        [6, 5, S, 0], [7, 5, E, 0], [7, 6, E, 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 89,
+      placements: [
+        [1, 1, C, 0], [2, 1, S, 0], [3, 1, M, 1], [6, 1, Sp, 1], [6, 2, E, 3],
+        [5, 1, C, 0], [4, 1, S, 0], [0, 5, Sp, 2], [0, 6, E, 2], [1, 5, S, 0],
+        [2, 5, Sp, 1], [2, 6, E, 3], [3, 5, E, 3], [3, 4, S, 1], [3, 3, E, 1],
+        [5, 6, Sp, 2], [5, 5, E, 1], [6, 5, S, 0], [7, 5, E, 0], [7, 6, E, 3],
+      ],
+    },
+    {
+      age: 9,
+      stage: 94,
+      placements: [
+        [1, 1, S, 0], [2, 1, S, 0], [3, 1, M, 1], [6, 1, S, 0], [5, 1, Sp, 3],
+        [4, 1, C, 0], [0, 5, Sp, 2], [0, 6, E, 2], [1, 5, S, 0], [2, 5, Sp, 1],
+        [2, 6, E, 3], [3, 5, Sp, 0], [3, 6, C, 1], [3, 4, S, 1], [3, 3, E, 1],
+        [5, 6, Sp, 2], [5, 5, E, 1], [6, 5, S, 0], [7, 5, E, 0], [7, 6, E, 3],
+      ],
+    },
+  ];
+
+  for (const { age, stage, placements } of solutions) {
+    const spec = getSystemStage(age, stage);
+    assert.equal(simulateSystemGrid(spec.grid).won, false, `System ${age}-${stage} must start unsolved`);
+    const g = spec.grid.map((r) => r.map((c) => ({ ...c })));
+    for (const [r, c, kind, rot] of placements) {
+      assert.equal(g[r][c].locked ?? false, false, `System ${age}-${stage} cell (${r},${c}) must not be locked`);
+      g[r][c] = { kind, rot };
+    }
+    assertInventoryRespected(g, spec.inventory);
+    assert.equal(simulateSystemGrid(g).won, true, `System ${age}-${stage} must solve cleanly`);
+  }
 });
 
 test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanly across Age 7 and Age 9', () => {
@@ -296,7 +763,12 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
   assert.equal(s76.status, 'won');
 
   // Helper BFS solver for Inhibitory stages
-  const solveInhibitoryBFS = (age: 7 | 9, stageNum: 2 | 6 | 10 | 15 | 20 | 25): InhibitoryState | null => {
+  const solveInhibitoryBFS = (
+    age: 7 | 9,
+    stageNum:
+      | 2 | 6 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 | 65
+      | 70 | 75 | 80 | 85 | 90 | 95
+  ): InhibitoryState | null => {
     const spec = getInhibitoryStage(age, stageNum);
     const start = createInitialInhibitoryState(spec);
     const q: InhibitoryState[] = [start];
@@ -305,7 +777,7 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
     while (q.length > 0) {
       const cur = q.shift()!;
       if (cur.status === 'won') return cur;
-      if (cur.status === 'failed' || cur.turn >= 28) continue;
+      if (cur.status === 'failed' || cur.turn >= spec.maxMoves) continue;
       for (const act of actions) {
         const nxt = stepInhibitory(spec, cur, act);
         if (nxt === cur) continue;
@@ -314,7 +786,7 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
           .map(([k, v]) => `${k}:${v ? 1 : 0}`)
           .join('|');
         const brokenKey = Object.keys(nxt.brokenTiles).sort().join(',');
-        const key = `${nxt.player.r},${nxt.player.c},${nxt.turn % 8},${gateKey},${brokenKey}`;
+        const key = `${nxt.player.r},${nxt.player.c},${nxt.turn % 12},${gateKey},${brokenKey}`;
         if (!seen.has(key)) {
           seen.add(key);
           q.push(nxt);
@@ -325,7 +797,7 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
   };
 
   for (const age of [7, 9] as const) {
-    for (const st of [2, 6, 10, 15, 20, 25] as const) {
+    for (const st of [2, 6, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95] as const) {
       const winState = solveInhibitoryBFS(age, st);
       assert.ok(winState !== null, `Inhibitory Age ${age} Stage ${st} must be solvable`);
       assert.equal(winState.status, 'won');
@@ -335,9 +807,9 @@ test('Inhibitory Control Stages 2, 6, 10 (Warp), and 15 (Ice Slide) solve cleanl
   }
 });
 
-test('Working Memory Maze (Stages 3, 11, 16) and Spatial 3D (Stages 7, 12, 17) solve cleanly for Age 7 and Age 9', () => {
+test('Working Memory Maze (all 19 stages) and Spatial 3D (all 19 stages) solve cleanly for Age 7 and Age 9', () => {
   for (const age of [7, 9] as const) {
-    for (const st of [3, 11, 16, 21, 26] as const) {
+    for (const st of [3, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 86, 91, 96] as const) {
       const maze = getMemoryMazeStage(age, st);
       assert.deepEqual(maze.safePath[0], maze.start);
       assert.deepEqual(maze.safePath[maze.safePath.length - 1], maze.goal);
@@ -364,8 +836,8 @@ test('Working Memory Maze (Stages 3, 11, 16) and Spatial 3D (Stages 7, 12, 17) s
       assert.equal(won, true);
     }
 
-    // Spatial 3D Stages 7, 12, 17, 22, 27: verify initial != target and reachable via 3D rotations
-    for (const st of [7, 12, 17, 22, 27] as const) {
+    // Spatial 3D all 19 stages: verify initial != target and reachable via 3D rotations
+    for (const st of [7, 12, 17, 22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 77, 82, 87, 92, 97] as const) {
       const sp = getSpatial3DStage(age, st);
       assert.equal(voxelsMatch(sp.initial, sp.target), false, `Spatial3D Age ${age} Stage ${st} initial should not already match target`);
 
@@ -499,5 +971,257 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
   ];
   assertToolboxRespected(sol928, sb928.toolbox);
   assert.equal(simulateFullSandboxRun(sb928, sol928).won, true);
+
+  // Age 7 Stage 33: Orbit-Ring Asteroid Slalom + Wormhole Leap
+  const sb733 = getSandboxStage(7, 33);
+  assert.equal(simulateFullSandboxRun(sb733, []).won, false);
+  const sol733: PlacedTool[] = [
+    { id: 'w1', kind: 'wind', x: 190, y: 140, angleDeg: 50 },
+    { id: 'a1', kind: 'attractor', x: 705, y: 160, angleDeg: 0 },
+  ];
+  assertToolboxRespected(sol733, sb733.toolbox);
+  assert.equal(simulateFullSandboxRun(sb733, sol733).won, true);
+
+  // Age 7 Stage 38: Anti-Gravity Twin-Wormhole Rainbow Vault
+  const sb738 = getSandboxStage(7, 38);
+  assert.equal(simulateFullSandboxRun(sb738, []).won, false);
+  const sol738: PlacedTool[] = [
+    { id: 'w1', kind: 'wind', x: 120, y: 190, angleDeg: 65 },
+    { id: 'w2', kind: 'wind', x: 410, y: 110, angleDeg: -80 },
+    { id: 'a1', kind: 'attractor', x: 705, y: 360, angleDeg: 0 },
+  ];
+  assertToolboxRespected(sol738, sb738.toolbox);
+  assert.equal(simulateFullSandboxRun(sb738, sol738).won, true);
+
+  // Age 9 Stage 33: Zero-G Triple-Asteroid Ricochet + Twin Wormholes
+  const sb933 = getSandboxStage(9, 33);
+  assert.equal(simulateFullSandboxRun(sb933, []).won, false);
+  const sol933: PlacedTool[] = [
+    { id: 'w1', kind: 'wind', x: 120, y: 190, angleDeg: 55 },
+    { id: 'w2', kind: 'wind', x: 410, y: 410, angleDeg: -80 },
+    { id: 'a1', kind: 'attractor', x: 710, y: 120, angleDeg: 0 },
+  ];
+  assertToolboxRespected(sol933, sb933.toolbox);
+  assert.equal(simulateFullSandboxRun(sb933, sol933).won, true);
+
+  // Age 9 Stage 38: Galactic Crown Finale — Heavy Gravity + Twin-Wormhole Canyon
+  const sb938 = getSandboxStage(9, 38);
+  assert.equal(simulateFullSandboxRun(sb938, []).won, false);
+  const sol938: PlacedTool[] = [
+    { id: 'w1', kind: 'wind', x: 120, y: 100, angleDeg: 55 },
+    { id: 'w2', kind: 'wind', x: 445, y: 425, angleDeg: -45 },
+    { id: 'a1', kind: 'attractor', x: 715, y: 125, angleDeg: 0 },
+  ];
+  assertToolboxRespected(sol938, sb938.toolbox);
+  assert.equal(simulateFullSandboxRun(sb938, sol938).won, true);
+
+  // Escalating & Ascension Sandbox Stages 43..98 (Age 7 & Age 9)
+  const extraSandboxSolutions: Array<{
+    age: 7 | 9;
+    stage: 43 | 48 | 53 | 58 | 63 | 68 | 73 | 78 | 83 | 88 | 93 | 98;
+    tools: PlacedTool[];
+  }> = [
+    {
+      age: 7,
+      stage: 43,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 100, angleDeg: -60 },
+        { id: 'a1', kind: 'attractor', x: 710, y: 145, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 48,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 280, angleDeg: -60 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 120, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 53,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 220, angleDeg: 20 },
+        { id: 'a1', kind: 'attractor', x: 710, y: 375, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 58,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 100, angleDeg: -60 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 370, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 63,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 400, angleDeg: -40 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 120, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 68,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 220, angleDeg: 60 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 120, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 43,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 100, angleDeg: -60 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 120, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 48,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 220, angleDeg: -40 },
+        { id: 'a1', kind: 'attractor', x: 718, y: 250, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 53,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 220, angleDeg: 40 },
+        { id: 'a1', kind: 'attractor', x: 718, y: 380, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 58,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 100, angleDeg: -20 },
+        { id: 'a1', kind: 'attractor', x: 718, y: 375, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 63,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 130, y: 180, angleDeg: 75 },
+        { id: 'w2', kind: 'wind', x: 380, y: 420, angleDeg: -30 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 115, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 68,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 120, y: 280, angleDeg: 35 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 115, angleDeg: 0 },
+      ],
+    },
+    // Ascension Sandbox Stages 73, 78, 83, 88, 93, 98 (Age 7 & Age 9)
+    {
+      age: 7,
+      stage: 73,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 90, angleDeg: 20 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 140, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 78,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 290, angleDeg: -70 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 375, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 83,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 210, angleDeg: 50 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 130, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 88,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 90, angleDeg: -70 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 375, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 93,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 235, y: 370, angleDeg: -25 },
+        { id: 'a1', kind: 'attractor', x: 715, y: 120, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 7,
+      stage: 98,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 90, angleDeg: -85 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 120, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 73,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 90, angleDeg: -70 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 125, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 78,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 250, angleDeg: -85 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 250, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 83,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 210, angleDeg: 80 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 380, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 88,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 130, angleDeg: 35 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 380, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 93,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 235, y: 410, angleDeg: -25 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 115, angleDeg: 0 },
+      ],
+    },
+    {
+      age: 9,
+      stage: 98,
+      tools: [
+        { id: 'w1', kind: 'wind', x: 110, y: 210, angleDeg: 65 },
+        { id: 'a1', kind: 'attractor', x: 720, y: 115, angleDeg: 0 },
+      ],
+    },
+  ];
+
+  for (const { age, stage, tools } of extraSandboxSolutions) {
+    const sb = getSandboxStage(age, stage);
+    assert.equal(simulateFullSandboxRun(sb, []).won, false, `Sandbox ${age}-${stage} must fail empty`);
+    assertToolboxRespected(tools, sb.toolbox);
+    assert.equal(simulateFullSandboxRun(sb, tools).won, true, `Sandbox ${age}-${stage} must solve within toolbox`);
+  }
 });
 

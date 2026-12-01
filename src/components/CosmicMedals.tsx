@@ -288,6 +288,490 @@ export function CosmicMedalEmblem({
           <polygon points="32,24 40,32 32,40 24,32" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
         </g>
       )}
+      {shape === 'pulsar_gate' && (
+        <g>
+          <rect x="16" y="16" width="32" height="32" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,12 52,32 32,52 12,32" stroke="#FFFFFF" strokeWidth="1.4" />
+          <polygon points="32,25 39,32 32,39 25,32" fill={core} />
+        </g>
+      )}
+      {shape === 'labyrinth' && (
+        <g>
+          <path d="M16 46V18H48V46H24V26H40V38H32" stroke={stroke} strokeWidth="2.2" strokeLinecap="square" strokeLinejoin="miter" />
+          <polygon points="32,34 36,38 32,42 28,38" fill={core} stroke="#FFFFFF" strokeWidth="1.2" />
+        </g>
+      )}
+      {shape === 'starlight' && (
+        <g>
+          <polygon points="32,10 36,26 52,22 40,34 48,48 32,40 16,48 24,34 12,22 28,26" stroke={stroke} strokeWidth="1.9" fill={fill} />
+          <polygon points="32,27 37,32 32,37 27,32" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'octahedron' && (
+        <g>
+          <polygon points="32,11 50,32 32,53 14,32" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <line x1="14" y1="32" x2="50" y2="32" stroke="#FFFFFF" strokeWidth="1.5" />
+          <line x1="32" y1="11" x2="32" y2="53" stroke={stroke} strokeWidth="1.5" />
+          <polygon points="32,24 40,32 32,40 24,32" fill={core} />
+        </g>
+      )}
+      {shape === 'orbit_ring' && (
+        <g>
+          <ellipse cx="32" cy="32" rx="20" ry="10" transform="rotate(-28 32 32)" stroke={stroke} strokeWidth="2" />
+          <ellipse cx="32" cy="32" rx="20" ry="10" transform="rotate(28 32 32)" stroke={stroke} strokeWidth="1.6" strokeOpacity="0.7" />
+          <polygon points="32,24 40,32 32,40 24,32" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'quantum_core' && (
+        <g>
+          <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,19 43,32 32,45 21,32" stroke="#FFFFFF" strokeWidth="1.6" fill={core} />
+          <circle cx="32" cy="32" r="3.5" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'eclipse_seal' && (
+        <g>
+          <circle cx="32" cy="32" r="17" stroke={stroke} strokeWidth="2" fill={fill} />
+          <circle cx="37" cy="29" r="11" fill="#0A0E2B" stroke={stroke} strokeWidth="1.5" />
+          <polygon points="22,32 27,37 22,42 17,37" fill={core} />
+        </g>
+      )}
+      {shape === 'cosmic_loom' && (
+        <g>
+          <path d="M16 18L48 46M48 18L16 46M32 13V51M13 32H51" stroke={stroke} strokeWidth="1.7" />
+          <polygon points="32,21 43,32 32,43 21,32" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+        </g>
+      )}
+      {shape === 'prism_tower' && (
+        <g>
+          <polygon points="32,10 44,24 40,50 24,50 20,24" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,18 39,28 36,44 28,44 25,28" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'galactic_crown' && (
+        <g>
+          <polygon points="13,44 17,20 25,31 32,12 39,31 47,20 51,44" stroke={stroke} strokeWidth="2.2" fill={fill} strokeLinejoin="miter" />
+          <polygon points="32,24 38,32 32,40 26,32" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <line x1="16" y1="49" x2="48" y2="49" stroke={stroke} strokeWidth="2.2" />
+        </g>
+      )}
+      {shape === 'photon_lattice' && (
+        <g>
+          <path d="M18 18H46V46H18Z" stroke={stroke} strokeWidth="1.8" fill={fill} />
+          <path d="M32 14V50M14 32H50" stroke={stroke} strokeWidth="1.8" />
+          <polygon points="32,24 40,32 32,40 24,32" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'aegis_hex' && (
+        <g>
+          <polygon points="32,11 49,19 47,39 32,53 17,39 15,19" stroke={stroke} strokeWidth="2.2" fill={fill} />
+          <polygon points="32,19 42,25 40,37 32,45 24,37 22,25" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'void_spiral' && (
+        <g>
+          <path d="M32 14L48 24L44 44L22 48L14 30L24 20L38 26L34 38L26 34" stroke={stroke} strokeWidth="2.1" strokeLinejoin="miter" />
+          <circle cx="32" cy="32" r="4" fill={core} stroke="#FFFFFF" strokeWidth="1.2" />
+        </g>
+      )}
+      {shape === 'crystal_ark' && (
+        <g>
+          <polygon points="32,11 48,26 42,49 22,49 16,26" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,18 41,30 32,44 23,30" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+          <line x1="16" y1="26" x2="48" y2="26" stroke={stroke} strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'gravity_sling' && (
+        <g>
+          <circle cx="26" cy="34" r="10" stroke={stroke} strokeWidth="2" fill={fill} />
+          <path d="M14 48C26 48 42 40 48 16" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+          <polygon points="48,12 52,18 46,20 44,14" fill={core} />
+        </g>
+      )}
+      {shape === 'mirror_matrix' && (
+        <g>
+          <line x1="16" y1="48" x2="48" y2="16" stroke="#FFFFFF" strokeWidth="2.4" />
+          <polygon points="18,18 32,18 18,32" fill={core} stroke={stroke} strokeWidth="1.6" />
+          <polygon points="46,46 32,46 46,32" fill={core} stroke={stroke} strokeWidth="1.6" />
+        </g>
+      )}
+      {shape === 'chrono_key' && (
+        <g>
+          <polygon points="32,12 42,22 32,32 22,22" stroke={stroke} strokeWidth="2" fill={fill} />
+          <path d="M32 32V52M32 42H42M32 48H39" stroke={stroke} strokeWidth="2.4" strokeLinecap="square" />
+          <circle cx="32" cy="22" r="3.5" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'astral_thread' && (
+        <g>
+          <path d="M14 44L24 20L34 40L44 16L50 28" stroke={stroke} strokeWidth="2.2" strokeLinejoin="miter" />
+          <polygon points="24,16 28,20 24,24 20,20" fill="#FFFFFF" />
+          <polygon points="34,36 38,40 34,44 30,40" fill={core} />
+          <polygon points="44,12 48,16 44,20 40,16" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'poly_crown' && (
+        <g>
+          <polygon points="16,44 20,20 32,12 44,20 48,44" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="22,44 32,22 42,44" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'wormhole_twin' && (
+        <g>
+          <circle cx="22" cy="32" r="10" stroke={stroke} strokeWidth="2" fill={fill} />
+          <circle cx="42" cy="32" r="10" stroke={stroke} strokeWidth="2" fill={fill} />
+          <path d="M22 32H42" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="3 2" />
+          <circle cx="22" cy="32" r="3.5" fill={core} />
+          <circle cx="42" cy="32" r="3.5" fill={core} />
+        </g>
+      )}
+      {shape === 'logic_nexus' && (
+        <g>
+          <polygon points="32,12 46,20 46,44 32,52 18,44 18,20" stroke={stroke} strokeWidth="2" fill={fill} />
+          <path d="M18 20L46 44M46 20L18 44" stroke={stroke} strokeWidth="1.5" />
+          <rect x="26" y="26" width="12" height="12" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'phase_warden' && (
+        <g>
+          <polygon points="32,10 50,32 32,54 14,32" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,18 42,32 32,46 22,32" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="3 2" />
+          <polygon points="32,26 38,32 32,38 26,32" fill={core} />
+        </g>
+      )}
+      {shape === 'nebula_coil' && (
+        <g>
+          <ellipse cx="32" cy="32" rx="19" ry="11" stroke={stroke} strokeWidth="2" />
+          <ellipse cx="32" cy="32" rx="11" ry="19" stroke={stroke} strokeWidth="2" />
+          <polygon points="32,24 40,32 32,40 24,32" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'hyper_spire' && (
+        <g>
+          <polygon points="32,9 46,32 32,55 18,32" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,17 40,32 32,47 24,32" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+          <line x1="14" y1="32" x2="50" y2="32" stroke={stroke} strokeWidth="1.8" />
+        </g>
+      )}
+      {shape === 'tri_orbit' && (
+        <g>
+          <ellipse cx="32" cy="32" rx="20" ry="8" stroke={stroke} strokeWidth="1.8" />
+          <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(60 32 32)" stroke={stroke} strokeWidth="1.8" />
+          <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(120 32 32)" stroke={stroke} strokeWidth="1.8" />
+          <circle cx="32" cy="32" r="5" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'omni_prism' && (
+        <g>
+          <polygon points="32,10 51,44 13,44" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,20 43,40 21,40" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+          <line x1="32" y1="10" x2="32" y2="52" stroke={stroke} strokeWidth="1.5" />
+        </g>
+      )}
+      {shape === 'ice_citadel' && (
+        <g>
+          <path d="M32 10V54M12 22L52 42M52 22L12 42" stroke={stroke} strokeWidth="2" />
+          <polygon points="32,20 42,26 42,38 32,44 22,38 22,26" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+        </g>
+      )}
+      {shape === 'star_weave' && (
+        <g>
+          <polygon points="32,12 48,44 16,24 48,24 16,44" stroke={stroke} strokeWidth="1.9" fill={fill} strokeLinejoin="miter" />
+          <circle cx="32" cy="32" r="4.5" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'stellar_vault' && (
+        <g>
+          <rect x="15" y="15" width="34" height="34" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,15 49,32 32,49 15,32" stroke="#FFFFFF" strokeWidth="1.5" fill={core} fillOpacity="0.65" />
+          <rect x="27" y="27" width="10" height="10" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'nova_engine' && (
+        <g>
+          <circle cx="32" cy="32" r="16" stroke={stroke} strokeWidth="2" strokeDasharray="5 3" fill={fill} />
+          <polygon points="32,14 38,26 50,32 38,38 32,50 26,38 14,32 26,26" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'quantum_arc' && (
+        <g>
+          <path d="M14 42C14 22 50 22 50 42" stroke={stroke} strokeWidth="2.4" fill="none" />
+          <path d="M20 46C20 30 44 30 44 46" stroke="#FFFFFF" strokeWidth="1.6" fill="none" />
+          <polygon points="32,12 38,20 32,28 26,20" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'titan_seal' && (
+        <g>
+          <polygon points="32,10 50,18 50,46 32,54 14,46 14,18" stroke={stroke} strokeWidth="2.2" fill={fill} />
+          <line x1="14" y1="32" x2="50" y2="32" stroke="#FFFFFF" strokeWidth="1.8" />
+          <polygon points="32,21 41,32 32,43 23,32" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'memory_crown' && (
+        <g>
+          <polygon points="14,42 18,22 27,32 32,16 37,32 46,22 50,42" stroke={stroke} strokeWidth="2" fill={fill} />
+          <circle cx="18" cy="18" r="2.5" fill="#FFFFFF" />
+          <circle cx="32" cy="12" r="3" fill={core} stroke="#FFFFFF" strokeWidth="1" />
+          <circle cx="46" cy="18" r="2.5" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'zenith_cube' && (
+        <g>
+          <polygon points="32,11 49,21 49,43 32,53 15,43 15,21" stroke={stroke} strokeWidth="2" fill={fill} />
+          <path d="M32 11V32M32 32L49 21M32 32L15 21M32 32V53" stroke="#FFFFFF" strokeWidth="1.6" />
+          <polygon points="32,25 39,32 32,39 25,32" fill={core} />
+        </g>
+      )}
+      {shape === 'cosmos_gate' && (
+        <g>
+          <path d="M18 50V24C18 14 46 14 46 24V50" stroke={stroke} strokeWidth="2.4" fill={fill} />
+          <polygon points="32,22 40,34 32,46 24,34" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'apex_lens' && (
+        <g>
+          <path d="M12 32C20 18 44 18 52 32C44 46 20 46 12 32Z" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <circle cx="32" cy="32" r="8" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="32" cy="32" r="3" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'eclipse_warden' && (
+        <g>
+          <polygon points="32,10 52,32 32,54 12,32" stroke={stroke} strokeWidth="2" fill={fill} />
+          <circle cx="32" cy="32" r="10" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="36" cy="30" r="6.5" fill="#0A0E2B" />
+        </g>
+      )}
+      {shape === 'eternal_loom' && (
+        <g>
+          <polygon points="20,16 44,16 32,32" fill={core} stroke={stroke} strokeWidth="1.8" />
+          <polygon points="20,48 44,48 32,32" fill={core} stroke={stroke} strokeWidth="1.8" />
+          <polygon points="16,20 16,44 32,32" fill={fill} stroke="#FFFFFF" strokeWidth="1.4" />
+          <polygon points="48,20 48,44 32,32" fill={fill} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'sovereign_gem' && (
+        <g>
+          <polygon points="22,14 42,14 52,28 32,52 12,28" stroke={stroke} strokeWidth="2.2" fill={fill} />
+          <path d="M12 28H52M22 14L26 28L32 52M42 14L38 28L32 52" stroke="#FFFFFF" strokeWidth="1.4" />
+          <polygon points="26,28 32,20 38,28 32,38" fill={core} />
+        </g>
+      )}
+      {shape === 'omega_star' && (
+        <g>
+          <polygon points="32,8 37,23 53,20 42,32 53,44 37,41 32,56 27,41 11,44 22,32 11,20 27,23" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,18 42,32 32,46 22,32" fill={core} stroke="#FFFFFF" strokeWidth="1.6" />
+          <circle cx="32" cy="32" r="4" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'prism_sigil' && (
+        <g>
+          <polygon points="32,10 52,44 12,44" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,20 43,39 21,39" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+          <circle cx="32" cy="33" r="3" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'chrono_shield' && (
+        <g>
+          <polygon points="32,10 50,18 46,42 32,54 18,42 14,18" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <circle cx="32" cy="31" r="9" stroke="#FFFFFF" strokeWidth="1.6" fill={core} />
+          <path d="M32 25V31L37 34" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+        </g>
+      )}
+      {shape === 'star_knot' && (
+        <g>
+          <path d="M18 18L46 46M46 18L18 46" stroke={stroke} strokeWidth="2.4" />
+          <polygon points="32,12 44,32 32,52 20,32" stroke="#FFFFFF" strokeWidth="1.6" fill={fill} />
+          <polygon points="32,24 40,32 32,40 24,32" fill={core} />
+        </g>
+      )}
+      {shape === 'tetra_spire' && (
+        <g>
+          <polygon points="32,9 48,46 16,46" stroke={stroke} strokeWidth="2" fill={fill} />
+          <line x1="32" y1="9" x2="32" y2="46" stroke="#FFFFFF" strokeWidth="1.5" />
+          <polygon points="32,26 42,46 22,46" fill={core} />
+        </g>
+      )}
+      {shape === 'comet_arc' && (
+        <g>
+          <path d="M14 48C20 26 36 16 50 14" stroke={stroke} strokeWidth="2.4" fill="none" />
+          <path d="M18 52C26 34 38 24 48 22" stroke={stroke} strokeOpacity="0.6" strokeWidth="1.5" fill="none" />
+          <polygon points="48,10 53,16 46,20 42,14" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'beam_forge' && (
+        <g>
+          <rect x="16" y="24" width="32" height="16" stroke={stroke} strokeWidth="2" fill={fill} />
+          <line x1="10" y1="32" x2="54" y2="32" stroke="#FFFFFF" strokeWidth="2.2" />
+          <polygon points="32,14 40,32 32,50 24,32" fill={core} stroke={stroke} strokeWidth="1.5" />
+        </g>
+      )}
+      {shape === 'warden_hex' && (
+        <g>
+          <polygon points="32,10 50,21 50,43 32,54 14,43 14,21" stroke={stroke} strokeWidth="2.2" fill={fill} />
+          <polygon points="32,19 42,25 42,39 32,45 22,39 22,25" stroke="#FFFFFF" strokeWidth="1.5" fill={core} />
+          <circle cx="32" cy="32" r="3.5" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'echo_ring' && (
+        <g>
+          <circle cx="32" cy="32" r="19" stroke={stroke} strokeWidth="1.8" strokeDasharray="5 3" />
+          <circle cx="32" cy="32" r="12" stroke="#FFFFFF" strokeWidth="1.8" fill={fill} />
+          <polygon points="32,25 39,32 32,39 25,32" fill={core} />
+        </g>
+      )}
+      {shape === 'cubic_halo' && (
+        <g>
+          <ellipse cx="32" cy="32" rx="22" ry="9" stroke={stroke} strokeWidth="1.8" />
+          <rect x="22" y="22" width="20" height="20" stroke="#FFFFFF" strokeWidth="1.8" fill={core} fillOpacity="0.8" />
+          <polygon points="32,26 38,32 32,38 26,32" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'grav_well' && (
+        <g>
+          <circle cx="32" cy="32" r="18" stroke={stroke} strokeWidth="1.8" fill={fill} />
+          <circle cx="32" cy="32" r="11" stroke={stroke} strokeWidth="1.8" strokeDasharray="3 3" />
+          <circle cx="32" cy="32" r="5" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'flux_matrix' && (
+        <g>
+          <rect x="16" y="16" width="32" height="32" stroke={stroke} strokeWidth="1.9" fill={fill} />
+          <line x1="27" y1="16" x2="27" y2="48" stroke={stroke} strokeWidth="1.5" />
+          <line x1="37" y1="16" x2="37" y2="48" stroke={stroke} strokeWidth="1.5" />
+          <line x1="16" y1="27" x2="48" y2="27" stroke={stroke} strokeWidth="1.5" />
+          <line x1="16" y1="37" x2="48" y2="37" stroke={stroke} strokeWidth="1.5" />
+          <rect x="27" y="27" width="10" height="10" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'frost_gate' && (
+        <g>
+          <path d="M32 10V54M14 20L50 44M50 20L14 44" stroke={stroke} strokeWidth="2.1" />
+          <polygon points="32,16 44,32 32,48 20,32" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+        </g>
+      )}
+      {shape === 'nebula_knot' && (
+        <g>
+          <polygon points="32,12 46,26 32,40 18,26" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,24 46,38 32,52 18,38" stroke="#FFFFFF" strokeWidth="1.6" fill={core} fillOpacity="0.65" />
+          <circle cx="32" cy="32" r="3" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'crystal_diadem' && (
+        <g>
+          <polygon points="14,44 18,24 27,32 32,14 37,32 46,24 50,44" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,22 39,34 32,44 25,34" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'orbit_sling' && (
+        <g>
+          <ellipse cx="32" cy="32" rx="20" ry="12" transform="rotate(-35 32 32)" stroke={stroke} strokeWidth="2" />
+          <circle cx="32" cy="32" r="7" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <polygon points="48,18 53,22 48,26 43,22" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'quantum_prism' && (
+        <g>
+          <polygon points="32,10 52,32 32,54 12,32" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,16 44,40 20,40" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'phase_crown' && (
+        <g>
+          <polygon points="15,44 19,20 32,30 45,20 49,44" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,12 38,22 32,32 26,22" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+          <line x1="15" y1="49" x2="49" y2="49" stroke="#FFFFFF" strokeWidth="1.8" />
+        </g>
+      )}
+      {shape === 'astral_spiral' && (
+        <g>
+          <path d="M32 12L50 22L48 44L26 52L14 36L20 20L38 22L40 38L26 40L24 28L34 28" stroke={stroke} strokeWidth="2" fill="none" />
+          <circle cx="32" cy="32" r="4" fill={core} stroke="#FFFFFF" strokeWidth="1.3" />
+        </g>
+      )}
+      {shape === 'hyper_octa' && (
+        <g>
+          <polygon points="32,9 51,21 51,43 32,55 13,43 13,21" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,15 47,32 32,49 17,32" stroke="#FFFFFF" strokeWidth="1.6" fill={core} />
+        </g>
+      )}
+      {shape === 'void_cannon' && (
+        <g>
+          <polygon points="16,44 44,16 48,20 20,48" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="46" cy="18" r="6" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="16,48 22,42 18,38 12,44" fill={stroke} />
+        </g>
+      )}
+      {shape === 'tri_nexus' && (
+        <g>
+          <polygon points="32,12 49,42 15,42" stroke={stroke} strokeWidth="2" fill={fill} />
+          <circle cx="32" cy="16" r="4" fill={core} stroke="#FFFFFF" strokeWidth="1.2" />
+          <circle cx="19" cy="40" r="4" fill={core} stroke="#FFFFFF" strokeWidth="1.2" />
+          <circle cx="45" cy="40" r="4" fill={core} stroke="#FFFFFF" strokeWidth="1.2" />
+        </g>
+      )}
+      {shape === 'eclipse_citadel' && (
+        <g>
+          <polygon points="18,48 18,22 32,12 46,22 46,48" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <circle cx="32" cy="32" r="8" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+          <circle cx="35" cy="30" r="4.5" fill="#0A0E2B" />
+        </g>
+      )}
+      {shape === 'infinity_weave' && (
+        <g>
+          <polygon points="22,20 34,32 22,44 10,32" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="42,20 54,32 42,44 30,32" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,24 40,32 32,40 24,32" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'poly_monolith' && (
+        <g>
+          <polygon points="32,9 46,18 42,53 22,53 18,18" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,17 40,26 37,46 27,46 24,26" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+        </g>
+      )}
+      {shape === 'super_vortex' && (
+        <g>
+          <circle cx="32" cy="32" r="19" stroke={stroke} strokeWidth="2" strokeDasharray="6 3" />
+          <polygon points="32,13 40,26 51,32 40,38 32,51 24,38 13,32 24,26" fill={core} stroke="#FFFFFF" strokeWidth="1.4" />
+          <circle cx="32" cy="32" r="4" fill="#0A0E2B" />
+        </g>
+      )}
+      {shape === 'solaris_core' && (
+        <g>
+          <circle cx="32" cy="32" r="12" fill={core} stroke="#FFFFFF" strokeWidth="1.8" />
+          <path d="M32 8V17M32 47V56M8 32H17M47 32H56M15 15L22 22M42 42L49 49M49 15L42 22M22 42L15 49" stroke={stroke} strokeWidth="2.3" />
+        </g>
+      )}
+      {shape === 'apex_sentinel' && (
+        <g>
+          <polygon points="32,9 52,25 44,52 20,52 12,25" stroke={stroke} strokeWidth="2.1" fill={fill} />
+          <polygon points="32,18 43,32 32,46 21,32" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <polygon points="32,27 37,32 32,37 27,32" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'eternal_constellation' && (
+        <g>
+          <polygon points="32,12 48,24 42,46 22,46 16,24" stroke={stroke} strokeWidth="1.8" fill={fill} />
+          <path d="M32 12L42 46L16 24H48L22 46Z" stroke="#FFFFFF" strokeWidth="1.4" fill="none" />
+          <circle cx="32" cy="31" r="4" fill={core} />
+        </g>
+      )}
+      {shape === 'zenith_tesseract' && (
+        <g>
+          <rect x="14" y="14" width="36" height="36" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,14 50,32 32,50 14,32" stroke="#FFFFFF" strokeWidth="1.5" fill="none" />
+          <rect x="23" y="23" width="18" height="18" fill={core} stroke="#FFFFFF" strokeWidth="1.5" />
+          <polygon points="32,27 37,32 32,37 27,32" fill="#FFFFFF" />
+        </g>
+      )}
+      {shape === 'transcendent_star' && (
+        <g>
+          <polygon points="32,7 37,22 52,15 43,29 57,36 41,40 46,55 32,45 18,55 23,40 7,36 21,29 12,15 27,22" stroke={stroke} strokeWidth="2" fill={fill} />
+          <polygon points="32,18 42,32 32,46 22,32" fill={core} stroke="#FFFFFF" strokeWidth="1.6" />
+          <circle cx="32" cy="32" r="4.5" fill="#FFFFFF" />
+        </g>
+      )}
     </svg>
   );
 }
@@ -312,7 +796,7 @@ export function MedalVaultModal({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[#040614]/88" />
         <Dialog.Content
           aria-label={`Age ${age} Medal Vault`}
-          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-3xl max-h-[88dvh] overflow-y-auto rounded-2xl cosmo-panel border border-[#FFD23F]/50 p-6 focus:outline-none"
+          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-4xl max-h-[88dvh] overflow-y-auto rounded-2xl cosmo-panel border border-[#FFD23F]/50 p-6 focus:outline-none"
         >
           <VisuallyHidden.Root>
             <Dialog.Title>Age {age} Medal Vault</Dialog.Title>
@@ -349,7 +833,7 @@ export function MedalVaultModal({
             </Dialog.Close>
           </div>
 
-          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
+          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
             {STAGE_DESCRIPTORS.map((desc) => {
               const earned = earnedMedals.includes(desc.stage);
               return (

@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { RadioGroup, Toggle } from 'radix-ui';
-import { ArrowLeft, Award, Lock, Volume2, VolumeX } from 'lucide-react';
+import {
+  ArrowLeft,
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  Lock,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import {
   STAGE_DESCRIPTORS,
   TOTAL_STAGES,
@@ -11,6 +19,8 @@ import { AgeGroup, AllProgress, StageNumber } from '../game/types';
 import { CosmicMedalEmblem, PillarIcon } from './CosmicMedals';
 
 const ARROW_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+const STAGES_PER_SECTOR = 14;
+const TOTAL_SECTORS = Math.ceil(TOTAL_STAGES / STAGES_PER_SECTOR); // 7 exact sectors: 1-14 through 85-98
 
 interface GalaxyMapProps {
   selectedAge: AgeGroup;
@@ -22,40 +32,33 @@ interface GalaxyMapProps {
   onToggleMute: () => void;
 }
 
-const NODE_POSITIONS: Array<{ x: number; y: number }> = [
-  // Row 1: Stages 1..7 (Left -> Right)
-  { x: 8, y: 14 },
-  { x: 22, y: 9 },
-  { x: 36, y: 15 },
-  { x: 50, y: 9 },
-  { x: 64, y: 15 },
-  { x: 78, y: 9 },
-  { x: 92, y: 14 },
-  // Row 2: Stages 8..14 (Right -> Left)
-  { x: 92, y: 37 },
-  { x: 78, y: 42 },
-  { x: 64, y: 36 },
-  { x: 50, y: 42 },
-  { x: 36, y: 36 },
-  { x: 22, y: 42 },
-  { x: 8, y: 37 },
-  // Row 3: Stages 15..21 (Left -> Right)
-  { x: 8, y: 61 },
-  { x: 22, y: 66 },
-  { x: 36, y: 60 },
-  { x: 50, y: 66 },
-  { x: 64, y: 60 },
-  { x: 78, y: 66 },
-  { x: 92, y: 61 },
-  // Row 4: Stages 22..28 (Right -> Left)
-  { x: 92, y: 84 },
-  { x: 78, y: 89 },
-  { x: 64, y: 83 },
-  { x: 50, y: 89 },
-  { x: 36, y: 83 },
-  { x: 22, y: 89 },
-  { x: 8, y: 84 },
+// Spacious 14-node 3-row serpentine constellation (5 + 5 + 4) per Cosmic Sector
+const SECTOR_NODE_POSITIONS: Array<{ x: number; y: number }> = [
+  // Row 1: 5 nodes (Left -> Right)
+  { x: 11, y: 17 },
+  { x: 30, y: 11 },
+  { x: 50, y: 18 },
+  { x: 70, y: 11 },
+  { x: 89, y: 17 },
+  // Row 2: 5 nodes (Right -> Left)
+  { x: 89, y: 50 },
+  { x: 70, y: 56 },
+  { x: 50, y: 48 },
+  { x: 30, y: 56 },
+  { x: 11, y: 50 },
+  // Row 3: 4 nodes (Left -> Right)
+  { x: 18, y: 84 },
+  { x: 40, y: 89 },
+  { x: 62, y: 82 },
+  { x: 84, y: 87 },
 ];
+
+function sectorForStage(stage: number): number {
+  return Math.min(
+    TOTAL_SECTORS - 1,
+    Math.max(0, Math.floor((stage - 1) / STAGES_PER_SECTOR))
+  );
+}
 
 export function GalaxyMap({
   selectedAge,
@@ -69,9 +72,17 @@ export function GalaxyMap({
   const ageProgress = progress[selectedAge];
   const lastArrowAtRef = useRef(0);
   const [hoveredStage, setHoveredStage] = useState<StageNumber | null>(null);
+  const [activeSector, setActiveSector] = useState<number>(() =>
+    sectorForStage(ageProgress.highestUnlocked)
+  );
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
+
+  // Focus the sector containing the active unlocked frontier when switching age or unlocking a new sector
+  useEffect(() => {
+    setActiveSector(sectorForStage(ageProgress.highestUnlocked));
+  }, [selectedAge, ageProgress.highestUnlocked]);
 
   useEffect(() => {
     const onResize = () => setIsDesktop(window.innerWidth >= 768);
@@ -79,8 +90,14 @@ export function GalaxyMap({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  const sectorStartIdx = activeSector * STAGES_PER_SECTOR;
+  const sectorDescriptors = STAGE_DESCRIPTORS.slice(
+    sectorStartIdx,
+    sectorStartIdx + STAGES_PER_SECTOR
+  );
+
   return (
-    <div className="relative z-10 h-full w-full flex flex-col justify-between p-4 md:p-7">
+    <div className="relative z-10 h-full w-full flex flex-col justify-between p-4 md:p-6">
       {/* Crisp Header Instruments */}
       <div className="flex items-center justify-between gap-4">
         <button
@@ -166,10 +183,75 @@ export function GalaxyMap({
         </div>
       </div>
 
-      {/* Sharp Crystalline Refraction Constellation Map (28 Stages) */}
+      {/* Zero-Text Cosmic Sector Switcher (7 Exact Sectors: 1-14 through 85-98) */}
+      <div className="flex items-center justify-center gap-2 mt-2">
+        <button
+          type="button"
+          onClick={() => setActiveSector((s) => Math.max(0, s - 1))}
+          disabled={activeSector === 0}
+          aria-label="Previous Sector"
+          className="w-9 h-9 shrink-0 rounded-xl cosmo-panel border border-indigo-300/30 hover:border-[#22EBFF] disabled:opacity-30 text-[#22EBFF] flex items-center justify-center transition-all cursor-pointer disabled:cursor-not-allowed"
+        >
+          <ChevronLeft className="w-4.5 h-4.5" />
+        </button>
+
+        <div
+          role="tablist"
+          aria-label="Cosmic Sectors"
+          className="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-xl cosmo-panel border border-indigo-300/25"
+        >
+          {Array.from({ length: TOTAL_SECTORS }, (_, sectorIdx) => {
+            const startStage = sectorIdx * STAGES_PER_SECTOR + 1;
+            const endStage = Math.min(TOTAL_STAGES, (sectorIdx + 1) * STAGES_PER_SECTOR);
+            const isSelected = activeSector === sectorIdx;
+            const sectorUnlocked = ageProgress.highestUnlocked >= startStage;
+            const sectorComplete = STAGE_DESCRIPTORS.slice(
+              sectorIdx * STAGES_PER_SECTOR,
+              endStage
+            ).every((d) => hasEarnedMedal(progress, selectedAge, d.stage));
+
+            return (
+              <button
+                key={sectorIdx}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-label={`Sector ${sectorIdx + 1}: ${startStage} to ${endStage}`}
+                onClick={() => setActiveSector(sectorIdx)}
+                className={`h-8 px-3 sm:px-3.5 rounded-lg text-xs font-extrabold tabular-nums transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22EBFF] ${
+                  isSelected
+                    ? sectorComplete
+                      ? 'bg-[#FFD23F] text-[#050819] shadow-[0_0_18px_oklch(0.89_0.17_84_/_0.5)]'
+                      : 'bg-[#22EBFF] text-[#050819] shadow-[0_0_18px_oklch(0.87_0.16_196_/_0.5)]'
+                    : sectorUnlocked
+                    ? 'bg-[#101846] text-indigo-100 hover:bg-[#192566] border border-indigo-300/25'
+                    : 'bg-[#090D28] text-indigo-300/50 hover:text-indigo-200 border border-indigo-300/10'
+                }`}
+              >
+                {!sectorUnlocked && <Lock className="w-3 h-3 opacity-70" />}
+                <span>
+                  {startStage}–{endStage}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setActiveSector((s) => Math.min(TOTAL_SECTORS - 1, s + 1))}
+          disabled={activeSector === TOTAL_SECTORS - 1}
+          aria-label="Next Sector"
+          className="w-9 h-9 shrink-0 rounded-xl cosmo-panel border border-indigo-300/30 hover:border-[#22EBFF] disabled:opacity-30 text-[#22EBFF] flex items-center justify-center transition-all cursor-pointer disabled:cursor-not-allowed"
+        >
+          <ChevronRight className="w-4.5 h-4.5" />
+        </button>
+      </div>
+
+      {/* Sharp Crystalline Refraction Constellation Map (17 Spacious Nodes per Sector) */}
       <div className="relative flex-1 flex items-center justify-center my-1 min-h-0">
         {isDesktop ? (
-          <div className="relative w-full max-w-6xl h-[520px]">
+          <div className="relative w-full max-w-5xl h-full max-h-[500px]">
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -187,35 +269,38 @@ export function GalaxyMap({
               </defs>
 
               <polygon
-                points="50,4 94,12 97,50 94,88 50,96 6,88 3,50 6,12"
+                points="50,3 95,10 98,50 95,90 50,97 5,90 2,50 5,10"
                 fill="none"
                 stroke="#4F5A9E"
                 strokeOpacity="0.28"
-                strokeWidth="0.22"
+                strokeWidth="0.24"
                 strokeDasharray="1.2 1.8"
               />
 
-              {NODE_POSITIONS.slice(0, -1).map((pos, idx) => {
-                const next = NODE_POSITIONS[idx + 1];
-                const stageNum = (idx + 2) as StageNumber;
-                const unlocked = isStageUnlocked(progress, selectedAge, stageNum);
-                const highlighted = hoveredStage !== null && stageNum <= hoveredStage && unlocked;
-                const isTurn = idx === 6 || idx === 13 || idx === 20;
-                const mx = isTurn ? (idx === 13 ? 3.5 : 96.5) : (pos.x + next.x) / 2;
+              {sectorDescriptors.slice(0, -1).map((desc, idx) => {
+                const pos = SECTOR_NODE_POSITIONS[idx];
+                const next = SECTOR_NODE_POSITIONS[idx + 1];
+                if (!pos || !next) return null;
+                const nextStageNum = sectorDescriptors[idx + 1].stage;
+                const unlocked = isStageUnlocked(progress, selectedAge, nextStageNum);
+                const highlighted =
+                  hoveredStage !== null && nextStageNum <= hoveredStage && unlocked;
+                const isTurn = idx === 4 || idx === 9;
+                const mx = isTurn ? (idx === 9 ? 3.5 : 96.5) : (pos.x + next.x) / 2;
                 const my = isTurn
                   ? (pos.y + next.y) / 2
-                  : (pos.y + next.y) / 2 + (idx % 2 === 0 ? -3 : 3);
+                  : (pos.y + next.y) / 2 + (idx % 2 === 0 ? -2.8 : 2.8);
                 const d = `M ${pos.x} ${pos.y} L ${mx} ${my} L ${next.x} ${next.y}`;
 
                 return (
-                  <g key={idx}>
+                  <g key={desc.stage}>
                     {unlocked && (
                       <path
                         d={d}
                         fill="none"
                         stroke="url(#auroraRainbow)"
-                        strokeOpacity={highlighted ? 0.45 : 0.22}
-                        strokeWidth={highlighted ? '1.7' : '1.15'}
+                        strokeOpacity={highlighted ? 0.48 : 0.24}
+                        strokeWidth={highlighted ? '1.8' : '1.2'}
                         strokeLinejoin="miter"
                       />
                     )}
@@ -224,7 +309,7 @@ export function GalaxyMap({
                       fill="none"
                       stroke={unlocked ? 'url(#auroraRainbow)' : '#353E75'}
                       strokeOpacity={highlighted ? 1 : unlocked ? 0.95 : 0.45}
-                      strokeWidth={highlighted ? '0.62' : unlocked ? '0.42' : '0.3'}
+                      strokeWidth={highlighted ? '0.68' : unlocked ? '0.45' : '0.32'}
                       strokeDasharray={unlocked ? undefined : '1 1.3'}
                       strokeLinejoin="miter"
                     />
@@ -234,7 +319,7 @@ export function GalaxyMap({
                         fill="none"
                         stroke="#FFFFFF"
                         strokeOpacity={highlighted ? 0.85 : 0.45}
-                        strokeWidth="0.14"
+                        strokeWidth="0.16"
                         strokeLinejoin="miter"
                       />
                     )}
@@ -243,11 +328,12 @@ export function GalaxyMap({
               })}
             </svg>
 
-            {STAGE_DESCRIPTORS.map((desc, idx) => {
-              const pos = NODE_POSITIONS[idx] ?? { x: 50, y: 50 };
+            {sectorDescriptors.map((desc, idx) => {
+              const pos = SECTOR_NODE_POSITIONS[idx] ?? { x: 50, y: 50 };
               const unlocked = isStageUnlocked(progress, selectedAge, desc.stage);
               const earned = hasEarnedMedal(progress, selectedAge, desc.stage);
-              const isCurrent = unlocked && !earned && desc.stage === ageProgress.highestUnlocked;
+              const isCurrent =
+                unlocked && !earned && desc.stage === ageProgress.highestUnlocked;
 
               return (
                 <div
@@ -260,7 +346,9 @@ export function GalaxyMap({
                       <span
                         className="absolute -inset-4 rounded-full pointer-events-none"
                         style={{
-                          background: `radial-gradient(circle, ${earned ? 'rgba(255,210,63,0.32)' : `${desc.accentHex}38`} 0%, transparent 68%)`,
+                          background: `radial-gradient(circle, ${
+                            earned ? 'rgba(255,210,63,0.34)' : `${desc.accentHex}3B`
+                          } 0%, transparent 68%)`,
                         }}
                         aria-hidden="true"
                       />
@@ -280,7 +368,9 @@ export function GalaxyMap({
                       onFocus={() => unlocked && setHoveredStage(desc.stage)}
                       onBlur={() => setHoveredStage(null)}
                       onClick={() => onSelectStage(desc.stage)}
-                      aria-label={`Stage ${desc.stage}${unlocked ? '' : ' Locked'}${earned ? ' Completed' : ''}`}
+                      aria-label={`Stage ${desc.stage}${unlocked ? '' : ' Locked'}${
+                        earned ? ' Completed' : ''
+                      }`}
                       style={
                         unlocked
                           ? {
@@ -291,7 +381,7 @@ export function GalaxyMap({
                             }
                           : undefined
                       }
-                      className={`relative w-13 h-13 rounded-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                      className={`relative w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                         !unlocked
                           ? 'bg-[#090D28]/92 border border-[#2C356E] text-indigo-300/45 cursor-not-allowed'
                           : earned
@@ -314,7 +404,7 @@ export function GalaxyMap({
                           shape={desc.medalShape}
                           accentHex={desc.accentHex}
                           earned={true}
-                          size={42}
+                          size={44}
                         />
                       ) : (
                         <PillarIcon
@@ -342,11 +432,12 @@ export function GalaxyMap({
             })}
           </div>
         ) : (
-          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 w-full max-w-xl max-h-full overflow-y-auto py-1">
-            {STAGE_DESCRIPTORS.map((desc) => {
+          <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5 w-full max-w-xl max-h-full overflow-y-auto py-1">
+            {sectorDescriptors.map((desc) => {
               const unlocked = isStageUnlocked(progress, selectedAge, desc.stage);
               const earned = hasEarnedMedal(progress, selectedAge, desc.stage);
-              const isCurrent = unlocked && !earned && desc.stage === ageProgress.highestUnlocked;
+              const isCurrent =
+                unlocked && !earned && desc.stage === ageProgress.highestUnlocked;
               return (
                 <button
                   key={desc.stage}
@@ -377,9 +468,15 @@ export function GalaxyMap({
                       size={36}
                     />
                   ) : (
-                    <PillarIcon pillar={desc.pillar} className="w-5 h-5" color={desc.accentHex} />
+                    <PillarIcon
+                      pillar={desc.pillar}
+                      className="w-5 h-5"
+                      color={desc.accentHex}
+                    />
                   )}
-                  <span className="tabular-nums text-[11px] font-extrabold text-white">{desc.stage}</span>
+                  <span className="tabular-nums text-[11px] font-extrabold text-white">
+                    {desc.stage}
+                  </span>
                 </button>
               );
             })}

@@ -116,7 +116,12 @@ export function InhibitoryBoard({
     <div className="h-full w-full flex flex-col items-center justify-between gap-3 py-2">
       {/* Move Budget Meter */}
       <div className="flex items-center gap-3.5 px-4 py-2 rounded-xl cosmo-panel border border-[#FFD23F]/45">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div
+          className={`flex flex-wrap items-center justify-center max-w-[240px] sm:max-w-[360px] ${
+            spec.maxMoves > 18 ? 'gap-1' : 'gap-1.5'
+          }`}
+          aria-hidden="true"
+        >
           {Array.from({ length: spec.maxMoves }, (_, i) => {
             const left = i < remainingMoves;
             return (
@@ -133,7 +138,7 @@ export function InhibitoryBoard({
           value={budgetPct}
           max={100}
           aria-label="Move Budget"
-          className="relative hidden sm:block w-16 h-1.5 overflow-hidden rounded-sm bg-[#161C47]"
+          className="relative hidden sm:block w-16 h-1.5 overflow-hidden rounded-sm bg-[#161C47] shrink-0"
         >
           <Progress.Indicator
             className={`h-full w-full transition-transform duration-150 ${
@@ -142,7 +147,7 @@ export function InhibitoryBoard({
             style={{ transform: `translateX(-${100 - budgetPct}%)` }}
           />
         </Progress.Root>
-        <span className="tabular-nums text-sm font-extrabold text-[#FFD23F]">
+        <span className="tabular-nums text-sm font-extrabold text-[#FFD23F] shrink-0">
           {remainingMoves}
         </span>
       </div>
@@ -152,7 +157,14 @@ export function InhibitoryBoard({
         <div
           className="relative p-3 rounded-2xl cosmo-panel border border-[#FFD23F]/45"
           style={{
-            width: spec.cols === 5 ? 'min(78vw, 440px)' : 'min(82vw, 476px)',
+            width:
+              spec.cols >= 8
+                ? 'min(86vw, 520px)'
+                : spec.cols === 7
+                ? 'min(84vw, 504px)'
+                : spec.cols === 5
+                ? 'min(78vw, 440px)'
+                : 'min(82vw, 476px)',
             aspectRatio: `${spec.cols} / ${spec.rows}`,
           }}
           data-testid="inhibitory-grid"
@@ -285,7 +297,7 @@ export function InhibitoryBoard({
           </svg>
 
           <div
-            className="relative z-20 grid gap-1.5 w-full h-full"
+            className={`relative z-20 grid w-full h-full ${spec.cols >= 8 ? 'gap-1' : 'gap-1.5'}`}
             style={{
               gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))`,
               gridTemplateRows: `repeat(${spec.rows}, minmax(0, 1fr))`,

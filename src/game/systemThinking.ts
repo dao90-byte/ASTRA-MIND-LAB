@@ -1,4 +1,6 @@
 import { AgeGroup } from './types';
+import { ExtraSystemStageNumber, getExtraSystemStage } from './stages/systemStagesExtra';
+import { AscensionSystemStageNumber, getAscensionSystemStage } from './stages/systemStagesAscension';
 
 export type Direction = 0 | 1 | 2 | 3; // 0=N, 1=E, 2=S, 3=W
 export type BeamColor = 'cyan' | 'amber';
@@ -35,7 +37,17 @@ export interface SystemInventory {
   mirror?: number;
 }
 
-export type SystemStageNumber = 1 | 5 | 9 | 14 | 19 | 24;
+export type SystemStageNumber =
+  | 1
+  | 5
+  | 9
+  | 14
+  | 19
+  | 24
+  | 29
+  | 34
+  | ExtraSystemStageNumber
+  | AscensionSystemStageNumber;
 
 export interface SystemStageSpec {
   id: string;
@@ -400,6 +412,12 @@ function emptyGrid(rows: number, cols: number): CellData[][] {
 }
 
 export function getSystemStage(age: AgeGroup, stageNumber: SystemStageNumber): SystemStageSpec {
+  if (stageNumber >= 69) {
+    return getAscensionSystemStage(age, stageNumber as AscensionSystemStageNumber);
+  }
+  if (stageNumber >= 39) {
+    return getExtraSystemStage(age, stageNumber as ExtraSystemStageNumber);
+  }
   if (age === 7 && stageNumber === 1) {
     const grid = emptyGrid(5, 5);
     grid[2][0] = { kind: 'source', rot: 1, locked: true, color: 'cyan' };
@@ -650,31 +668,145 @@ export function getSystemStage(age: AgeGroup, stageNumber: SystemStageNumber): S
     };
   }
 
-  // Age 9, Stage 24: Twin-Portal Mirror Symphony (Dual Portals + Mirror + XOR + 3 Targets)
+  if (age === 9 && stageNumber === 24) {
+    // Age 9, Stage 24: Twin-Portal Mirror Symphony (Dual Portals + Mirror + XOR + 3 Targets)
+    const grid = emptyGrid(6, 6);
+    grid[0][1] = { kind: 'source', rot: 2, locked: true, color: 'cyan' };
+    grid[5][1] = { kind: 'source', rot: 0, locked: true, color: 'amber' };
+    grid[2][2] = { kind: 'portal', rot: 0, locked: true, portalId: 'A' };
+    grid[0][3] = { kind: 'portal', rot: 0, locked: true, portalId: 'A' };
+    grid[2][0] = { kind: 'portal', rot: 0, locked: true, portalId: 'B' };
+    grid[3][5] = { kind: 'portal', rot: 0, locked: true, portalId: 'B' };
+    grid[1][4] = { kind: 'xor_gate', rot: 0, locked: true };
+    grid[1][5] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+    grid[5][4] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
+    grid[4][2] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+    grid[0][5] = { kind: 'rock', rot: 0, locked: true };
+    grid[1][3] = { kind: 'rock', rot: 0, locked: true };
+    grid[2][3] = { kind: 'rock', rot: 0, locked: true };
+    grid[2][4] = { kind: 'rock', rot: 0, locked: true };
+    grid[3][3] = { kind: 'rock', rot: 0, locked: true };
+    grid[4][5] = { kind: 'rock', rot: 0, locked: true };
+    return {
+      id: 'sys-9-24',
+      age: 9,
+      stageNumber: 24,
+      rows: 6,
+      cols: 6,
+      grid,
+      inventory: { mirror: 1, splitter: 1, converter: 1, elbow: 2, straight: 3 },
+    };
+  }
+
+  if (age === 7 && stageNumber === 29) {
+    // Age 7, Stage 29: Twin-Mirror & Converter Diamond Cross (3 Targets)
+    const grid = emptyGrid(5, 5);
+    grid[0][1] = { kind: 'source', rot: 2, locked: true, color: 'cyan' };
+    grid[4][3] = { kind: 'source', rot: 0, locked: true, color: 'amber' };
+    grid[2][4] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+    grid[2][0] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
+    grid[0][3] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+    grid[0][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[1][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[4][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[4][1] = { kind: 'rock', rot: 0, locked: true };
+    grid[1][4] = { kind: 'rock', rot: 0, locked: true };
+    grid[4][4] = { kind: 'rock', rot: 0, locked: true };
+    return {
+      id: 'sys-7-29',
+      age: 7,
+      stageNumber: 29,
+      rows: 5,
+      cols: 5,
+      grid,
+      inventory: { mirror: 1, bridge: 1, splitter: 1, converter: 1, elbow: 1, straight: 3 },
+    };
+  }
+
+  if (age === 7 && stageNumber === 34) {
+    // Age 7, Stage 34: Twin-Portal Chromatic Matrix across Obsidian Barrier
+    const grid = emptyGrid(5, 5);
+    grid[0][0] = { kind: 'source', rot: 1, locked: true, color: 'cyan' };
+    grid[0][4] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
+    grid[4][0] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+    grid[4][4] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
+    grid[1][1] = { kind: 'portal', rot: 0, locked: true, portalId: 'A' };
+    grid[3][2] = { kind: 'portal', rot: 0, locked: true, portalId: 'A' };
+    grid[1][3] = { kind: 'portal', rot: 0, locked: true, portalId: 'B' };
+    grid[3][3] = { kind: 'portal', rot: 0, locked: true, portalId: 'B' };
+    for (let c = 0; c < 5; c++) {
+      grid[2][c] = { kind: 'rock', rot: 0, locked: true };
+    }
+    grid[1][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[1][4] = { kind: 'rock', rot: 0, locked: true };
+    grid[3][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[3][4] = { kind: 'rock', rot: 0, locked: true };
+    return {
+      id: 'sys-7-34',
+      age: 7,
+      stageNumber: 34,
+      rows: 5,
+      cols: 5,
+      grid,
+      inventory: { splitter: 2, converter: 1, elbow: 2, straight: 1 },
+    };
+  }
+
+  if (age === 9 && stageNumber === 29) {
+    // Age 9, Stage 29: Dual-AND Chromatic Bridge Inversion
+    const grid = emptyGrid(6, 6);
+    grid[0][1] = { kind: 'source', rot: 2, locked: true, color: 'amber' };
+    grid[5][2] = { kind: 'source', rot: 0, locked: true, color: 'cyan' };
+    grid[1][4] = { kind: 'and_gate', rot: 0, locked: true };
+    grid[1][5] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+    grid[4][4] = { kind: 'and_gate', rot: 0, locked: true };
+    grid[4][5] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
+    grid[0][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[1][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[2][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[3][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[4][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[5][0] = { kind: 'rock', rot: 0, locked: true };
+    grid[0][5] = { kind: 'rock', rot: 0, locked: true };
+    grid[2][5] = { kind: 'rock', rot: 0, locked: true };
+    grid[3][5] = { kind: 'rock', rot: 0, locked: true };
+    grid[5][5] = { kind: 'rock', rot: 0, locked: true };
+    return {
+      id: 'sys-9-29',
+      age: 9,
+      stageNumber: 29,
+      rows: 6,
+      cols: 6,
+      grid,
+      inventory: { bridge: 1, splitter: 2, elbow: 7, straight: 7 },
+    };
+  }
+
+  // Age 9, Stage 34: Quantum Core Tri-Logic Finale (Mirror + Twin Portals + Converter + XOR + AND)
   const grid = emptyGrid(6, 6);
   grid[0][1] = { kind: 'source', rot: 2, locked: true, color: 'cyan' };
-  grid[5][1] = { kind: 'source', rot: 0, locked: true, color: 'amber' };
+  grid[5][1] = { kind: 'source', rot: 0, locked: true, color: 'cyan' };
   grid[2][2] = { kind: 'portal', rot: 0, locked: true, portalId: 'A' };
   grid[0][3] = { kind: 'portal', rot: 0, locked: true, portalId: 'A' };
   grid[2][0] = { kind: 'portal', rot: 0, locked: true, portalId: 'B' };
   grid[3][5] = { kind: 'portal', rot: 0, locked: true, portalId: 'B' };
   grid[1][4] = { kind: 'xor_gate', rot: 0, locked: true };
   grid[1][5] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
-  grid[5][4] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
-  grid[4][2] = { kind: 'target', rot: 0, locked: true, color: 'cyan' };
+  grid[4][4] = { kind: 'and_gate', rot: 0, locked: true };
+  grid[4][5] = { kind: 'target', rot: 0, locked: true, color: 'amber' };
   grid[0][5] = { kind: 'rock', rot: 0, locked: true };
   grid[1][3] = { kind: 'rock', rot: 0, locked: true };
   grid[2][3] = { kind: 'rock', rot: 0, locked: true };
   grid[2][4] = { kind: 'rock', rot: 0, locked: true };
-  grid[3][3] = { kind: 'rock', rot: 0, locked: true };
-  grid[4][5] = { kind: 'rock', rot: 0, locked: true };
+  grid[2][5] = { kind: 'rock', rot: 0, locked: true };
+  grid[5][5] = { kind: 'rock', rot: 0, locked: true };
   return {
-    id: 'sys-9-24',
+    id: 'sys-9-34',
     age: 9,
-    stageNumber: 24,
+    stageNumber: 34,
     rows: 6,
     cols: 6,
     grid,
-    inventory: { mirror: 1, splitter: 1, converter: 1, elbow: 2, straight: 3 },
+    inventory: { mirror: 1, converter: 1, splitter: 1, elbow: 4, straight: 3 },
   };
 }
