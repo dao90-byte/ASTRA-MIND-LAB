@@ -278,7 +278,7 @@ export function getExtraSandboxStage(
       { x: 435, y: 305, r: 42 },
       { x: 560, y: 235, r: 44 },
       { x: 645, y: 315, r: 38 },
-      { x: 560, y: 110, r: 34 },
+      { x: 545, y: 110, r: 34 },
     ],
     wormholes: [
       { inX: 265, inY: 105, outX: 410, outY: 415, r: 27 },

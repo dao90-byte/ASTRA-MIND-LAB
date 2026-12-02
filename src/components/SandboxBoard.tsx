@@ -76,12 +76,17 @@ export function SandboxBoard({
   const selectedIdRef = useRef(selectedId);
   const draggingIdRef = useRef<string | null>(null);
   const wonTriggeredRef = useRef(false);
+  const winTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   toolsRef.current = tools;
   isRunningRef.current = isRunning;
   selectedIdRef.current = selectedId;
 
   useEffect(() => {
+    if (winTimerRef.current) {
+      clearTimeout(winTimerRef.current);
+      winTimerRef.current = null;
+    }
     setTools([]);
     setSelectedId(null);
     setIsRunning(false);
@@ -89,6 +94,12 @@ export function SandboxBoard({
     wonTriggeredRef.current = false;
     const first = SANDBOX_TOOL_ORDER.find((k) => (spec.toolbox[k] ?? 0) > 0) ?? 'plank';
     setActiveToolKind(first);
+    return () => {
+      if (winTimerRef.current) {
+        clearTimeout(winTimerRef.current);
+        winTimerRef.current = null;
+      }
+    };
   }, [spec, resetSignal]);
 
   const remainingToolbox = useMemo(() => {
@@ -675,7 +686,10 @@ export function SandboxBoard({
             if (!wonTriggeredRef.current) {
               wonTriggeredRef.current = true;
               cosmicSound.playVictory();
-              setTimeout(() => onWin(), 450);
+              winTimerRef.current = setTimeout(() => {
+                winTimerRef.current = null;
+                onWin();
+              }, 450);
             }
             break;
           }
@@ -705,6 +719,18 @@ export function SandboxBoard({
     };
   };
 
+  const isBlockedPlacement = (x: number, y: number) =>
+    Math.hypot(x - spec.launcher.x, y - spec.launcher.y) < 48 ||
+    Math.hypot(x - spec.portal.x, y - spec.portal.y) < 48 ||
+    spec.asteroids.some((a) => Math.hypot(x - a.x, y - a.y) < a.r + 22) ||
+    Boolean(
+      spec.wormholes?.some(
+        (w) =>
+          Math.hypot(x - w.inX, y - w.inY) < w.r + 18 ||
+          Math.hypot(x - w.outX, y - w.outY) < w.r + 18
+      )
+    );
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (isRunning) return;
     const { x, y } = toLogicalCoords(e.clientX, e.clientY);
@@ -718,18 +744,7 @@ export function SandboxBoard({
       return;
     }
 
-    if (
-      Math.hypot(x - spec.launcher.x, y - spec.launcher.y) < 48 ||
-      Math.hypot(x - spec.portal.x, y - spec.portal.y) < 48 ||
-      spec.asteroids.some((a) => Math.hypot(x - a.x, y - a.y) < a.r + 22) ||
-      Boolean(
-        spec.wormholes?.some(
-          (w) =>
-            Math.hypot(x - w.inX, y - w.inY) < w.r + 18 ||
-            Math.hypot(x - w.outX, y - w.outY) < w.r + 18
-        )
-      )
-    ) {
+    if (isBlockedPlacement(x, y)) {
       return;
     }
 
@@ -754,13 +769,16 @@ export function SandboxBoard({
     const dragId = draggingIdRef.current;
     if (!dragId || isRunning) return;
     const { x, y } = toLogicalCoords(e.clientX, e.clientY);
+    const clampedX = Math.max(36, Math.min(SANDBOX_W - 36, x));
+    const clampedY = Math.max(36, Math.min(SANDBOX_H - 36, y));
+    if (isBlockedPlacement(clampedX, clampedY)) return;
     setTools((prev) =>
       prev.map((t) =>
         t.id === dragId
           ? {
               ...t,
-              x: Math.max(36, Math.min(SANDBOX_W - 36, x)),
-              y: Math.max(36, Math.min(SANDBOX_H - 36, y)),
+              x: clampedX,
+              y: clampedY,
             }
           : t
       )

@@ -178,12 +178,26 @@ export function Spatial3DBoard({
   const animQuatRef = useRef<THREE.Quaternion>(new THREE.Quaternion());
   const swipeOriginRef = useRef<{ x: number; y: number } | null>(null);
   const wonRef = useRef(false);
+  const winTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   wonRef.current = won;
 
   useEffect(() => {
+    if (winTimerRef.current) {
+      clearTimeout(winTimerRef.current);
+      winTimerRef.current = null;
+    }
     setVoxels(spec.initial);
     setWon(false);
     animQuatRef.current.identity();
+    if (targetGroupRef.current) {
+      targetGroupRef.current.rotation.set(0, 0, 0);
+    }
+    return () => {
+      if (winTimerRef.current) {
+        clearTimeout(winTimerRef.current);
+        winTimerRef.current = null;
+      }
+    };
   }, [spec, resetSignal]);
 
   // Mount Three.js Dual-Crystal Stage with RoomEnvironment reflections & deep space fog
@@ -389,7 +403,10 @@ export function Spatial3DBoard({
     if (voxelsMatch(next, spec.target)) {
       setWon(true);
       cosmicSound.playVictory();
-      setTimeout(() => onWin(), 580);
+      winTimerRef.current = setTimeout(() => {
+        winTimerRef.current = null;
+        onWin();
+      }, 580);
     }
   };
 

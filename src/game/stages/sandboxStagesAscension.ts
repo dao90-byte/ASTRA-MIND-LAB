@@ -68,7 +68,7 @@ export function getAscensionSandboxStage(
         { x: 430, y: 165, r: 42 },
         { x: 450, y: 310, r: 40 },
         { x: 580, y: 240, r: 42 },
-        { x: 635, y: 365, r: 36 },
+        { x: 660, y: 325, r: 36 },
       ],
       wormholes: [
         { inX: 275, inY: 110, outX: 420, outY: 410, r: 28 },
@@ -142,7 +142,7 @@ export function getAscensionSandboxStage(
         { x: 435, y: 305, r: 42 },
         { x: 560, y: 235, r: 42 },
         { x: 645, y: 315, r: 38 },
-        { x: 560, y: 110, r: 34 },
+        { x: 542, y: 110, r: 34 },
       ],
       wormholes: [
         { inX: 265, inY: 105, outX: 410, outY: 415, r: 28 },
@@ -242,8 +242,8 @@ export function getAscensionSandboxStage(
         { x: 495, y: 165, r: 42 },
         { x: 510, y: 320, r: 42 },
         { x: 620, y: 235, r: 40 },
-        { x: 385, y: 105, r: 32 },
-        { x: 635, y: 345, r: 32 },
+        { x: 340, y: 82, r: 30 },
+        { x: 655, y: 330, r: 32 },
       ],
       wormholes: [
         { inX: 275, inY: 405, outX: 415, outY: 115, r: 26 },

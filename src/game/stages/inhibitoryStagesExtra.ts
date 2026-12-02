@@ -445,9 +445,9 @@ export function getExtraInhibitoryStage(
         {
           id: 's2',
           orbit: [
-            { r: 2, c: 5 },
             { r: 2, c: 4 },
             { r: 2, c: 5 },
+            { r: 2, c: 4 },
             { r: 3, c: 4 },
           ],
         },
@@ -647,7 +647,7 @@ export function getExtraInhibitoryStage(
           id: 's3',
           orbit: [
             { r: 1, c: 5 },
-            { r: 0, c: 4 },
+            { r: 1, c: 4 },
             { r: 1, c: 5 },
             { r: 2, c: 5 },
           ],

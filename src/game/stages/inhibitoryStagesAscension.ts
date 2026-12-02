@@ -101,7 +101,7 @@ export function getAscensionInhibitoryStage(
         },
         {
           id: 's2',
-          orbit: [{ r: 1, c: 5 }, { r: 1, c: 4 }, { r: 1, c: 5 }, { r: 0, c: 4 }],
+          orbit: [{ r: 1, c: 4 }, { r: 1, c: 5 }, { r: 1, c: 4 }, { r: 0, c: 4 }],
         },
       ],
     };
@@ -436,7 +436,7 @@ export function getAscensionInhibitoryStage(
         },
         {
           id: 's3',
-          orbit: [{ r: 1, c: 5 }, { r: 0, c: 4 }, { r: 1, c: 5 }, { r: 1, c: 4 }],
+          orbit: [{ r: 1, c: 4 }, { r: 0, c: 4 }, { r: 1, c: 4 }, { r: 1, c: 5 }],
         },
       ],
     };
@@ -490,7 +490,7 @@ export function getAscensionInhibitoryStage(
         },
         {
           id: 's2',
-          orbit: [{ r: 3, c: 1 }, { r: 3, c: 0 }, { r: 3, c: 1 }, { r: 2, c: 0 }],
+          orbit: [{ r: 3, c: 0 }, { r: 3, c: 1 }, { r: 3, c: 0 }, { r: 2, c: 0 }],
         },
         {
           id: 's3',
@@ -682,7 +682,7 @@ export function getAscensionInhibitoryStage(
       },
       {
         id: 's3',
-        orbit: [{ r: 1, c: 3 }, { r: 0, c: 4 }, { r: 1, c: 3 }, { r: 1, c: 4 }],
+        orbit: [{ r: 1, c: 4 }, { r: 0, c: 4 }, { r: 1, c: 4 }, { r: 1, c: 3 }],
       },
       {
         id: 's4',

@@ -844,7 +844,7 @@ export function getSpatial3DStage(
     ]);
     let initial = rotateVoxels(target, 'x', 1);
     initial = rotateVoxels(initial, 'y', 1);
-    initial = rotateVoxels(initial, 'z', 1);
+    initial = rotateVoxels(initial, 'x', 1);
     return {
       id: 'sp3d-9-7',
       age: 9,
@@ -865,8 +865,8 @@ export function getSpatial3DStage(
       { x: 0, y: 1, z: 0, accent: 'cyan' },
     ]);
     let initial = rotateVoxels(target, 'y', 1);
-    initial = rotateVoxels(initial, 'x', -1);
     initial = rotateVoxels(initial, 'z', 1);
+    initial = rotateVoxels(initial, 'y', 1);
     return {
       id: 'sp3d-9-12',
       age: 9,
@@ -913,7 +913,6 @@ export function getSpatial3DStage(
     ]);
     let initial = rotateVoxels(target, 'y', 1);
     initial = rotateVoxels(initial, 'x', -1);
-    initial = rotateVoxels(initial, 'z', 1);
     return {
       id: 'sp3d-7-22',
       age: 7,
@@ -932,12 +931,12 @@ export function getSpatial3DStage(
       { x: 1, y: 2, z: 0, accent: 'cyan' },
       { x: 2, y: 2, z: 0, accent: 'amber' },
       { x: 2, y: 1, z: 0, accent: 'cyan' },
-      { x: 2, y: 0, z: 1, accent: 'mint' },
+      { x: 2, y: 1, z: 1, accent: 'mint' },
       { x: 0, y: 0, z: 1, accent: 'amber' },
     ]);
     let initial = rotateVoxels(target, 'z', 1);
     initial = rotateVoxels(initial, 'y', -1);
-    initial = rotateVoxels(initial, 'x', 1);
+    initial = rotateVoxels(initial, 'z', 1);
     return {
       id: 'sp3d-7-27',
       age: 7,
@@ -1008,11 +1007,11 @@ export function getSpatial3DStage(
       { x: 1, y: 2, z: 0, accent: 'cyan' },
       { x: 1, y: 1, z: 1, accent: 'amber' },
       { x: 2, y: 1, z: 1, accent: 'cyan' },
-      { x: 0, y: 0, z: 1, accent: 'mint' },
+      { x: 0, y: 1, z: 1, accent: 'mint' },
     ]);
     let initial = rotateVoxels(target, 'x', 1);
     initial = rotateVoxels(initial, 'z', 1);
-    initial = rotateVoxels(initial, 'y', -1);
+    initial = rotateVoxels(initial, 'x', 1);
     return {
       id: 'sp3d-7-32',
       age: 7,
@@ -1032,11 +1031,11 @@ export function getSpatial3DStage(
       { x: 2, y: 2, z: 0, accent: 'violet' },
       { x: 1, y: 0, z: 1, accent: 'violet' },
       { x: 1, y: 1, z: 1, accent: 'mint' },
-      { x: 0, y: 2, z: 1, accent: 'amber' },
+      { x: 1, y: 2, z: 1, accent: 'amber' },
     ]);
     let initial = rotateVoxels(target, 'y', -1);
     initial = rotateVoxels(initial, 'x', 1);
-    initial = rotateVoxels(initial, 'z', 1);
+    initial = rotateVoxels(initial, 'y', -1);
     return {
       id: 'sp3d-7-37',
       age: 7,
@@ -1056,12 +1055,12 @@ export function getSpatial3DStage(
       { x: 1, y: 2, z: 0, accent: 'cyan' },
       { x: 1, y: 2, z: 1, accent: 'amber' },
       { x: 0, y: 1, z: 1, accent: 'cyan' },
-      { x: 2, y: 0, z: 1, accent: 'violet' },
-      { x: 1, y: 1, z: 2, accent: 'mint' },
+      { x: 2, y: 1, z: 1, accent: 'violet' },
+      { x: 1, y: 2, z: 2, accent: 'mint' },
     ]);
     let initial = rotateVoxels(target, 'z', -1);
     initial = rotateVoxels(initial, 'y', 1);
-    initial = rotateVoxels(initial, 'x', 1);
+    initial = rotateVoxels(initial, 'z', -1);
     return {
       id: 'sp3d-9-32',
       age: 9,
@@ -1083,11 +1082,11 @@ export function getSpatial3DStage(
     { x: 1, y: 0, z: 1, accent: 'violet' },
     { x: 1, y: 1, z: 1, accent: 'cyan' },
     { x: 2, y: 1, z: 1, accent: 'amber' },
-    { x: 0, y: 2, z: 2, accent: 'violet' },
+    { x: 1, y: 1, z: 2, accent: 'violet' },
   ]);
   let initial = rotateVoxels(target, 'x', -1);
   initial = rotateVoxels(initial, 'z', 1);
-  initial = rotateVoxels(initial, 'y', 1);
+  initial = rotateVoxels(initial, 'x', -1);
   return {
     id: 'sp3d-9-37',
     age: 9,

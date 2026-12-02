@@ -511,7 +511,7 @@ export function getCelestialSpatial3DStage(
       { x: 0, y: 2, z: 0, accent: 'cyan' },
       { x: 0, y: 2, z: -1, accent: 'amber' },
       { x: -1, y: 0, z: 0, accent: 'mint' },
-      { x: -1, y: -1, z: 1, accent: 'violet' },
+      { x: -1, y: -1, z: 0, accent: 'violet' },
     ]);
     let initial = rotateVoxels(target, 'x', 1);
     initial = rotateVoxels(initial, 'y', 1);
@@ -611,7 +611,7 @@ export function getCelestialSpatial3DStage(
     { x: -1, y: 0, z: 0, accent: 'mint' },
     { x: -1, y: 0, z: 1, accent: 'violet' },
     { x: -1, y: -1, z: 1, accent: 'violet' },
-    { x: 1, y: -1, z: -1, accent: 'amber' },
+    { x: 1, y: -1, z: 0, accent: 'amber' },
   ]);
   let initial = rotateVoxels(target, 'z', -1);
   initial = rotateVoxels(initial, 'y', 1);

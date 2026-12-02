@@ -166,8 +166,8 @@ export function stepInhibitory(
   const nextTurn = state.turn + 1;
   if (nextTurn > spec.maxMoves) return state;
 
-  // Check tile passability against current gates/broken, and nextTurn phase gates
-  if (action !== 'wait' && !isTilePassableAtTurn(spec, state, nr, nc, nextTurn)) {
+  // Check tile passability against current gates/broken, and nextTurn phase gates (including waiting on a closing phase gate)
+  if (!isTilePassableAtTurn(spec, state, nr, nc, nextTurn)) {
     return state;
   }
 
@@ -729,9 +729,9 @@ export function getInhibitoryStage(
         {
           id: 's1',
           orbit: [
-            { r: 2, c: 3 },
             { r: 1, c: 3 },
             { r: 2, c: 3 },
+            { r: 1, c: 3 },
             { r: 1, c: 4 },
           ],
         },
@@ -779,17 +779,17 @@ export function getInhibitoryStage(
           orbit: [
             { r: 5, c: 2 },
             { r: 4, c: 2 },
-            { r: 5, c: 2 },
             { r: 4, c: 3 },
+            { r: 4, c: 2 },
           ],
         },
         {
           id: 's2',
           orbit: [
-            { r: 1, c: 4 },
-            { r: 2, c: 5 },
-            { r: 1, c: 4 },
             { r: 2, c: 4 },
+            { r: 2, c: 5 },
+            { r: 2, c: 4 },
+            { r: 1, c: 4 },
           ],
         },
       ],
@@ -848,9 +848,9 @@ export function getInhibitoryStage(
         {
           id: 's2',
           orbit: [
-            { r: 2, c: 5 },
             { r: 2, c: 4 },
             { r: 2, c: 5 },
+            { r: 2, c: 4 },
             { r: 3, c: 4 },
           ],
         },

@@ -1,5 +1,5 @@
 import { Progress, Toolbar } from 'radix-ui';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, EyeOff, Flag, Play, RotateCcw } from 'lucide-react';
 import {
   MazeCoord,
@@ -28,12 +28,27 @@ export function MemoryMazeBoard({
   const [tracedPath, setTracedPath] = useState<MazeCoord[]>([spec.start]);
   const [errorCell, setErrorCell] = useState<MazeCoord | null>(null);
   const [progressPct, setProgressPct] = useState(100);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const winTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearPendingTimers = () => {
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
+    if (winTimerRef.current) {
+      clearTimeout(winTimerRef.current);
+      winTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
+    clearPendingTimers();
     setPhase('observe');
     setTracedPath([spec.start]);
     setErrorCell(null);
     setProgressPct(100);
+    return () => clearPendingTimers();
   }, [spec, resetSignal]);
 
   useEffect(() => {
@@ -56,12 +71,13 @@ export function MemoryMazeBoard({
   }, [phase, spec.observeMs]);
 
   const handleCellClick = (r: number, c: number) => {
-    if (phase !== 'recall') return;
+    if (phase !== 'recall' || errorCell !== null) return;
     const res = stepMemoryMaze(spec, tracedPath, { r, c });
     if (res.hitVoid) {
       cosmicSound.playSoftError();
       setErrorCell({ r, c });
-      setTimeout(() => {
+      errorTimerRef.current = setTimeout(() => {
+        errorTimerRef.current = null;
         setErrorCell(null);
         setTracedPath([spec.start]);
       }, 420);
@@ -74,13 +90,18 @@ export function MemoryMazeBoard({
     if (res.won) {
       setPhase('won');
       cosmicSound.playVictory();
-      setTimeout(() => onWin(), 500);
+      winTimerRef.current = setTimeout(() => {
+        winTimerRef.current = null;
+        onWin();
+      }, 500);
     }
   };
 
   const triggerPeek = () => {
     if (phase === 'won') return;
+    clearPendingTimers();
     cosmicSound.playClick();
+    setErrorCell(null);
     setTracedPath([spec.start]);
     setProgressPct(100);
     setPhase('observe');

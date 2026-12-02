@@ -49,7 +49,7 @@ export function getCelestialSandboxStage(
         { x: 425, y: 355, r: 40 },
         { x: 555, y: 250, r: 44 },
         { x: 635, y: 135, r: 36 },
-        { x: 360, y: 250, r: 28 },
+        { x: 425, y: 250, r: 28 },
       ],
       wormholes: [
         { inX: 295, inY: 95, outX: 435, outY: 430, r: 27 },
@@ -78,7 +78,7 @@ export function getCelestialSandboxStage(
       ],
       wormholes: [
         { inX: 300, inY: 110, outX: 460, outY: 420, r: 27 },
-        { inX: 635, inY: 275, outX: 635, outY: 125, r: 27 },
+        { inX: 655, inY: 290, outX: 635, outY: 125, r: 27 },
       ],
       toolbox: { plank: 2, bumper: 2, wind: 2, attractor: 2, repulsor: 1 },
     };
@@ -99,7 +99,7 @@ export function getCelestialSandboxStage(
         { x: 470, y: 210, r: 44 },
         { x: 545, y: 365, r: 38 },
         { x: 615, y: 195, r: 40 },
-        { x: 470, y: 95, r: 34 },
+        { x: 390, y: 100, r: 34 },
       ],
       wormholes: [
         { inX: 275, inY: 405, outX: 490, outY: 105, r: 27 },
@@ -151,7 +151,7 @@ export function getCelestialSandboxStage(
         { x: 545, y: 340, r: 42 },
         { x: 620, y: 200, r: 40 },
         { x: 455, y: 405, r: 34 },
-        { x: 590, y: 95, r: 32 },
+        { x: 560, y: 95, r: 32 },
       ],
       wormholes: [
         { inX: 255, inY: 400, outX: 465, outY: 85, r: 27 },
@@ -209,7 +209,7 @@ export function getCelestialSandboxStage(
       ],
       wormholes: [
         { inX: 275, inY: 95, outX: 515, outY: 420, r: 26 },
-        { inX: 635, inY: 425, outX: 635, outY: 250, r: 26 },
+        { inX: 655, inY: 430, outX: 635, outY: 250, r: 26 },
       ],
       toolbox: { plank: 2, bumper: 2, wind: 2, attractor: 2, repulsor: 1 },
     };
@@ -308,8 +308,8 @@ export function getCelestialSandboxStage(
       { x: 540, y: 340, r: 44 },
       { x: 620, y: 200, r: 40 },
       { x: 450, y: 410, r: 34 },
-      { x: 585, y: 95, r: 32 },
-      { x: 275, y: 310, r: 30 },
+      { x: 560, y: 95, r: 32 },
+      { x: 255, y: 300, r: 30 },
     ],
     wormholes: [
       { inX: 245, inY: 415, outX: 465, outY: 85, r: 26 },

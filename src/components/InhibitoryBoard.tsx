@@ -583,7 +583,10 @@ export function InhibitoryBoard({
             <Toolbar.Button
               type="button"
               onClick={() => performAction('wait')}
-              disabled={state.status !== 'playing'}
+              disabled={
+                state.status !== 'playing' ||
+                !isTilePassableAtTurn(spec, state, state.player.r, state.player.c, state.turn + 1)
+              }
               aria-label="Wait one turn"
               className="h-11 px-4 rounded-xl bg-[#211A42] border border-[#FFD23F]/70 hover:bg-[#FFD23F]/20 text-[#FFD23F] flex items-center justify-center cursor-pointer disabled:opacity-40 cosmo-btn-3d transition-colors"
             >

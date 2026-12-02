@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   TOTAL_STAGES,
+  STAGE_DESCRIPTORS,
   createInitialProgress,
   completeStageInProgress,
   isStageUnlocked,
@@ -14,6 +15,7 @@ import {
   InhibitoryState,
   getInhibitoryStage,
   createInitialInhibitoryState,
+  keyOf,
   stepInhibitory,
   undoInhibitory,
 } from './inhibitoryControl';
@@ -1402,8 +1404,8 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
       age: 9,
       stage: 88,
       tools: [
-        { id: 'w1', kind: 'wind', x: 110, y: 130, angleDeg: 35 },
-        { id: 'a1', kind: 'attractor', x: 720, y: 380, angleDeg: 0 },
+        { id: 't0', kind: 'bumper', x: 470, y: 387, angleDeg: -90 },
+        { id: 't1', kind: 'repulsor', x: 254, y: 264, angleDeg: -90 },
       ],
     },
     {
@@ -1451,8 +1453,8 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
       age: 7,
       stage: 118,
       tools: [
-        { id: 't0', kind: 'repulsor', x: 258, y: 265, angleDeg: -180 },
-        { id: 't1', kind: 'attractor', x: 541, y: 294, angleDeg: -105 },
+        { id: 't0', kind: 'repulsor', x: 431, y: 295, angleDeg: 150 },
+        { id: 't1', kind: 'bumper', x: 158, y: 231, angleDeg: 135 },
       ],
     },
     {
@@ -1467,9 +1469,8 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
       age: 7,
       stage: 128,
       tools: [
-        { id: 't0', kind: 'repulsor', x: 384, y: 60, angleDeg: -90 },
-        { id: 't1', kind: 'wind', x: 106, y: 121, angleDeg: 60 },
-        { id: 't2', kind: 'bumper', x: 107, y: 80, angleDeg: -60 },
+        { id: 't0', kind: 'attractor', x: 667, y: 165, angleDeg: -45 },
+        { id: 't1', kind: 'repulsor', x: 146, y: 71, angleDeg: 0 },
       ],
     },
     {
@@ -1518,8 +1519,8 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
       age: 9,
       stage: 128,
       tools: [
-        { id: 't0', kind: 'attractor', x: 624, y: 413, angleDeg: 30 },
-        { id: 't1', kind: 'wind', x: 146, y: 128, angleDeg: 105 },
+        { id: 't0', kind: 'wind', x: 299, y: 61, angleDeg: 60 },
+        { id: 't1', kind: 'repulsor', x: 483, y: 305, angleDeg: 120 },
       ],
     },
   ];
@@ -1531,4 +1532,197 @@ test('Emergent Sandbox Stages 4, 8, 13 (Wormhole), and 18 (Anti-Gravity) fail em
     assert.equal(simulateFullSandboxRun(sb, tools).won, true, `Sandbox ${age}-${stage} must solve within toolbox`);
   }
 });
+
+test('Universal 256-puzzle structural, geometric, and logical invariants hold across all 128 stages', () => {
+  // 1. Progression & Medal uniqueness
+  assert.equal(STAGE_DESCRIPTORS.length, TOTAL_STAGES);
+  const medalSet = new Set(STAGE_DESCRIPTORS.map((d) => d.medalShape));
+  assert.equal(medalSet.size, TOTAL_STAGES, 'Every stage 1..128 must have a unique medalShape');
+
+  // 2. System Thinking (52 puzzles): locked fixtures, paired portals, matching dimensions
+  const sysStages = STAGE_DESCRIPTORS.filter((d) => d.pillar === 'system').map((d) => d.stage);
+  for (const age of [7, 9] as const) {
+    for (const st of sysStages) {
+      const spec = getSystemStage(age, st as Parameters<typeof getSystemStage>[1]);
+      assert.equal(spec.age, age);
+      assert.equal(spec.stageNumber, st);
+      assert.equal(spec.grid.length, spec.rows);
+      const portalCounts: Record<string, number> = {};
+      let targets = 0;
+      let sources = 0;
+      for (const row of spec.grid) {
+        assert.equal(row.length, spec.cols);
+        for (const cell of row) {
+          if (['source', 'target', 'blocker', 'portal', 'and_gate', 'xor_gate'].includes(cell.kind)) {
+            assert.equal(cell.locked, true, `${spec.id} fixture ${cell.kind} must be locked`);
+          }
+          if (cell.kind === 'portal') {
+            const pid = cell.portalId ?? 'A';
+            portalCounts[pid] = (portalCounts[pid] ?? 0) + 1;
+          }
+          if (cell.kind === 'target') targets++;
+          if (cell.kind === 'source') sources++;
+        }
+      }
+      assert.ok(sources >= 1 && targets >= 1, `${spec.id} must have >=1 source and >=1 target`);
+      for (const [pid, count] of Object.entries(portalCounts)) {
+        assert.equal(count, 2, `${spec.id} portal ${pid} must appear in exact pairs`);
+      }
+    }
+  }
+
+  // 3. Inhibitory Control (52 puzzles): valid bindings, strictly orthogonal sentinel orbits, closing phase_gate wait rejected
+  const inhStages = STAGE_DESCRIPTORS.filter((d) => d.pillar === 'inhibitory').map((d) => d.stage);
+  for (const age of [7, 9] as const) {
+    for (const st of inhStages) {
+      const spec = getInhibitoryStage(age, st as Parameters<typeof getInhibitoryStage>[1]);
+      assert.equal(spec.age, age);
+      assert.equal(spec.stageNumber, st);
+      assert.equal(spec.tiles[spec.goal.r][spec.goal.c], 'goal', `${spec.id} goal coordinate mismatch`);
+      assert.notEqual(spec.tiles[spec.start.r][spec.start.c], 'void', `${spec.id} start cannot be void`);
+      for (const sw of spec.switches) {
+        assert.equal(spec.tiles[sw.r][sw.c], 'switch', `${spec.id} switch coord mismatch`);
+        for (const t of sw.targets) {
+          assert.equal(spec.tiles[t.r][t.c], 'gate', `${spec.id} switch target must be gate`);
+        }
+      }
+      for (const pg of spec.phaseGates) {
+        assert.equal(spec.tiles[pg.r][pg.c], 'phase_gate', `${spec.id} phaseGate coord mismatch`);
+      }
+      for (const wl of spec.warpLinks ?? []) {
+        assert.equal(spec.tiles[wl.from.r][wl.from.c], 'warp', `${spec.id} warp origin must be warp`);
+        assert.notEqual(spec.tiles[wl.to.r][wl.to.c], 'void', `${spec.id} warp dest cannot be void`);
+      }
+      for (const s of spec.sentinels) {
+        assert.ok(s.orbit.length >= 2, `${spec.id} sentinel ${s.id} needs >=2 orbit tiles`);
+        for (let i = 0; i < s.orbit.length; i++) {
+          const a = s.orbit[i];
+          const b = s.orbit[(i + 1) % s.orbit.length];
+          const dist = Math.abs(a.r - b.r) + Math.abs(a.c - b.c);
+          assert.ok(dist <= 1, `${spec.id} sentinel ${s.id} must step orthogonally (dist=${dist})`);
+          assert.notEqual(spec.tiles[a.r][a.c], 'void', `${spec.id} sentinel ${s.id} cannot enter void`);
+          assert.notEqual(spec.tiles[a.r][a.c], 'goal', `${spec.id} sentinel ${s.id} cannot occupy goal`);
+        }
+      }
+    }
+  }
+  // Verify waiting on a closing phase_gate is rejected by engine
+  const pgSpec = getInhibitoryStage(7, 6);
+  const pg = pgSpec.phaseGates[0];
+  const openTurn = pg.openMod;
+  const onPhaseGateState: InhibitoryState = {
+    ...createInitialInhibitoryState(pgSpec),
+    player: { r: pg.r, c: pg.c },
+    turn: openTurn,
+    gatesOpen: { ...pgSpec.initialGatesOpen, [keyOf(pg.r, pg.c)]: true },
+  };
+  const afterWait = stepInhibitory(pgSpec, onPhaseGateState, 'wait');
+  assert.equal(afterWait, onPhaseGateState, 'Waiting on a phase_gate that closes on nextTurn must be rejected');
+
+  // 4. Working Memory Maze (50 puzzles): non-overlapping decoys and valid waypoints
+  const memStages = STAGE_DESCRIPTORS.filter((d) => d.pillar === 'memory').map((d) => d.stage);
+  for (const age of [7, 9] as const) {
+    for (const st of memStages) {
+      const spec = getMemoryMazeStage(age, st as Parameters<typeof getMemoryMazeStage>[1]);
+      const pathKeys = new Set(spec.safePath.map((p) => `${p.r},${p.c}`));
+      assert.equal(pathKeys.size, spec.safePath.length, `${spec.id} safePath must not repeat cells`);
+      for (const d of spec.decoyCells ?? []) {
+        assert.equal(pathKeys.has(`${d.r},${d.c}`), false, `${spec.id} decoy overlaps safePath`);
+      }
+      for (const w of spec.waypoints ?? []) {
+        assert.equal(pathKeys.has(`${w.r},${w.c}`), true, `${spec.id} waypoint must lie on safePath`);
+      }
+    }
+  }
+
+  // 5. Spatial 3D (50 puzzles): 6-connected solid polycubes, zero duplicates, minRot >= 2
+  const spStages = STAGE_DESCRIPTORS.filter((d) => d.pillar === 'spatial3d').map((d) => d.stage);
+  for (const age of [7, 9] as const) {
+    for (const st of spStages) {
+      const spec = getSpatial3DStage(age, st as Parameters<typeof getSpatial3DStage>[1]);
+      const keys = new Set(spec.target.map((v) => `${v.x},${v.y},${v.z}`));
+      assert.equal(keys.size, spec.target.length, `${spec.id} has duplicate voxel coordinates`);
+      const seen = new Set<string>([`${spec.target[0].x},${spec.target[0].y},${spec.target[0].z}`]);
+      const q = [spec.target[0]];
+      while (q.length > 0) {
+        const cur = q.shift()!;
+        for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+          const k = `${cur.x + dx},${cur.y + dy},${cur.z + dz}`;
+          if (keys.has(k) && !seen.has(k)) {
+            seen.add(k);
+            q.push({ x: cur.x + dx, y: cur.y + dy, z: cur.z + dz, accent: cur.accent });
+          }
+        }
+      }
+      assert.equal(seen.size, spec.target.length, `${spec.id} must be 6-connected with zero floating cubes`);
+
+      // Verify minimum rotations to solve is at least 2 (never 1 single tap)
+      for (const axis of ['x', 'y', 'z'] as const) {
+        for (const dir of [1, -1] as const) {
+          assert.equal(
+            voxelsMatch(rotateVoxels(spec.initial, axis, dir), spec.target),
+            false,
+            `${spec.id} must not be solvable in a single 90-degree tap`
+          );
+        }
+      }
+    }
+  }
+
+  // 6. Emergent Sandbox (52 puzzles): zero physical overlaps between asteroids, wormholes, launcher, and portal
+  const sbStages = STAGE_DESCRIPTORS.filter((d) => d.pillar === 'sandbox').map((d) => d.stage);
+  for (const age of [7, 9] as const) {
+    for (const st of sbStages) {
+      const spec = getSandboxStage(age, st as Parameters<typeof getSandboxStage>[1]);
+      for (let i = 0; i < spec.asteroids.length; i++) {
+        const a = spec.asteroids[i];
+        assert.ok(
+          Math.hypot(a.x - spec.launcher.x, a.y - spec.launcher.y) >= a.r + 34,
+          `${spec.id} asteroid ${i} overlaps launcher`
+        );
+        assert.ok(
+          Math.hypot(a.x - spec.portal.x, a.y - spec.portal.y) >= a.r + spec.portal.r + 6,
+          `${spec.id} asteroid ${i} overlaps portal`
+        );
+        for (let j = i + 1; j < spec.asteroids.length; j++) {
+          const b = spec.asteroids[j];
+          assert.ok(
+            Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r + 6,
+            `${spec.id} asteroids ${i} and ${j} overlap`
+          );
+        }
+      }
+      const whs = spec.wormholes ?? [];
+      for (let wi = 0; wi < whs.length; wi++) {
+        const w = whs[wi];
+        assert.ok(
+          Math.hypot(w.inX - w.outX, w.inY - w.outY) >= w.r * 2 + 10,
+          `${spec.id} wormhole ${wi} self-overlaps`
+        );
+        for (let ai = 0; ai < spec.asteroids.length; ai++) {
+          const a = spec.asteroids[ai];
+          assert.ok(
+            Math.hypot(w.inX - a.x, w.inY - a.y) >= w.r + a.r + 6,
+            `${spec.id} wormhole ${wi} IN overlaps asteroid ${ai}`
+          );
+          assert.ok(
+            Math.hypot(w.outX - a.x, w.outY - a.y) >= w.r + a.r + 6,
+            `${spec.id} wormhole ${wi} OUT overlaps asteroid ${ai}`
+          );
+        }
+        assert.ok(
+          Math.hypot(w.inX - spec.portal.x, w.inY - spec.portal.y) >= w.r + spec.portal.r + 6 &&
+            Math.hypot(w.outX - spec.portal.x, w.outY - spec.portal.y) >= w.r + spec.portal.r + 6,
+          `${spec.id} wormhole ${wi} overlaps portal`
+        );
+        assert.ok(
+          Math.hypot(w.inX - spec.launcher.x, w.inY - spec.launcher.y) >= w.r + 34 &&
+            Math.hypot(w.outX - spec.launcher.x, w.outY - spec.launcher.y) >= w.r + 34,
+          `${spec.id} wormhole ${wi} overlaps launcher`
+        );
+      }
+    }
+  }
+});
+
 

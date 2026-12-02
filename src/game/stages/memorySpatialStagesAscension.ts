@@ -370,7 +370,7 @@ export function getAscensionSpatial3DStage(
   stageNumber: AscensionSpatial3DStageNumber
 ): Spatial3DSpec {
   if (age === 7 && stageNumber === 72) {
-    // Age 7, Stage 72: 11-Voxel Tetra Spire
+    // Age 7, Stage 72: 11-Voxel Tetra Spire (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'cyan' },
       { x: 1, y: 0, z: 0, accent: 'mint' },
@@ -380,7 +380,7 @@ export function getAscensionSpatial3DStage(
       { x: 0, y: 0, z: 1, accent: 'amber' },
       { x: 0, y: 1, z: 1, accent: 'mint' },
       { x: 2, y: 0, z: 1, accent: 'violet' },
-      { x: 2, y: 1, z: 1, accent: 'cyan' },
+      { x: 1, y: 1, z: 1, accent: 'cyan' },
       { x: 1, y: 1, z: 2, accent: 'amber' },
       { x: 1, y: 2, z: 2, accent: 'mint' },
     ]);
@@ -391,7 +391,7 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 7 && stageNumber === 77) {
-    // Age 7, Stage 77: 11-Voxel Cubic Halo
+    // Age 7, Stage 77: 11-Voxel Cubic Halo (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'violet' },
       { x: 1, y: 0, z: 0, accent: 'cyan' },
@@ -399,11 +399,11 @@ export function getAscensionSpatial3DStage(
       { x: 2, y: 1, z: 0, accent: 'amber' },
       { x: 2, y: 2, z: 0, accent: 'violet' },
       { x: 1, y: 2, z: 0, accent: 'cyan' },
-      { x: 0, y: 2, z: 1, accent: 'mint' },
-      { x: 0, y: 1, z: 1, accent: 'amber' },
+      { x: 0, y: 0, z: 1, accent: 'amber' },
+      { x: 0, y: 1, z: 1, accent: 'mint' },
+      { x: 0, y: 2, z: 1, accent: 'amber' },
       { x: 0, y: 0, z: 2, accent: 'cyan' },
       { x: 1, y: 0, z: 2, accent: 'violet' },
-      { x: 2, y: 2, z: 2, accent: 'amber' },
     ]);
     let initial = rotateVoxels(target, 'y', -1);
     initial = rotateVoxels(initial, 'z', 1);
@@ -412,20 +412,20 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 7 && stageNumber === 82) {
-    // Age 7, Stage 82: 12-Voxel Crystal Diadem
+    // Age 7, Stage 82: 12-Voxel Crystal Diadem (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'mint' },
       { x: 1, y: 0, z: 0, accent: 'cyan' },
       { x: 2, y: 0, z: 0, accent: 'amber' },
       { x: 0, y: 1, z: 0, accent: 'violet' },
       { x: 2, y: 1, z: 0, accent: 'mint' },
+      { x: 1, y: 0, z: 1, accent: 'amber' },
       { x: 1, y: 1, z: 1, accent: 'cyan' },
       { x: 1, y: 2, z: 1, accent: 'amber' },
       { x: 0, y: 2, z: 1, accent: 'violet' },
-      { x: 2, y: 2, z: 2, accent: 'cyan' },
-      { x: 1, y: 0, z: 2, accent: 'amber' },
+      { x: 1, y: 0, z: 2, accent: 'mint' },
       { x: 0, y: 0, z: 2, accent: 'violet' },
-      { x: 2, y: 1, z: 2, accent: 'mint' },
+      { x: 1, y: 2, z: 2, accent: 'cyan' },
     ]);
     let initial = rotateVoxels(target, 'z', -1);
     initial = rotateVoxels(initial, 'x', 1);
@@ -434,7 +434,7 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 7 && stageNumber === 87) {
-    // Age 7, Stage 87: 12-Voxel Hyper Octa
+    // Age 7, Stage 87: 12-Voxel Hyper Octa (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 1, y: 0, z: 1, accent: 'amber' },
       { x: 0, y: 1, z: 1, accent: 'cyan' },
@@ -443,20 +443,20 @@ export function getAscensionSpatial3DStage(
       { x: 2, y: 1, z: 1, accent: 'amber' },
       { x: 1, y: 1, z: 2, accent: 'cyan' },
       { x: 1, y: 2, z: 1, accent: 'mint' },
-      { x: 0, y: 0, z: 0, accent: 'violet' },
-      { x: 2, y: 2, z: 0, accent: 'cyan' },
-      { x: 0, y: 2, z: 2, accent: 'amber' },
-      { x: 2, y: 0, z: 2, accent: 'mint' },
-      { x: 2, y: 2, z: 2, accent: 'violet' },
+      { x: 0, y: 0, z: 1, accent: 'violet' },
+      { x: 2, y: 2, z: 1, accent: 'cyan' },
+      { x: 1, y: 2, z: 2, accent: 'amber' },
+      { x: 2, y: 1, z: 2, accent: 'mint' },
+      { x: 1, y: 0, z: 0, accent: 'violet' },
     ]);
     let initial = rotateVoxels(target, 'x', -1);
     initial = rotateVoxels(initial, 'y', -1);
-    initial = rotateVoxels(initial, 'z', 1);
+    initial = rotateVoxels(initial, 'x', -1);
     return { id: 'sp3d-7-87', age: 7, stageNumber: 87, target, initial };
   }
 
   if (age === 7 && stageNumber === 92) {
-    // Age 7, Stage 92: 13-Voxel Poly Monolith
+    // Age 7, Stage 92: 13-Voxel Poly Monolith (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'cyan' },
       { x: 1, y: 0, z: 0, accent: 'amber' },
@@ -464,13 +464,13 @@ export function getAscensionSpatial3DStage(
       { x: 0, y: 1, z: 0, accent: 'mint' },
       { x: 0, y: 2, z: 0, accent: 'amber' },
       { x: 1, y: 2, z: 0, accent: 'cyan' },
-      { x: 1, y: 1, z: 1, accent: 'violet' },
+      { x: 1, y: 0, z: 1, accent: 'violet' },
+      { x: 1, y: 1, z: 1, accent: 'cyan' },
       { x: 2, y: 1, z: 1, accent: 'mint' },
       { x: 2, y: 2, z: 1, accent: 'amber' },
-      { x: 0, y: 0, z: 2, accent: 'mint' },
-      { x: 1, y: 0, z: 2, accent: 'cyan' },
+      { x: 1, y: 0, z: 2, accent: 'mint' },
+      { x: 0, y: 0, z: 2, accent: 'violet' },
       { x: 1, y: 1, z: 2, accent: 'amber' },
-      { x: 2, y: 0, z: 2, accent: 'violet' },
     ]);
     let initial = rotateVoxels(target, 'y', 1);
     initial = rotateVoxels(initial, 'x', 1);
@@ -479,7 +479,7 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 7 && stageNumber === 97) {
-    // Age 7, Stage 97: 14-Voxel Zenith Tesseract (Age 7 Spatial Finale)
+    // Age 7, Stage 97: 14-Voxel Zenith Tesseract (Age 7 Spatial Finale, 6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'amber' },
       { x: 1, y: 0, z: 0, accent: 'cyan' },
@@ -488,13 +488,13 @@ export function getAscensionSpatial3DStage(
       { x: 2, y: 1, z: 0, accent: 'amber' },
       { x: 0, y: 2, z: 0, accent: 'cyan' },
       { x: 1, y: 2, z: 0, accent: 'violet' },
+      { x: 1, y: 0, z: 1, accent: 'cyan' },
       { x: 1, y: 1, z: 1, accent: 'mint' },
+      { x: 2, y: 1, z: 1, accent: 'amber' },
       { x: 2, y: 2, z: 1, accent: 'cyan' },
-      { x: 0, y: 0, z: 2, accent: 'violet' },
       { x: 1, y: 0, z: 2, accent: 'amber' },
-      { x: 2, y: 0, z: 2, accent: 'cyan' },
+      { x: 0, y: 0, z: 2, accent: 'violet' },
       { x: 2, y: 1, z: 2, accent: 'mint' },
-      { x: 0, y: 2, z: 2, accent: 'amber' },
     ]);
     let initial = rotateVoxels(target, 'z', 1);
     initial = rotateVoxels(initial, 'y', -1);
@@ -503,31 +503,31 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 9 && stageNumber === 72) {
-    // Age 9, Stage 72: 14-Voxel Tetra Spire Pro
+    // Age 9, Stage 72: 14-Voxel Tetra Spire Pro (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'cyan' },
       { x: 1, y: 0, z: 0, accent: 'mint' },
       { x: 2, y: 0, z: 0, accent: 'amber' },
       { x: 0, y: 1, z: 0, accent: 'violet' },
       { x: 1, y: 1, z: 0, accent: 'cyan' },
+      { x: 2, y: 1, z: 0, accent: 'amber' },
       { x: 2, y: 2, z: 0, accent: 'mint' },
       { x: 0, y: 0, z: 1, accent: 'amber' },
       { x: 1, y: 1, z: 1, accent: 'violet' },
       { x: 2, y: 1, z: 1, accent: 'cyan' },
-      { x: 0, y: 2, z: 1, accent: 'mint' },
-      { x: 1, y: 0, z: 2, accent: 'violet' },
-      { x: 2, y: 0, z: 2, accent: 'amber' },
+      { x: 1, y: 2, z: 1, accent: 'mint' },
+      { x: 0, y: 0, z: 2, accent: 'violet' },
+      { x: 1, y: 0, z: 2, accent: 'amber' },
       { x: 1, y: 2, z: 2, accent: 'cyan' },
-      { x: 2, y: 2, z: 2, accent: 'violet' },
     ]);
     let initial = rotateVoxels(target, 'x', 1);
     initial = rotateVoxels(initial, 'z', -1);
-    initial = rotateVoxels(initial, 'y', 1);
+    initial = rotateVoxels(initial, 'x', 1);
     return { id: 'sp3d-9-72', age: 9, stageNumber: 72, target, initial };
   }
 
   if (age === 9 && stageNumber === 77) {
-    // Age 9, Stage 77: 15-Voxel Cubic Halo Pro
+    // Age 9, Stage 77: 15-Voxel Cubic Halo Pro (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'violet' },
       { x: 1, y: 0, z: 0, accent: 'cyan' },
@@ -536,13 +536,13 @@ export function getAscensionSpatial3DStage(
       { x: 2, y: 1, z: 0, accent: 'violet' },
       { x: 0, y: 2, z: 0, accent: 'amber' },
       { x: 1, y: 2, z: 0, accent: 'cyan' },
-      { x: 1, y: 1, z: 1, accent: 'mint' },
-      { x: 2, y: 2, z: 1, accent: 'amber' },
       { x: 0, y: 1, z: 1, accent: 'cyan' },
-      { x: 0, y: 0, z: 2, accent: 'mint' },
-      { x: 2, y: 0, z: 2, accent: 'cyan' },
-      { x: 1, y: 1, z: 2, accent: 'violet' },
+      { x: 1, y: 1, z: 1, accent: 'mint' },
+      { x: 2, y: 1, z: 1, accent: 'violet' },
+      { x: 2, y: 2, z: 1, accent: 'amber' },
+      { x: 0, y: 1, z: 2, accent: 'mint' },
       { x: 0, y: 2, z: 2, accent: 'amber' },
+      { x: 1, y: 1, z: 2, accent: 'violet' },
       { x: 2, y: 2, z: 2, accent: 'mint' },
     ]);
     let initial = rotateVoxels(target, 'y', 1);
@@ -552,7 +552,7 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 9 && stageNumber === 82) {
-    // Age 9, Stage 82: 15-Voxel Crystal Diadem Pro (4-wide span)
+    // Age 9, Stage 82: 15-Voxel Crystal Diadem Pro (4-wide span, 6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'cyan' },
       { x: 1, y: 0, z: 0, accent: 'amber' },
@@ -560,15 +560,15 @@ export function getAscensionSpatial3DStage(
       { x: 3, y: 0, z: 0, accent: 'violet' },
       { x: 0, y: 1, z: 0, accent: 'mint' },
       { x: 3, y: 1, z: 0, accent: 'amber' },
+      { x: 0, y: 1, z: 1, accent: 'amber' },
       { x: 1, y: 1, z: 1, accent: 'cyan' },
       { x: 2, y: 1, z: 1, accent: 'violet' },
       { x: 2, y: 2, z: 1, accent: 'amber' },
-      { x: 0, y: 2, z: 1, accent: 'cyan' },
-      { x: 1, y: 0, z: 2, accent: 'mint' },
-      { x: 3, y: 0, z: 2, accent: 'cyan' },
-      { x: 3, y: 1, z: 2, accent: 'violet' },
+      { x: 3, y: 1, z: 1, accent: 'cyan' },
+      { x: 0, y: 1, z: 2, accent: 'mint' },
       { x: 2, y: 2, z: 2, accent: 'mint' },
-      { x: 0, y: 1, z: 2, accent: 'amber' },
+      { x: 3, y: 1, z: 2, accent: 'violet' },
+      { x: 3, y: 0, z: 2, accent: 'cyan' },
     ]);
     let initial = rotateVoxels(target, 'z', 1);
     initial = rotateVoxels(initial, 'x', 1);
@@ -577,24 +577,24 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 9 && stageNumber === 87) {
-    // Age 9, Stage 87: 16-Voxel Hyper Octa Pro
+    // Age 9, Stage 87: 16-Voxel Hyper Octa Pro (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'amber' },
       { x: 1, y: 0, z: 0, accent: 'cyan' },
       { x: 2, y: 0, z: 0, accent: 'violet' },
       { x: 3, y: 0, z: 0, accent: 'mint' },
       { x: 1, y: 1, z: 0, accent: 'amber' },
+      { x: 1, y: 2, z: 0, accent: 'mint' },
       { x: 2, y: 2, z: 0, accent: 'cyan' },
       { x: 0, y: 1, z: 1, accent: 'violet' },
       { x: 1, y: 1, z: 1, accent: 'mint' },
       { x: 2, y: 1, z: 1, accent: 'amber' },
-      { x: 3, y: 2, z: 1, accent: 'cyan' },
-      { x: 0, y: 2, z: 1, accent: 'mint' },
-      { x: 0, y: 0, z: 2, accent: 'cyan' },
-      { x: 1, y: 0, z: 2, accent: 'violet' },
+      { x: 3, y: 1, z: 1, accent: 'cyan' },
+      { x: 3, y: 2, z: 1, accent: 'violet' },
+      { x: 0, y: 1, z: 2, accent: 'cyan' },
+      { x: 0, y: 0, z: 2, accent: 'violet' },
       { x: 2, y: 1, z: 2, accent: 'mint' },
       { x: 3, y: 1, z: 2, accent: 'amber' },
-      { x: 1, y: 2, z: 2, accent: 'violet' },
     ]);
     let initial = rotateVoxels(target, 'x', -1);
     initial = rotateVoxels(initial, 'y', 1);
@@ -603,7 +603,7 @@ export function getAscensionSpatial3DStage(
   }
 
   if (age === 9 && stageNumber === 92) {
-    // Age 9, Stage 92: 17-Voxel Poly Monolith Pro
+    // Age 9, Stage 92: 17-Voxel Poly Monolith Pro (6-connected)
     const target: Voxel[] = normalizeVoxels([
       { x: 0, y: 0, z: 0, accent: 'violet' },
       { x: 1, y: 0, z: 0, accent: 'cyan' },
@@ -612,24 +612,24 @@ export function getAscensionSpatial3DStage(
       { x: 0, y: 1, z: 0, accent: 'amber' },
       { x: 0, y: 2, z: 0, accent: 'cyan' },
       { x: 2, y: 1, z: 0, accent: 'violet' },
+      { x: 3, y: 1, z: 0, accent: 'cyan' },
       { x: 3, y: 2, z: 0, accent: 'mint' },
       { x: 1, y: 1, z: 1, accent: 'cyan' },
       { x: 2, y: 1, z: 1, accent: 'amber' },
       { x: 2, y: 2, z: 1, accent: 'violet' },
-      { x: 0, y: 1, z: 2, accent: 'mint' },
-      { x: 1, y: 0, z: 2, accent: 'amber' },
-      { x: 2, y: 0, z: 2, accent: 'cyan' },
-      { x: 3, y: 1, z: 2, accent: 'violet' },
+      { x: 3, y: 1, z: 1, accent: 'mint' },
+      { x: 1, y: 1, z: 2, accent: 'amber' },
       { x: 1, y: 2, z: 2, accent: 'mint' },
-      { x: 3, y: 2, z: 2, accent: 'amber' },
+      { x: 2, y: 1, z: 2, accent: 'cyan' },
+      { x: 3, y: 1, z: 2, accent: 'violet' },
     ]);
     let initial = rotateVoxels(target, 'y', -1);
     initial = rotateVoxels(initial, 'z', -1);
-    initial = rotateVoxels(initial, 'x', 1);
+    initial = rotateVoxels(initial, 'y', -1);
     return { id: 'sp3d-9-92', age: 9, stageNumber: 92, target, initial };
   }
 
-  // Age 9, Stage 97: 18-Voxel Zenith Tesseract Sovereign Finale
+  // Age 9, Stage 97: 18-Voxel Zenith Tesseract Sovereign Finale (6-connected)
   const target: Voxel[] = normalizeVoxels([
     { x: 0, y: 0, z: 0, accent: 'cyan' },
     { x: 1, y: 0, z: 0, accent: 'mint' },
@@ -639,19 +639,19 @@ export function getAscensionSpatial3DStage(
     { x: 0, y: 2, z: 0, accent: 'amber' },
     { x: 1, y: 2, z: 0, accent: 'mint' },
     { x: 3, y: 1, z: 0, accent: 'cyan' },
+    { x: 0, y: 0, z: 1, accent: 'mint' },
+    { x: 1, y: 0, z: 1, accent: 'violet' },
     { x: 1, y: 1, z: 1, accent: 'amber' },
     { x: 2, y: 1, z: 1, accent: 'cyan' },
     { x: 2, y: 2, z: 1, accent: 'violet' },
     { x: 3, y: 2, z: 1, accent: 'mint' },
-    { x: 0, y: 0, z: 2, accent: 'mint' },
+    { x: 0, y: 0, z: 2, accent: 'cyan' },
     { x: 1, y: 0, z: 2, accent: 'violet' },
-    { x: 2, y: 0, z: 2, accent: 'cyan' },
-    { x: 0, y: 2, z: 2, accent: 'cyan' },
     { x: 2, y: 1, z: 2, accent: 'amber' },
     { x: 3, y: 2, z: 2, accent: 'amber' },
   ]);
   let initial = rotateVoxels(target, 'x', 1);
   initial = rotateVoxels(initial, 'y', 1);
-  initial = rotateVoxels(initial, 'z', 1);
+  initial = rotateVoxels(initial, 'x', 1);
   return { id: 'sp3d-9-97', age: 9, stageNumber: 97, target, initial };
 }

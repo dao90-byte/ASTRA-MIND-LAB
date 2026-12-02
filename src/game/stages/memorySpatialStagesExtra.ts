@@ -394,7 +394,7 @@ export function getExtraSpatial3DStage(
         { x: 2, y: 2, z: 0, accent: 'violet' },
         { x: 1, y: 0, z: 1, accent: 'cyan' },
         { x: 1, y: 1, z: 1, accent: 'amber' },
-        { x: 0, y: 0, z: 2, accent: 'mint' },
+        { x: 1, y: 0, z: 2, accent: 'mint' },
       ],
       [['y', -1], ['z', 1], ['x', 1]]
     );
@@ -435,7 +435,7 @@ export function getExtraSpatial3DStage(
         { x: 1, y: 1, z: 1, accent: 'violet' },
         { x: 1, y: 1, z: 2, accent: 'amber' },
       ],
-      [['x', -1], ['y', -1], ['z', 1]]
+      [['x', -1], ['y', 1], ['x', -1]]
     );
   }
 
@@ -517,7 +517,7 @@ export function getExtraSpatial3DStage(
         { x: 1, y: 1, z: 1, accent: 'amber' },
         { x: 1, y: 1, z: 2, accent: 'violet' },
       ],
-      [['z', 1], ['y', 1], ['x', -1]]
+      [['z', 1], ['y', 1], ['z', 1]]
     );
   }
 
@@ -539,7 +539,7 @@ export function getExtraSpatial3DStage(
         { x: 1, y: 1, z: 2, accent: 'amber' },
         { x: 2, y: 1, z: 2, accent: 'cyan' },
       ],
-      [['y', -1], ['x', -1], ['z', -1]]
+      [['y', -1], ['x', -1], ['y', -1]]
     );
   }
 
@@ -584,7 +584,7 @@ export function getExtraSpatial3DStage(
         { x: 0, y: 1, z: 2, accent: 'mint' },
         { x: 0, y: 2, z: 2, accent: 'amber' },
       ],
-      [['z', -1], ['x', -1], ['y', 1]]
+      [['z', -1], ['x', -1], ['z', -1]]
     );
   }
 
